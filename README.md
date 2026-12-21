@@ -5,7 +5,7 @@ Web app to plan the order in which to take the courses of a UNRN career, respect
 The home screen lists the plans you have made, of any career, and starts a new one: filter by sede, search the career by name and pick it. **Licenciatura en Sistemas (Plan 2022)** is curated by hand; the other plans in `packages/planner/data` were extracted automatically from the published resolutions, have not been reviewed, and many lack correlatives (the app says so). Careers without an extracted plan are listed but cannot be picked.
 
 - `packages/planner`: pure TypeScript domain. The 38 courses and their correlatives, the manual plan model (add, remove, step through cuatrimestres, coherence checks), the search over course contents and the relations between courses.
-- `apps/website`: React + Tailwind UI.
+- `apps/website`: Astro static site with a React + Tailwind UI.
 
 ## How it works
 

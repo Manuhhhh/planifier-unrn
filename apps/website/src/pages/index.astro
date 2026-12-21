@@ -1,3 +1,10 @@
+---
+import "@fontsource-variable/libre-franklin/wght.css";
+import { AppSkeleton } from "../components/AppSkeleton.tsx";
+import { Planner } from "../components/Planner.tsx";
+import "../style.css";
+---
+
 <!doctype html>
 <html lang="es">
   <head>
@@ -6,7 +13,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Planificador de cursada UNRN</title>
-    <script>
+    <script is:inline>
       // Apply the saved theme before first paint so the page never flashes the wrong one.
       try {
         var prefs = JSON.parse(localStorage.getItem("planifier-unrn:prefs:v1") || "null") || {};
@@ -19,7 +26,8 @@
     </script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <Planner client:only="react">
+      <AppSkeleton slot="fallback" />
+    </Planner>
   </body>
 </html>
