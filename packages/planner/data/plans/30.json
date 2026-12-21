@@ -1,0 +1,236 @@
+{
+  "source": "30-2",
+  "courses": [
+    {
+      "code": "B5802",
+      "name": "Botánica Morfológica",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5832",
+      "name": "Matemáticas",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5833",
+      "name": "Química",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5836",
+      "name": "Botánica Sistemática",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5834",
+      "name": "Física",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "L0001",
+      "name": "Inglés - Comprensión Lectora",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5835",
+      "name": "Sustratos para Cultivo",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5830",
+      "name": "Taller de Estrategias de Estudio y Escritura",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 2.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5831",
+      "name": "Viveros I",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 6.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5809",
+      "name": "Fisiología Vegetal",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5839",
+      "name": "Maquinarias, Herramientas y Seguridad",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5838",
+      "name": "Estadística Aplicada",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5840",
+      "name": "Diagnóstico y Manejo de Plagas y Enfermedades",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5842",
+      "name": "Construcciones e Infraestructura de Viveros",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5841",
+      "name": "Sistemas de Riego y Fertilización",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5837",
+      "name": "Viveros II",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 6.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5844",
+      "name": "Nutrición Vegetal",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5845",
+      "name": "Administración y Gestión Comercial en Viveros",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5846",
+      "name": "Práctica Profesional",
+      "year": 3,
+      "term": "annual",
+      "weeklyHours": 2.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5843",
+      "name": "Viveros III",
+      "year": 3,
+      "term": "annual",
+      "weeklyHours": 2.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B5828",
+      "name": "Optativa",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

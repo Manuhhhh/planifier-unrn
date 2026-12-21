@@ -1,0 +1,159 @@
+{
+  "source": "102-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Laboratorio de Escritura",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Introducción a la Comunicación",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Comunicación Popular y Comunitaria",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Optativa I",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Teorías de la Comunicación",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M02"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Taller de Narrativas Gráficas",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Taller de Narrativas Audiovisuales",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Comunicación y Perspectiva de Género",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Semiótica",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M02", "M05"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Optativa II",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Estudios sobre el Periodismo",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M02"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Historia de la Comunicación",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Laboratorio de Narrativas Sonoras",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": ["M07", "M08"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Taller de Narrativas Digitales",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": ["M07", "M08"],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

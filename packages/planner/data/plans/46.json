@@ -1,0 +1,159 @@
+{
+  "source": "46-1",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Fundamentos Anátomo Fisiológicos de la Motricidad",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Acción Motriz y Culturas Contemporáneas",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Epistemología de la Acción Motriz",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Pedagogía de las Conductas Motrices",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Planificación y Programación de la Acción Motriz",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Educación Física, Deporte y Promoción de la Salud",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Investigación en Educación Física y Deporte",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Gestión de la Educación Física y el Deporte",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Laboratorio de Análisis Praxiológico",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M07"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Formación Deportiva y Praxiología Motriz",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M05"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Educación Física, Recreación y Trabajo",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M06"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Tecnologías Aplicadas a la Educación Física y el Deporte",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M03"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Formulación y Evaluación de Proyectos",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M03"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Taller de Trabajo Integrador",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M03", "M07", "M09"],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

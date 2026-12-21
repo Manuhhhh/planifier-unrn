@@ -1,0 +1,181 @@
+{
+  "source": "99-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Introducción a los Métodos de Diagnóstico por Imágenes",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 160.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Sistema Osteo-Artro- Muscular",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 640.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M03",
+      "name": "Sistema Respiratorio. Diafragma, Mediastino y Caja Torácica",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 560.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M04",
+      "name": "Inglés",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 320.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Epidemiología",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 120.0,
+      "enrollRegular": ["M01"],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M06",
+      "name": "Diagnóstico en Abdomen",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 800.0,
+      "enrollRegular": ["M01", "M02", "M03"],
+      "enrollApproved": [],
+      "finalApproved": ["M01", "M02", "M03"]
+    },
+    {
+      "code": "M07",
+      "name": "Diagnóstico en Cabeza y Cuello",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 400.0,
+      "enrollRegular": ["M01", "M02", "M03"],
+      "enrollApproved": [],
+      "finalApproved": ["M01", "M02", "M03"]
+    },
+    {
+      "code": "M08",
+      "name": "Diagnóstico Mamario",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 320.0,
+      "enrollRegular": ["M01", "M02", "M03"],
+      "enrollApproved": [],
+      "finalApproved": ["M01", "M02", "M03"]
+    },
+    {
+      "code": "M09",
+      "name": "Metodología de la Investigación",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 280.0,
+      "enrollRegular": ["M04", "M05"],
+      "enrollApproved": [],
+      "finalApproved": ["M04", "M05"]
+    },
+    {
+      "code": "M10",
+      "name": "Métodos Diagnósticos del Aparato Cardiovascular",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 200.0,
+      "enrollRegular": ["M06", "M07"],
+      "enrollApproved": [],
+      "finalApproved": ["M06", "M07"]
+    },
+    {
+      "code": "M11",
+      "name": "Columna",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 160.0,
+      "enrollRegular": ["M06", "M07", "M08"],
+      "enrollApproved": [],
+      "finalApproved": ["M06", "M07", "M08"]
+    },
+    {
+      "code": "M12",
+      "name": "Sistema Nervioso Central",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 720.0,
+      "enrollRegular": ["M11"],
+      "enrollApproved": [],
+      "finalApproved": ["M10", "M11"]
+    },
+    {
+      "code": "M13",
+      "name": "Salud e Inteligencia Aumentada (IA)",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 160.0,
+      "enrollRegular": ["M09"],
+      "enrollApproved": [],
+      "finalApproved": ["M09"]
+    },
+    {
+      "code": "M14",
+      "name": "Relación Médico- Paciente",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 160.0,
+      "enrollRegular": ["M11"],
+      "enrollApproved": [],
+      "finalApproved": ["M10", "M11"]
+    },
+    {
+      "code": "M15",
+      "name": "Emergencias y Urgencias en DxI",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 240.0,
+      "enrollRegular": ["M12"],
+      "enrollApproved": [],
+      "finalApproved": ["M12"]
+    },
+    {
+      "code": "M16",
+      "name": "Gestión y organización de sistemas y servicios de salud",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 160.0,
+      "enrollRegular": ["M09"],
+      "enrollApproved": [],
+      "finalApproved": ["M09"]
+    }
+  ]
+}

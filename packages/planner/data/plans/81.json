@@ -1,0 +1,313 @@
+{
+  "source": "81-4",
+  "courses": [
+    {
+      "code": "B0001",
+      "name": "Introducción al Estudio de la Medicina",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0002",
+      "name": "Promoción de la Salud",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0003",
+      "name": "Vínculos",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0004",
+      "name": "Movimiento",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0005",
+      "name": "Ser Humano y Entorno",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0006",
+      "name": "Sangre y Defensa",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0007",
+      "name": "La Respiración",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0008",
+      "name": "Salud Cardiovascular",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0009",
+      "name": "Alimentación, Nutrición y Endocrinología",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0010",
+      "name": "Metabolismo y Excreción",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0011",
+      "name": "Salud Sexual y Reproductiva",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0012",
+      "name": "Discapacidad",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 24.0,
+      "hours": 192.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0013",
+      "name": "Curso Optativo I",
+      "year": 3,
+      "term": null,
+      "weeklyHours": 12.0,
+      "hours": 48.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0014",
+      "name": "Curso Optativo II",
+      "year": 3,
+      "term": null,
+      "weeklyHours": 12.0,
+      "hours": 48.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0015",
+      "name": "Inglés Comprensión Lectora (**)",
+      "year": 3,
+      "term": null,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0016",
+      "name": "Evaluación Global",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0017",
+      "name": "Medicina Preventiva, Práctica Ambulatoria y Medicina Rural",
+      "year": 4,
+      "term": 1,
+      "weeklyHours": 28.0,
+      "hours": 616.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0018",
+      "name": "Abordajes Quirúrgicos de Baja Complejidad",
+      "year": 4,
+      "term": 2,
+      "weeklyHours": 28.0,
+      "hours": 308.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0019",
+      "name": "Urgencias y Emergencias",
+      "year": 4,
+      "term": 2,
+      "weeklyHours": 28.0,
+      "hours": 308.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0020",
+      "name": "Internación",
+      "year": 5,
+      "term": 1,
+      "weeklyHours": 28.0,
+      "hours": 616.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0021",
+      "name": "Gestión de Pacientes Crónicos",
+      "year": 5,
+      "term": 2,
+      "weeklyHours": 28.0,
+      "hours": 308.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0022",
+      "name": "Salud Mental y Medicina Legal",
+      "year": 5,
+      "term": 2,
+      "weeklyHours": 28.0,
+      "hours": 308.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0023",
+      "name": "Seguimiento Longitudinal",
+      "year": 6,
+      "term": "annual",
+      "weeklyHours": 8.0,
+      "hours": 288.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0024",
+      "name": "Medicina Crítica y de Urgencias",
+      "year": 6,
+      "term": 1,
+      "weeklyHours": 28.0,
+      "hours": 336.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0025",
+      "name": "Internación PFO",
+      "year": 6,
+      "term": 1,
+      "weeklyHours": 28.0,
+      "hours": 336.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0026",
+      "name": "Medicina Ambulatoria y Rural",
+      "year": 6,
+      "term": 2,
+      "weeklyHours": 28.0,
+      "hours": 336.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0027",
+      "name": "Módulo Electivo",
+      "year": 6,
+      "term": 2,
+      "weeklyHours": 28.0,
+      "hours": 336.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "B0028",
+      "name": "Examen General Final de Carrera",
+      "year": 6,
+      "term": null,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "source": "114-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Fundamentos de Salud Pública",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Desarrollo, Territorio y Políticas Públicas",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "La complejidad en el Campo de la Salud",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Gestión del Talento Humano",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Metodología de la Investigación",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Epidemiología",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Aspectos Legales y Bioéticos en la Atención Sanitaria",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M02", "M03", "M04"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Educación para la Salud",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M02", "M03", "M04"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Estadística Aplicada a Ciencias de la Salud",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M02", "M03", "M04", "M05", "M06"],
+      "enrollApproved": ["M05", "M06"],
+      "finalApproved": ["M05", "M06"]
+    },
+    {
+      "code": "M10",
+      "name": "Salud Mental, Género y Derechos Humanos",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M02", "M03", "M04"],
+      "enrollApproved": ["M03", "M04"],
+      "finalApproved": ["M03", "M04"]
+    },
+    {
+      "code": "M11",
+      "name": "Gestión de Servicios y Sistemas de Salud",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": ["M01", "M02", "M03", "M04"],
+      "enrollApproved": ["M01", "M02", "M03", "M04"],
+      "finalApproved": ["M01", "M02", "M03", "M04"]
+    },
+    {
+      "code": "M12",
+      "name": "Taller de Integración Final",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 12.0,
+      "hours": 192.0,
+      "enrollRegular": ["M07", "M08", "M09", "M10"],
+      "enrollApproved": ["M07", "M08", "M09", "M10"],
+      "finalApproved": ["M09", "M10", "M11"]
+    }
+  ]
+}

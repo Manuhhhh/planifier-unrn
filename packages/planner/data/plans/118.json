@@ -1,0 +1,82 @@
+{
+  "source": "118-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Historia del Feminismo y Teoría de Género",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Diversidad de Género y Orientación Sexual",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Género, Trabajo y Economía del Cuidado",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Violencia hacia mujeres y disidencias",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Seminario Electivo I",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Seminario Electivo II",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Seminario Electivo III",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

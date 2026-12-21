@@ -1,0 +1,126 @@
+{
+  "source": "100-1",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Políticas Públicas",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Estado, Sociedad y Democracia",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Teoría de las Organizaciones",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Políticas Sociales en la Argentina Moderna",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["M01"],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M05",
+      "name": "Políticas Públicas con Perspectiva de Género",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01"],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M06",
+      "name": "Análisis de Políticas Públicas",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["M01", "M03"],
+      "enrollApproved": [],
+      "finalApproved": ["M01", "M03"]
+    },
+    {
+      "code": "M07",
+      "name": "Administración Financiera y Gestión Presupuestaria",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["M03"],
+      "enrollApproved": [],
+      "finalApproved": ["M03"]
+    },
+    {
+      "code": "M08",
+      "name": "Gobierno y Políticas Públicas",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M02"],
+      "enrollApproved": ["M02"],
+      "finalApproved": ["M02"]
+    },
+    {
+      "code": "M09",
+      "name": "Comunicación Institucional y Estratégica",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01"],
+      "enrollApproved": ["M01"],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M10",
+      "name": "Gestión de Capital Humano. Estructuras y Procesos",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M03"],
+      "enrollApproved": ["M01", "M03"],
+      "finalApproved": ["M01", "M03"]
+    },
+    {
+      "code": "M11",
+      "name": "Gestión Pública",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["M01", "M02", "M03", "M06", "M07"],
+      "enrollApproved": [],
+      "finalApproved": ["M01", "M02", "M03", "M06", "M07"]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "source": "103-0",
+  "courses": [
+    {
+      "code": "GEEX01",
+      "name": "Administración de Servicios de Emergencias Extrahospitalarios",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "GEEX02",
+      "name": "Preparación y Respuesta a Emergencias en Salud",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "GEEX03",
+      "name": "Traslado terrestre del paciente crítico",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "GEEX04",
+      "name": "Gestión de Recursos Humanos",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "GEEX05",
+      "name": "Aspectos Legales de la Medicina Extrahospitalaria",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["GEEX01", "GEEX02", "GEEX03", "GEEX04"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "GEEX06",
+      "name": "Epidemiología",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["GEEX01", "GEEX02", "GEEX03", "GEEX04"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "GEEX07",
+      "name": "Metodología de la Investigación",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["GEEX01", "GEEX02", "GEEX03", "GEEX04"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "GEEX08",
+      "name": "Gestión de la Calidad en Emergencias",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": ["GEEX01", "GEEX02", "GEEX03", "GEEX04"],
+      "enrollApproved": [],
+      "finalApproved": ["GEEX01", "GEEX02"]
+    },
+    {
+      "code": "GEEX09",
+      "name": "Capacitación y Desarrollo de RRHH en Emergencias",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": ["GEEX01", "GEEX02", "GEEX03", "GEEX04"],
+      "enrollApproved": ["GEEX01", "GEEX02"],
+      "finalApproved": ["GEEX01", "GEEX02"]
+    },
+    {
+      "code": "GEEX10",
+      "name": "Salud Pública en Emergencias y Desastres",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": ["GEEX03", "GEEX04"],
+      "enrollApproved": ["GEEX03", "GEEX04"],
+      "finalApproved": ["GEEX03", "GEEX04"]
+    },
+    {
+      "code": "GEEX11",
+      "name": "Coordinación de Emergencias - Centros de Coordinación",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": ["GEEX05", "GEEX06"],
+      "enrollApproved": ["GEEX05", "GEEX06"],
+      "finalApproved": ["GEEX05", "GEEX06"]
+    },
+    {
+      "code": "GEEX12",
+      "name": "Gestión del Riesgo de Emergencias en Salud y Desastres",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 7.0,
+      "hours": 112.0,
+      "enrollRegular": ["GEEX07", "GEEX08"],
+      "enrollApproved": ["GEEX07", "GEEX08"],
+      "finalApproved": ["GEEX07", "GEEX08"]
+    },
+    {
+      "code": "GEEX13",
+      "name": "Taller de Integración Final",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": ["GEEX09", "GEEX10", "GEEX11", "GEEX12"],
+      "enrollApproved": ["GEEX09", "GEEX10", "GEEX11", "GEEX12"],
+      "finalApproved": ["GEEX09", "GEEX10", "GEEX11", "GEEX12"]
+    }
+  ]
+}

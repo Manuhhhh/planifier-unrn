@@ -1,0 +1,192 @@
+{
+  "source": "112-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Introducción a los Sistemas Agropecuarios",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Fundamentos de Matemática y Resolución de Problemas",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Botánica General",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Química Aplicada a los Sistemas Agropecuarios",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Factores Ambientales de la Producción Agropecuaria",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Mecanización Agraria",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Sistemática Vegetal",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 3.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Integrador I: Caracterización de Sistemas Agropecuarios",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 1.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Bases y Técnicas de la Producción Animal",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Ecofisiología y Producción Vegetal",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Protección Vegetal",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Especialización Productiva",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Integrador II: Intervención en Procesos Agropecuarios",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Gestión Operativa y Económica Agropecuaria",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 8.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M15",
+      "name": "AgTech I: Monitoreo y Agricultura de Precisión",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 8.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M16",
+      "name": "AgTech II: Inteligencia Artificial Aplicada al Agro",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 8.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M17",
+      "name": "Integrador III: Práctica Profesionalizante en Territorio",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 13.0,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

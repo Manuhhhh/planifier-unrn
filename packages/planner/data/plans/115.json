@@ -1,0 +1,258 @@
+{
+  "source": "115-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Introducción a Radiooncología",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": null,
+      "hours": 900.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Imágenes en Radioterapia I",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 242.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Radioterapia I",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 484.0,
+      "enrollRegular": ["M02"],
+      "enrollApproved": [],
+      "finalApproved": ["M02"]
+    },
+    {
+      "code": "M04",
+      "name": "Manejo clínico del paciente en radioterapia y toxicidades",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 264.0,
+      "enrollRegular": ["M03"],
+      "enrollApproved": [],
+      "finalApproved": ["M03"]
+    },
+    {
+      "code": "M05",
+      "name": "Dosimetría en Radioterapia",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 336.0,
+      "enrollRegular": ["M01"],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M06",
+      "name": "Radioterapia II",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": null,
+      "hours": 740.0,
+      "enrollRegular": ["M01", "M04"],
+      "enrollApproved": [],
+      "finalApproved": ["M01", "M04"]
+    },
+    {
+      "code": "M07",
+      "name": "Imágenes en Radioterapia II",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 204.0,
+      "enrollRegular": ["M02"],
+      "enrollApproved": [],
+      "finalApproved": ["M02"]
+    },
+    {
+      "code": "M08",
+      "name": "Metodología de la investigación",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 136.0,
+      "enrollRegular": ["M01"],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M09",
+      "name": "Relación Médico-paciente",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 68.0,
+      "enrollRegular": ["M04"],
+      "enrollApproved": [],
+      "finalApproved": ["M04"]
+    },
+    {
+      "code": "M10",
+      "name": "Cuidados paliativos",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 85.0,
+      "enrollRegular": ["M04"],
+      "enrollApproved": [],
+      "finalApproved": ["M04"]
+    },
+    {
+      "code": "M11",
+      "name": "Epidemiología general y oncológica",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 102.0,
+      "enrollRegular": ["M08"],
+      "enrollApproved": [],
+      "finalApproved": ["M08"]
+    },
+    {
+      "code": "M12",
+      "name": "Inglés I",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 105.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Taller de investigación en radioterapia I",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 72.0,
+      "enrollRegular": ["M11"],
+      "enrollApproved": [],
+      "finalApproved": ["M11"]
+    },
+    {
+      "code": "M14",
+      "name": "Braquiterapia",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 296.0,
+      "enrollRegular": ["M06"],
+      "enrollApproved": [],
+      "finalApproved": ["M06"]
+    },
+    {
+      "code": "M15",
+      "name": "SRS radiocirugía estereotáctica",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 148.0,
+      "enrollRegular": ["M06", "M07"],
+      "enrollApproved": [],
+      "finalApproved": ["M06", "M07"]
+    },
+    {
+      "code": "M16",
+      "name": "Protonterapia y Radioterapia pediátrica",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 222.0,
+      "enrollRegular": ["M09", "M10", "M15"],
+      "enrollApproved": [],
+      "finalApproved": ["M09", "M10", "M15"]
+    },
+    {
+      "code": "M17",
+      "name": "Bioética y marco regulatorio",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 185.0,
+      "enrollRegular": ["M09", "M11"],
+      "enrollApproved": [],
+      "finalApproved": ["M09", "M11"]
+    },
+    {
+      "code": "M18",
+      "name": "Radioterapia en patología benigna y funcional",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 148.0,
+      "enrollRegular": ["M06"],
+      "enrollApproved": [],
+      "finalApproved": ["M06"]
+    },
+    {
+      "code": "M19",
+      "name": "Innovaciones tecnológicas en radioterapia",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 148.0,
+      "enrollRegular": ["M15", "M17"],
+      "enrollApproved": [],
+      "finalApproved": ["M15", "M17"]
+    },
+    {
+      "code": "M20",
+      "name": "Gestión en salud",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 148.0,
+      "enrollRegular": ["M04", "M17"],
+      "enrollApproved": [],
+      "finalApproved": ["M04", "M17"]
+    },
+    {
+      "code": "M21",
+      "name": "Investigación clínica en radioterapia",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 148.0,
+      "enrollRegular": ["M17"],
+      "enrollApproved": [],
+      "finalApproved": ["M17"]
+    },
+    {
+      "code": "M22",
+      "name": "Inglés II",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 117.0,
+      "enrollRegular": ["M20"],
+      "enrollApproved": [],
+      "finalApproved": ["M20"]
+    },
+    {
+      "code": "M23",
+      "name": "Taller de investigación en radioterapia II",
+      "year": 3,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 252.0,
+      "enrollRegular": ["M12"],
+      "enrollApproved": [],
+      "finalApproved": ["M12"]
+    }
+  ]
+}

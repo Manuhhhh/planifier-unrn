@@ -1,0 +1,137 @@
+{
+  "source": "87-2",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Introducción a Sistemas de Información",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Gobierno de Datos y Calidad de Datos",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Datos abiertos su importancia y uso en la Ciencia de Datos",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 25.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Datawarehouse",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Proyectos Ciencia de Datos",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 25.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Análisis de Grandes Masas de Información a Través de Métodos Estadíst cos",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Análisis de Grandes Masas de Información a Través de Sistemas Inteligentes",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Análisis de inferencia causal y predicción",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 45.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Ambientes de Desarrollo de Proyectos de Explotación de Información de Uso Libre",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 35.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Introducción a Text Mining",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 25.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Seminario de resolución de problemas",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 25.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Elementos Metodológicos para el Trabajo Final de Especialización",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

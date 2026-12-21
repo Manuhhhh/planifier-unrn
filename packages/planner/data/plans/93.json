@@ -1,0 +1,214 @@
+{
+  "source": "93-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Anatomía",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 7.0,
+      "hours": 112.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Química Orgánica",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Economía General y Agraria",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 2.0,
+      "hours": 32.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Sociología Rural y Urbana",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Bioestadística",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Bienestar Animal y Etología",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 2.0,
+      "hours": 32.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Legislación",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 3.0,
+      "hours": 48.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Parasitología",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Microbiología",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Bases de la Epidemiología",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 3.0,
+      "hours": 48.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Bromatología, Higiene de los Alimentos e Inspección de productos Zoógenos",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 7.0,
+      "hours": 112.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Enfermedades Infecciosas",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 7.0,
+      "hours": 112.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Enfermedades Parasitarias",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Epidemiología Aplicada",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M15",
+      "name": "Prácticas Profesionalizantes I",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M16",
+      "name": "Análisis Clínicos",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M17",
+      "name": "Salud Pública Veterinaria",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M18",
+      "name": "Optativa",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M19",
+      "name": "Prácticas Profesionalizantes II",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 8.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

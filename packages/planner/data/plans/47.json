@@ -1,0 +1,247 @@
+{
+  "source": "47-2",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Epistemología",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Sociología Contemporánea",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Informática",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Planificación y Gestión",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Historia y Fundamentación del trabajo social",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Metodología de la Investigación Social",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Estadística Aplicada al Trabajo Social",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Teoría de las Organizaciones y Análisis Institucional",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Política Social",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 3.0,
+      "hours": 48.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Práctica Profesional I",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Gestión de Políticas Sociales",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Gestión de Organizaciones Públicas",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Derecho Civil y Laboral",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Trabajo Social I",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M15",
+      "name": "Estado, Sociedad y Ciudadanía",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 3.0,
+      "hours": 48.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M16",
+      "name": "Derecho Penal y Régimen Penitenciario",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M17",
+      "name": "Práctica Profesional II",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M18",
+      "name": "Trabajo Social II",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M19",
+      "name": "Taller de Trabajo Final de Grado",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 200.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M20",
+      "name": "Práctica Profesional III",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M21",
+      "name": "Seminario de Integración Metodológica",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M22",
+      "name": "Trabajo Final de Grado",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

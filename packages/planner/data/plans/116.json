@@ -1,0 +1,60 @@
+{
+  "source": "116-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Pedagogía de la Dirección",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Fundamentos Teóricos de la Dirección",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "La Práctica de la Dirección",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "La Lectura Metodológica Durante el Proceso de Dirección",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Innovación y Nuevas Tecnologías en la Dirección",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

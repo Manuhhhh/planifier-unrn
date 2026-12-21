@@ -1,0 +1,49 @@
+{
+  "source": "117-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Competencias Laborales",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Gestión por Competencias en Recursos Humanos",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Prácticas Agilean",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Los desafíos de la IA en la Gestión de Recursos Humanos",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

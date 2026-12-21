@@ -1,0 +1,866 @@
+[
+  {
+    "id": 11,
+    "name": "Abogacía",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Abogacia-11",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 41,
+    "name": "Arquitectura",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Arquitectura-41",
+    "courses": 43,
+    "correlatives": false
+  },
+  {
+    "id": 104,
+    "name": "Ciclo de licenciatura en diseño artístico audiovisual",
+    "sedes": ["andina"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Diseno-Artistico-Audiovisual-104",
+    "courses": 12,
+    "correlatives": true
+  },
+  {
+    "id": 73,
+    "name": "Ciclo de licenciatura en educación",
+    "sedes": ["atlantica"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Educacion-73",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 50,
+    "name": "Ciclo de licenciatura en educación inicial",
+    "sedes": ["atlantica"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Educacion-Inicial-50",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 49,
+    "name": "Ciclo de licenciatura en educación primaria",
+    "sedes": ["atlantica"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Educacion-Primaria-49",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 103,
+    "name": "Ciclo de licenciatura en gestión de emergencias extrahospitalarias",
+    "sedes": ["andina"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Gestion-de-Emergencias-Extrahospitalarias-103",
+    "courses": 13,
+    "correlatives": true
+  },
+  {
+    "id": 100,
+    "name": "Ciclo de licenciatura en gestión de políticas públicas",
+    "sedes": ["atlantica"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Gestion-de-Politicas-Publicas-100",
+    "courses": 11,
+    "correlatives": true
+  },
+  {
+    "id": 114,
+    "name": "Ciclo de licenciatura en promoción de la salud y salud comunitaria",
+    "sedes": ["andina"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Promocion-de-la-Salud-y-Salud-Comunitaria-114",
+    "courses": 12,
+    "correlatives": true
+  },
+  {
+    "id": 47,
+    "name": "Ciclo de licenciatura en trabajo social",
+    "sedes": ["atlantica"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Trabajo-Social-47",
+    "courses": 22,
+    "correlatives": false
+  },
+  {
+    "id": 32,
+    "name": "Contador público",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Contador-Publico-32",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 116,
+    "name": "Diplomatura superior en dirección de tesistas de posgrado",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Diplomatura-Superior-en-Direccion-de-Tesistas-de-Posgrado-116",
+    "courses": 5,
+    "correlatives": false
+  },
+  {
+    "id": 118,
+    "name": "Diplomatura superior en estudios de género",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Diplomatura-Superior-en-Estudios-de-Genero-118",
+    "courses": 7,
+    "correlatives": false
+  },
+  {
+    "id": 117,
+    "name": "Diplomatura superior en gestión de recursos humanos por competencias",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Diplomatura-Superior-en-Gestion-de-Recursos-Humanos-por-Competencias-117",
+    "courses": 4,
+    "correlatives": false
+  },
+  {
+    "id": 119,
+    "name": "Diplomatura superior en peritajes antropológicos",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Diplomatura-Superior-en-Peritajes-Antropologicos-119",
+    "courses": 4,
+    "correlatives": false
+  },
+  {
+    "id": 17,
+    "name": "Diseño de interiores y mobiliario",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Diseno-de-Interiores-y-Mobiliario-17",
+    "courses": 24,
+    "correlatives": false
+  },
+  {
+    "id": 18,
+    "name": "Diseño industrial",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Diseno-Industrial-18",
+    "courses": 28,
+    "correlatives": false
+  },
+  {
+    "id": 76,
+    "name": "Doctorado UNRN con mención en ciencias sociales y humanidades",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Doctorado-UNRN-con-Mencion-en-Ciencias-Sociales-y-Humanidades-76",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 71,
+    "name": "Doctorado de la UNRN mención ciencias de la tierra",
+    "sedes": ["alto-valle"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Doctorado-de-la-UNRN-Mencion-Ciencias-de-la-Tierra-71",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 90,
+    "name": "Doctorado de la UNRN mención en arquitectura",
+    "sedes": ["alto-valle"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Doctorado-de-la-UNRN-Mencion-en-Arquitectura-90",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 96,
+    "name": "Doctorado en ciencias naturales y exactas",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Doctorado-en-Ciencias-Naturales-y-Exactas-96",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 82,
+    "name": "Doctorado en educación superior universitaria",
+    "sedes": ["rectorado"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Doctorado-en-Educacion-Superior-Universitaria-82",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 95,
+    "name": "Doctorado en estudios contemporáneos en educación",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Doctorado-en-Estudios-Contemporaneos-en-Educacion-95",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 97,
+    "name": "Doctorado en políticas públicas, gobierno e innovación",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Doctorado-en-Politicas-Publicas-Gobierno-e-Innovacion-97",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 94,
+    "name": "Doctorado interinstitucional en ciencias económicas",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Doctorado-Interinstitucional-en-Ciencias-Economicas-94",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 77,
+    "name": "Especialización en agronegocios",
+    "sedes": ["alto-valle"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Agronegocios-77",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 87,
+    "name": "Especialización en ciencia de datos aplicada",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Ciencia-de-Datos-Aplicada-87",
+    "courses": 12,
+    "correlatives": false
+  },
+  {
+    "id": 91,
+    "name": "Especialización en contabilidad y auditoría",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Contabilidad-y-Auditoria-91",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 99,
+    "name": "Especialización en diagnóstico por imágenes",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Diagnostico-por-Imagenes-99",
+    "courses": 16,
+    "correlatives": true
+  },
+  {
+    "id": 63,
+    "name": "Especialización en divulgación de la ciencia, la tecnología y la innovación",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Divulgacion-de-la-Ciencia-la-Tecnologia-y-la-Innovacion-63",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 74,
+    "name": "Especialización en docencia universitaria",
+    "sedes": ["andina", "atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Docencia-Universitaria-74",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 106,
+    "name": "Especialización en docencia y producción teatral",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Docencia-y-Produccion-Teatral-106",
+    "courses": 13,
+    "correlatives": false
+  },
+  {
+    "id": 108,
+    "name": "Especialización en enseñanza de las ciencias naturales desde enfoques complejos",
+    "sedes": ["alto-valle"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Ensenanza-de-las-Ciencias-Naturales-desde-enfoques-complejos-108",
+    "courses": 9,
+    "correlatives": true
+  },
+  {
+    "id": 92,
+    "name": "Especialización en estudios de género para la intervención profesional",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Estudios-de-Genero-para-la-Intervencion-Profesional-92",
+    "courses": 13,
+    "correlatives": false
+  },
+  {
+    "id": 72,
+    "name": "Especialización en frutos secos",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Frutos-Secos-72",
+    "courses": 14,
+    "correlatives": false
+  },
+  {
+    "id": 86,
+    "name": "Especialización en géneros y teorías jurídicas feministas",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Generos-y-Teorias-Juridicas-Feministas-86",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 68,
+    "name": "Especialización en management tecnológico",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Management-Tecnologico-68",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 85,
+    "name": "Especialización en odontopediatría",
+    "sedes": ["alto-valle"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Odontopediatria-85",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 83,
+    "name": "Especialización en peritajes antropológicos",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Peritajes-Antropologicos-83",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 80,
+    "name": "Especialización en producción animal",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Produccion-Animal-80",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 115,
+    "name": "Especialización en radioterapia",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Radioterapia-115",
+    "courses": 23,
+    "correlatives": true
+  },
+  {
+    "id": 67,
+    "name": "Especialización en tratamiento de efluentes y residuos orgánicos",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Tratamiento-de-Efluentes-y-Residuos-Organicos-67",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 1,
+    "name": "Ingeniería agronómica",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Ingenieria-Agronomica-1",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 4,
+    "name": "Ingeniería ambiental",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Ingenieria-Ambiental-4",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 109,
+    "name": "Ingeniería electrónica",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Ingenieria-Electronica-109",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 3,
+    "name": "Ingeniería en alimentos",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Ingenieria-en-Alimentos-3",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 2,
+    "name": "Ingeniería en biotecnología",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Ingenieria-en-Biotecnologia-2",
+    "courses": 40,
+    "correlatives": true
+  },
+  {
+    "id": 78,
+    "name": "Ingeniería en computación",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Ingenieria-en-Computacion-78",
+    "courses": 38,
+    "correlatives": false
+  },
+  {
+    "id": 6,
+    "name": "Ingeniería en telecomunicaciones",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Ingenieria-en-Telecomunicaciones-6",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 51,
+    "name": "Licenciatura en administración",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Administracion-51",
+    "courses": 42,
+    "correlatives": false
+  },
+  {
+    "id": 62,
+    "name": "Licenciatura en administración de empresas",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Administracion-de-Empresas-62",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 24,
+    "name": "Licenciatura en agroecología",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Agroecologia-24",
+    "courses": 43,
+    "correlatives": false
+  },
+  {
+    "id": 44,
+    "name": "Licenciatura en arte dramático",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Arte-Dramatico-44",
+    "courses": 38,
+    "correlatives": false
+  },
+  {
+    "id": 45,
+    "name": "Licenciatura en artes visuales",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Artes-Visuales-45",
+    "courses": 32,
+    "correlatives": false
+  },
+  {
+    "id": 23,
+    "name": "Licenciatura en ciencias antropológicas con orientación sociocultural",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Ciencias-Antropologicas-con-Orientacion-Sociocultural-23",
+    "courses": 36,
+    "correlatives": false
+  },
+  {
+    "id": 15,
+    "name": "Licenciatura en ciencias del ambiente",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Ciencias-del-Ambiente-15",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 34,
+    "name": "Licenciatura en comercio exterior",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Comercio-Exterior-34",
+    "courses": 39,
+    "correlatives": true
+  },
+  {
+    "id": 12,
+    "name": "Licenciatura en comunicación social",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Comunicacion-Social-12",
+    "courses": 32,
+    "correlatives": true
+  },
+  {
+    "id": 22,
+    "name": "Licenciatura en criminología y ciencias forenses",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Criminologia-y-Ciencias-Forenses-22",
+    "courses": 41,
+    "correlatives": true
+  },
+  {
+    "id": 43,
+    "name": "Licenciatura en diseño artístico audiovisual",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Diseno-Artistico-Audiovisual-43",
+    "courses": 48,
+    "correlatives": false
+  },
+  {
+    "id": 19,
+    "name": "Licenciatura en diseño visual",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Diseno-Visual-19",
+    "courses": 33,
+    "correlatives": false
+  },
+  {
+    "id": 38,
+    "name": "Licenciatura en economía",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Economia-38",
+    "courses": 36,
+    "correlatives": false
+  },
+  {
+    "id": 46,
+    "name": "Licenciatura en educación física y deporte - ciclo de complementación - modalidad a distancia",
+    "sedes": ["atlantica"],
+    "level": "ciclo",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Educacion-Fisica-y-Deporte--Ciclo-de-Complementacion--Modalidad-a-distancia-46",
+    "courses": 14,
+    "correlatives": true
+  },
+  {
+    "id": 111,
+    "name": "Licenciatura en educación física y deporte - modalidad presencial",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Educacion-Fisica-y-Deporte--Modalidad-presencial-111",
+    "courses": 28,
+    "correlatives": true
+  },
+  {
+    "id": 21,
+    "name": "Licenciatura en geología",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Geologia-21",
+    "courses": 49,
+    "correlatives": false
+  },
+  {
+    "id": 37,
+    "name": "Licenciatura en hotelería",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Hoteleria-37",
+    "courses": 42,
+    "correlatives": false
+  },
+  {
+    "id": 10,
+    "name": "Licenciatura en kinesiología y fisiatría",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Kinesiologia-y-Fisiatria-10",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 42,
+    "name": "Licenciatura en letras",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Letras-42",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 65,
+    "name": "Licenciatura en nutrición",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Nutricion-65",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 20,
+    "name": "Licenciatura en paleontología",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Paleontologia-20",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 16,
+    "name": "Licenciatura en sistemas",
+    "sedes": ["atlantica"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Sistemas-16",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 36,
+    "name": "Licenciatura en turismo",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Turismo-36",
+    "courses": 40,
+    "correlatives": false
+  },
+  {
+    "id": 79,
+    "name": "Maestría en agroecología",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Maestria-en-Agroecologia-79",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 70,
+    "name": "Maestría en ciencia, tecnología e innovación",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Maestria-en-Ciencia-Tecnologia-e-Innovacion-70",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 69,
+    "name": "Maestría en políticas públicas y gobierno",
+    "sedes": ["atlantica"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Maestria-en-Politicas-Publicas-y-Gobierno-69",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 81,
+    "name": "Medicina",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Medicina-81",
+    "courses": 28,
+    "correlatives": false
+  },
+  {
+    "id": 7,
+    "name": "Medicina veterinaria",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Medicina-Veterinaria-7",
+    "courses": 48,
+    "correlatives": false
+  },
+  {
+    "id": 8,
+    "name": "Odontología",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Odontologia-8",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 107,
+    "name": "Posdoctorado en ciencias exactas y naturales",
+    "sedes": ["alto-valle"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Posdoctorado-en-Ciencias-Exactas-y-Naturales-107",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 105,
+    "name": "Posdoctorado en ciencias sociales y humanidades",
+    "sedes": ["andina"],
+    "level": "posgrado",
+    "url": "https://www.unrn.edu.ar/carreras/Posdoctorado-en-Ciencias-Sociales-y-Humanidades-105",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 88,
+    "name": "Profesorado de educación secundaria y superior en antropología",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Profesorado-de-Educacion-Secundaria-y-Superior-en-Antropologia-88",
+    "courses": 42,
+    "correlatives": false
+  },
+  {
+    "id": 59,
+    "name": "Profesorado de nivel medio y superior en biología",
+    "sedes": ["alto-valle"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Profesorado-de-Nivel-Medio-y-Superior-en-Biologia-59",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 66,
+    "name": "Profesorado de nivel medio y superior en física",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Profesorado-de-Nivel-Medio-y-Superior-en-Fisica-66",
+    "courses": 34,
+    "correlatives": false
+  },
+  {
+    "id": 60,
+    "name": "Profesorado de nivel medio y superior en química",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Profesorado-de-Nivel-Medio-y-Superior-en-Quimica-60",
+    "courses": 32,
+    "correlatives": false
+  },
+  {
+    "id": 61,
+    "name": "Profesorado de nivel medio y superior en teatro",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Profesorado-de-Nivel-Medio-y-Superior-en-Teatro-61",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 58,
+    "name": "Profesorado en lengua y literatura",
+    "sedes": ["andina"],
+    "level": "grado",
+    "url": "https://www.unrn.edu.ar/carreras/Profesorado-en-Lengua-y-Literatura-58",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 31,
+    "name": "Tecnicatura en producción vegetal orgánica",
+    "sedes": ["andina"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-en-Produccion-Vegetal-Organica-31",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 30,
+    "name": "Tecnicatura en viveros",
+    "sedes": ["andina"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-en-Viveros-30",
+    "courses": 21,
+    "correlatives": false
+  },
+  {
+    "id": 27,
+    "name": "Tecnicatura superior en mantenimiento industrial",
+    "sedes": ["alto-valle"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Superior-en-Mantenimiento-Industrial-27",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 89,
+    "name": "Tecnicatura universitaria en educación profesional",
+    "sedes": ["atlantica"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Universitaria-en-Educacion-Profesional-89",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 25,
+    "name": "Tecnicatura universitaria en enología y bebidas fermentadas y destiladas",
+    "sedes": ["alto-valle"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Universitaria-en-Enologia-y-Bebidas-Fermentadas-y-Destiladas-25",
+    "courses": 21,
+    "correlatives": false
+  },
+  {
+    "id": 29,
+    "name": "Tecnicatura universitaria en hidrocarburos",
+    "sedes": ["alto-valle"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Universitaria-en-Hidrocarburos-29",
+    "courses": 0,
+    "correlatives": false
+  },
+  {
+    "id": 101,
+    "name": "Tecnicatura universitaria en periodismo deportivo",
+    "sedes": ["atlantica"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Universitaria-en-Periodismo-Deportivo-101",
+    "courses": 13,
+    "correlatives": true
+  },
+  {
+    "id": 102,
+    "name": "Tecnicatura universitaria en producción de contenidos en comunicación",
+    "sedes": ["atlantica"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Universitaria-en-Produccion-de-Contenidos-en-Comunicacion-102",
+    "courses": 14,
+    "correlatives": true
+  },
+  {
+    "id": 112,
+    "name": "Tecnicatura universitaria en producción y tecnología agropecuaria",
+    "sedes": ["atlantica"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Universitaria-en-Produccion-y-Tecnologia-Agropecuaria-112",
+    "courses": 17,
+    "correlatives": false
+  },
+  {
+    "id": 93,
+    "name": "Tecnicatura universitaria en salud pública animal",
+    "sedes": ["alto-valle"],
+    "level": "pregrado",
+    "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Universitaria-en-Salud-Publica-Animal-93",
+    "courses": 19,
+    "correlatives": false
+  }
+]

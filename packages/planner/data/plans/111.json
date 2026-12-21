@@ -1,0 +1,313 @@
+{
+  "source": "111-1",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Teoría de la Acción Motriz",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Fundamentos Anátomo Fisiológicos de la Motricidad",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Fundamentos Psicológicos de la Motricidad",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Pedagogía y Didáctica de las Conductas Motrices",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Fundamentos socioculturales de la motricidad",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Tecnologías aplicadas a la Educación Física y el Deporte",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Situaciones Motrices Deportivas I",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Entrenamiento de las Conductas Motrices I",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M02"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Situaciones Motrices Deportivas II",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M07"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Formación Deportiva I",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M04"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Planificación y Prácticas I",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M07"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Acción Motriz y Promoción de la Salud",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M02"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Desarrollo, Evaluación y Estadística de la Motricidad",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M02", "M08"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Planificación y Prácticas II",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M07", "M09", "M11"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M15",
+      "name": "Situaciones Motrices Gimnásticas",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M04", "M08"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M16",
+      "name": "Situaciones Motrices Lúdicas y Expresivas",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M04", "M08"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M17",
+      "name": "Nutrición Aplicada a la Educación Física y el Deporte",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M02", "M08", "M12"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M18",
+      "name": "Entrenamiento de las Conductas Motrices II",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M02", "M08", "M13"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M19",
+      "name": "Kinefilaxia Aplicada a la Educación Física y el Deporte",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M02", "M08", "M12"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M20",
+      "name": "Investigación en Educación Física y Deporte",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M06", "M12", "M13"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M21",
+      "name": "Planificación y Prácticas III",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M11", "M12", "M14"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M22",
+      "name": "Situaciones Motrices Deportivas III",
+      "year": 4,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M07", "M09", "M10"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M23",
+      "name": "Optativa I",
+      "year": 4,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M04", "M13", "M15"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M24",
+      "name": "Formación Deportiva II",
+      "year": 4,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M04", "M10", "M13"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M25",
+      "name": "Gestión de la Educación Física y el Deporte",
+      "year": 4,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M04", "M06", "M11", "M14"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M26",
+      "name": "Optativa II",
+      "year": 4,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M04", "M13", "M15"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M27",
+      "name": "Taller de Trabajo Integrador",
+      "year": 4,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M11", "M13", "M14", "M21", "M25"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M28",
+      "name": "Planificación y Prácticas IV",
+      "year": 4,
+      "term": 2,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["M01", "M11", "M14", "M21"],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

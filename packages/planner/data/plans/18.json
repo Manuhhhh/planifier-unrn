@@ -1,0 +1,313 @@
+{
+  "source": "18-1",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Dibujo y Representación Gráfica",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Diseño Industrial I",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Morfología",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Pensamiento Matemático",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Introducción al Dibujo Asistido",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Tecnología en Diseño Industrial I",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Física de los Materiales",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Dibujo Modelado y Representación Digital",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Diseño Industrial II",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Ergonomía en Diseño Industrial I",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Tecnología en Diseño Industrial II",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Morfología Especial",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Diseño Industrial III",
+      "year": 3,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Ergonomía en Diseño Industrial II",
+      "year": 3,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M15",
+      "name": "Tecnología en Diseño Industrial III",
+      "year": 3,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M16",
+      "name": "Antropología Cultural",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M17",
+      "name": "Tecnologías Emergentes CAD CAM / 3d / 4d",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M18",
+      "name": "Taller de Fabricación Digital: Impresión 3D",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M19",
+      "name": "Historia Social del Diseño I",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M20",
+      "name": "Diseño Industrial IV",
+      "year": 4,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M21",
+      "name": "Tecnología en Diseño Industrial IV",
+      "year": 4,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M22",
+      "name": "Historia Social del Diseño II",
+      "year": 4,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M23",
+      "name": "Gestión de Proyecto",
+      "year": 4,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M24",
+      "name": "Pensamiento Crítico y Actividad Científica para el Diseño Industrial",
+      "year": 4,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M25",
+      "name": "Práctica Profesional del Diseño Industrial",
+      "year": 4,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M26",
+      "name": "Ambiente y Enfoques de Sostenibilidad para el Diseño Industrial",
+      "year": 4,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M27",
+      "name": "Seminario Especial",
+      "year": 4,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M28",
+      "name": "Programa de Trabajo Social",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "source": "72-0",
+  "courses": [
+    {
+      "code": "P0500",
+      "name": "Economía del sector Frutos Secos",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0501",
+      "name": "Comunicación científica escrita",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0502",
+      "name": "Materia Vegetal",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0503",
+      "name": "Manejo del suelo y fertilización",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0504",
+      "name": "Necesidades hídricas de cultivos",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0505",
+      "name": "Frutos Secos y factores climáticos",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0506",
+      "name": "Sanidad: principales plagas, enfermedades y su control",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 52.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0507",
+      "name": "Cosecha post-cosecha y procesamiento de frutos secos",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0508",
+      "name": "Almendro (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0509",
+      "name": "Nogal (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0510",
+      "name": "Avellano (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0511",
+      "name": "Cultivos alternativos (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0513",
+      "name": "Idioma inglés- Examen de suficiencia",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "P0512",
+      "name": "Trabajo Final integrador",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": null,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

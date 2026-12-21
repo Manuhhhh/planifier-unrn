@@ -1,0 +1,148 @@
+{
+  "source": "92-1",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Curso Historia del Feminismo y Teoría de Género",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Curso Género, Derecho y Estado",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Curso Género, Trabajo y Economía del Cuidado",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Curso Diversidad de Género y Orientación Sexual",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Curso Género y Educación",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Curso Género y Salud",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Curso Género y Justicia",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Curso Comunicación, DDDHH y Género",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Curso Trabajo, Protección Social y Género",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Curso Violencia hacia las Mujeres e Identidades Diversas",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 24.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Taller de Práctica Profesional I: Políticas Públicas y Planificación de Género",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 60.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Taller de Práctica Profesional II: Repensando las intervenciones",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 90.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Taller de Escritura del Trabajo Final Integrador",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

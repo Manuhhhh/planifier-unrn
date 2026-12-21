@@ -1,0 +1,49 @@
+{
+  "source": "119-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Dinámicas y Heterogeneidades Socioculturales",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Metodología Antropológica en Contextos de Intervención Pericial",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Abordajes Etnográficos del Campo de lo Estatal",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Antropología Jurídica: Áreas de Intervención",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

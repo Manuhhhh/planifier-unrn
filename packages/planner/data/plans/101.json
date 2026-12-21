@@ -1,0 +1,148 @@
+{
+  "source": "101-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Taller de Narrativas Gráficas",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Taller de Narrativas Audiovisuales",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Periodismo Deportivo I",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Comunicación y perspectiva de Género",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Taller de Deporte y Praxiología Motriz",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Sociología del deporte",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Periodismo Deportivo II",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M03"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Laboratorio de Narrativas Sonoras",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": ["M01", "M02"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Taller de Narrativas Digitales",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": ["M01", "M02"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Gestión comunicacional del Deporte",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M06"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Periodismo Deportivo III",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 96.0,
+      "enrollRegular": ["M03", "M07"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Discursos y Narrativas Deportivas",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M01", "M02", "M03"],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Periodismo Deportivo IV",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 96.0,
+      "enrollRegular": ["M03", "M07", "M11"],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}
