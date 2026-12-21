@@ -99,7 +99,7 @@ function rectOf(domRect: DOMRect): Rect {
 
 /** Four panels around the spotlight hole; a single full-screen panel when there is no target. */
 function Dimmer({ spotlight, viewport }: { spotlight: Rect | undefined; viewport: Size }) {
-  const common = "fixed bg-[rgb(8_24_19/0.6)] transition-all duration-200";
+  const common = "fixed bg-[rgb(var(--scrim)/0.6)] transition-all duration-200";
   if (!spotlight) return <div aria-hidden="true" className={common} style={{ inset: 0 }} />;
 
   const { x, y, width, height } = spotlight;

@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
 import { useState } from "react";
+import { careerTitle } from "./career.ts";
 import { Board } from "./components/Board.tsx";
 import { ConfirmProvider } from "./components/Confirm.tsx";
 import { CourseList } from "./components/CourseList.tsx";
@@ -16,7 +17,8 @@ import { TraceProvider } from "./components/Trace.tsx";
 import { TraceBar } from "./components/TraceBar.tsx";
 import { ViewSwitch } from "./components/ViewSwitch.tsx";
 import type { View } from "./components/ViewSwitch.tsx";
-import { listPaneClass, shellClass, workClass } from "./components/ui.tsx";
+import { Folder } from "./components/icons.tsx";
+import { Button, listPaneClass, shellClass, workClass } from "./components/ui.tsx";
 import { useNarrowScreen } from "./hooks/useNarrowScreen.ts";
 import { usePlans } from "./hooks/usePlans.ts";
 import { usePreferences } from "./hooks/usePreferences.ts";
@@ -37,8 +39,12 @@ export function App() {
         <TraceProvider plan={plan}>
           <DragProvider plan={plan} onChange={update}>
             <div className={shellClass}>
-              <Header>
+              <Header title={<p className="min-w-0 truncate text-cloth-muted">{careerTitle()}</p>}>
                 <div className="flex shrink-0 items-center gap-1">
+                  <Button variant="cloth" onClick={() => (location.hash = "")}>
+                    <Folder />
+                    <span className="max-sm:sr-only">Mis planes</span>
+                  </Button>
                   <HelpGuide onStart={() => setView("edit")} />
                   <PreferencesMenu preferences={preferences} onChange={setPreferences} />
                 </div>

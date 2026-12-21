@@ -13,13 +13,13 @@ export type ImportResult =
   | { ok: false; error: string };
 
 /** The plan as a portable JSON document; the id stays behind so an import never collides. */
-export function serializePlan(plan: StudyPlan): string {
+export function serializePlan(plan: StudyPlan, careerId = CAREER.id): string {
   const { name, startYear, startTerm, approved, terms, active, failed } = plan;
   const document = {
     app: APP,
     version: VERSION,
     // Left out for Sistemas, so its files stay the same as before careers existed.
-    ...(CAREER.id !== SISTEMAS_ID && { career: CAREER.id }),
+    ...(careerId !== SISTEMAS_ID && { career: careerId }),
     // Left out when nothing failed, so the file is the same as before failed courses existed.
     plan: { name, startYear, startTerm, approved, terms, ...(failed && { failed }), active },
   };
@@ -45,8 +45,22 @@ const countCodes = (raw: Record<string, unknown>): number =>
     ? raw.terms.reduce((sum, term) => sum + (Array.isArray(term) ? term.length : 0), 0)
     : 0);
 
+/** Career an exported file belongs to; undefined when it cannot be read. */
+export function careerOfFile(text: string): number | undefined {
+  try {
+    const { career = SISTEMAS_ID } = JSON.parse(text) as { career?: unknown };
+    return typeof career === "number" ? career : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Reads an exported file into a new plan (fresh id); `dropped` counts courses that were discarded. */
-export function parsePlanFile(text: string, curriculum: readonly Course[]): ImportResult {
+export function parsePlanFile(
+  text: string,
+  curriculum: readonly Course[],
+  careerId = CAREER.id,
+): ImportResult {
   const invalid: ImportResult = { ok: false, error: "El archivo no es un plan exportado válido." };
 
   let document: unknown;
@@ -62,8 +76,8 @@ export function parsePlanFile(text: string, curriculum: readonly Course[]): Impo
     return { ok: false, error: "El archivo viene de una versión que esta app no entiende." };
   }
 
-  if (career !== CAREER.id) {
-    return { ok: false, error: "El archivo es de otra carrera: elegila antes de importarlo." };
+  if (career !== careerId) {
+    return { ok: false, error: "El archivo es de otra carrera: abrilo desde Mis planes." };
   }
 
   const known = new Set(curriculum.map((course) => course.code));

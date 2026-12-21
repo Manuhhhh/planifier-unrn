@@ -16,6 +16,7 @@ import {
   escape,
   keyArrow,
   text,
+  warningSign,
 } from "./parts.ts";
 import {
   BUILD_UP,
@@ -282,9 +283,7 @@ export function buildMapGraph(
     legend.forEach((entry, index) => {
       const rowY = y + (index + 1) * LEGEND_ROW_H;
       if (entry.warning) {
-        parts.push(
-          text(PAD + 17, rowY, "!", 13, c.amber, 'font-weight="700" text-anchor="middle"'),
-        );
+        parts.push(warningSign(PAD + 17, rowY - 4, c.amber));
       } else if (entry.dash !== undefined) {
         parts.push(keyArrow(PAD, rowY, entry.dash, c));
       }

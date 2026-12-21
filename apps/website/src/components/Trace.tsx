@@ -57,7 +57,10 @@ export function useTraceTarget(codes: readonly CourseCode[]) {
     onPointerEnter: (event: PointerEvent) => {
       if (event.pointerType !== "touch") show(codes);
     },
-    onPointerLeave: hide,
+    // A finger leaves as soon as it lifts; what it tapped stays shown until something else is.
+    onPointerLeave: (event: PointerEvent) => {
+      if (event.pointerType !== "touch") hide();
+    },
     // Only the keyboard: a press focuses a button too.
     onFocus: (event: FocusEvent<Element>) => {
       if (event.target.matches(":focus-visible")) show(codes);

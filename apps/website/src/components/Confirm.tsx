@@ -90,7 +90,7 @@ function ConfirmDialog({
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(8_24_19/0.6)] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(var(--scrim)/0.6)] p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

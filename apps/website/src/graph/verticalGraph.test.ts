@@ -58,7 +58,7 @@ test("arrows run in the margins, never over a card", () => {
 
 test("a course that breaks a rule gets the amber warning, and a focus fades the rest", () => {
   const broken: StudyPlan = { ...blank, terms: [["V1283"], ["V1281"]] };
-  expect(buildVerticalGraph(broken, CURRICULUM).svg).toContain("!");
+  expect(buildVerticalGraph(broken, CURRICULUM).svg).toContain('class="sign"');
   const { svg } = buildVerticalGraph(plan, CURRICULUM, { focus: "V1283" });
   expect(svg).toContain('class="card focused"');
   expect(svg).toContain('opacity="0.3"');

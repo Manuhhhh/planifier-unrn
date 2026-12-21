@@ -52,3 +52,21 @@ export function describeProblem(
     }
   }
 }
+
+/** The same in one line, for the courses of the list: what is missing first, and how much more. */
+export function summarizeProblems(
+  problems: readonly Problem[],
+  nameOf: (code: CourseCode) => string,
+): string {
+  const missing = problems.flatMap((problem) => ("code" in problem ? [problem] : []));
+  const [first] = missing;
+  if (first) {
+    const what = first.kind === "regular" ? "Falta cursar" : "Falta el final de";
+    const more = missing.length > 1 ? ` y\u00a0${missing.length - 1}\u00a0más` : "";
+    return `${what} ${nameOf(first.code)}${more}.`;
+  }
+  const year = problems.find((problem) => problem.kind === "year");
+  if (year) return `Requiere las materias hasta ${ordinal(year.year)} año.`;
+  const term = problems.find((problem) => problem.kind === "term");
+  return term ? `Se dicta en el ${term.offeredIn.map(ordinal).join(" o ")} cuatrimestre.` : "";
+}

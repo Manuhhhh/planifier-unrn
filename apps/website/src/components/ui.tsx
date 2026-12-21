@@ -11,11 +11,11 @@ export const workClass =
 export const listPaneClass =
   "min-h-0 min-w-0 bg-sheet md:overflow-y-auto md:border-r md:border-line";
 /** Width of one cuatrimestre on the board; a phone stacks them at full width. */
-export const columnWidthClass = "w-full md:w-62 md:shrink-0";
+export const columnWidthClass = "w-full md:w-[var(--column,15.5rem)] md:shrink-0";
 
 const fieldBase = "rounded-control border border-line-strong bg-sheet text-ink";
 export const fieldClass = `${fieldBase} h-10 px-3 placeholder:text-muted hover:border-ink`;
-export const selectClass = `${fieldBase} h-9 px-2 hover:border-ink`;
+export const selectClass = `${fieldBase} h-9 pl-3 hover:border-ink`;
 
 /** A pulsing placeholder block; size it with `className` to match the content it stands for. */
 export function Skeleton({ className = "" }: { className?: string }) {
@@ -31,7 +31,7 @@ const BUTTON_VARIANTS = {
   default:
     "border-line-strong bg-sheet text-ink enabled:hover:border-ink enabled:hover:bg-tint enabled:active:bg-line",
   primary:
-    "border-garnet bg-garnet font-semibold text-garnet-ink enabled:hover:border-garnet-deep enabled:hover:bg-garnet-deep",
+    "border-garnet-fill bg-garnet-fill font-semibold text-garnet-ink enabled:hover:border-garnet-deep enabled:hover:bg-garnet-deep",
   /** Text only, for the actions that sit around the work and not in it. */
   quiet: "border-transparent text-ink enabled:hover:bg-tint enabled:active:bg-line",
   /** On the green of the header. */

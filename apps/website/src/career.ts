@@ -38,15 +38,21 @@ export async function loadCareer(): Promise<void> {
   }
 }
 
-/** Each career keeps its own plans, so switching reloads the page. */
-export function chooseCareer(id: number): void {
+/** Address of the planner; without it the page is the home screen. */
+export const PLAN_HASH = "#plan";
+
+/**
+ * Opens the planner on a career, with the plan its store has selected. The page reloads when the
+ * hash changes (main.tsx), because the app reads the curriculum once, when it loads.
+ */
+export function openCareer(id: number): void {
   try {
     localStorage.setItem(KEY, String(id));
-    location.reload();
   } catch {
-    // Storage unavailable: the choice cannot survive a reload.
+    // Storage unavailable: the default career opens.
   }
+  location.hash = PLAN_HASH;
 }
 
-export const careerTitle = () =>
-  CAREER.id === SISTEMAS_ID ? "Licenciatura en Sistemas · Plan 2022" : CAREER.name;
+export const careerTitle = (career = CAREER) =>
+  career.id === SISTEMAS_ID ? "Licenciatura en Sistemas · Plan 2022" : career.name;

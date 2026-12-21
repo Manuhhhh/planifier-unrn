@@ -4,7 +4,8 @@ import type { Course, CourseCode, StudyPlan, Term } from "planner";
 
 const BASE_KEY = "planifier-unrn:plans:v1";
 /** Sistemas keeps the original key, so plans saved before careers existed are still there. */
-const key = () => (CAREER.id === SISTEMAS_ID ? BASE_KEY : `${BASE_KEY}:${CAREER.id}`);
+const keyOf = (careerId: number) =>
+  careerId === SISTEMAS_ID ? BASE_KEY : `${BASE_KEY}:${careerId}`;
 
 export interface Store {
   plans: StudyPlan[];
@@ -28,8 +29,11 @@ export function initialStore(): Store {
 
 const isTerm = (value: unknown): value is Term => value === 1 || value === 2;
 
-/** Rebuilds a plan from untrusted JSON, dropping anything that is not valid. */
-export function sanitizePlan(value: unknown, known: Set<CourseCode>): StudyPlan | undefined {
+/**
+ * Rebuilds a plan from untrusted JSON, dropping anything that is not valid. Without `known` any
+ * course code is taken, for when the career's courses are not loaded.
+ */
+export function sanitizePlan(value: unknown, known?: Set<CourseCode>): StudyPlan | undefined {
   if (value === null || typeof value !== "object") return undefined;
   const raw = value as Record<string, unknown>;
   if (typeof raw.id !== "string" || !isTerm(raw.startTerm) || !Number.isInteger(raw.startYear)) {
@@ -39,7 +43,7 @@ export function sanitizePlan(value: unknown, known: Set<CourseCode>): StudyPlan 
   const seen = new Set<CourseCode>();
   const codes = (list: unknown): CourseCode[] =>
     (Array.isArray(list) ? list : []).filter((code): code is CourseCode => {
-      if (typeof code !== "string" || !known.has(code) || seen.has(code)) return false;
+      if (typeof code !== "string" || (known && !known.has(code)) || seen.has(code)) return false;
       seen.add(code);
       return true;
     });
@@ -68,25 +72,48 @@ export function sanitizePlan(value: unknown, known: Set<CourseCode>): StudyPlan 
   );
 }
 
-export function load(curriculum: readonly Course[]): Store {
+/** The saved plans of a career; undefined when it has none. */
+export function readStore(careerId: number, curriculum?: readonly Course[]): Store | undefined {
   try {
-    const saved = JSON.parse(localStorage.getItem(key()) ?? "null");
-    const known = new Set(curriculum.map((course) => course.code));
+    const saved = JSON.parse(localStorage.getItem(keyOf(careerId)) ?? "null");
+    const known = curriculum && new Set(curriculum.map((course) => course.code));
     const plans = (Array.isArray(saved?.plans) ? saved.plans : [])
       .map((plan: unknown) => sanitizePlan(plan, known))
       .filter((plan: StudyPlan | undefined): plan is StudyPlan => plan !== undefined);
-    if (plans.length === 0) return initialStore();
+    if (plans.length === 0) return undefined;
     const selected = plans.find((plan: StudyPlan) => plan.id === saved.selectedId) ?? plans[0];
     return { plans, selectedId: selected.id };
   } catch {
-    return initialStore();
+    return undefined;
   }
 }
 
-export function save(store: Store): void {
+/** Saves the plans of a career; one left without plans leaves nothing behind. */
+export function writeStore(careerId: number, store: Store): void {
   try {
-    localStorage.setItem(key(), JSON.stringify(store));
+    if (store.plans.length === 0) localStorage.removeItem(keyOf(careerId));
+    else localStorage.setItem(keyOf(careerId), JSON.stringify(store));
   } catch {
     // Storage can be unavailable (private mode, quota); the planner still works without it.
   }
 }
+
+export const load = (curriculum: readonly Course[]): Store =>
+  readStore(CAREER.id, curriculum) ?? initialStore();
+
+export const save = (store: Store): void => writeStore(CAREER.id, store);
+
+/** Adds a plan to its career and leaves it as the one that opens. */
+export function addPlan(careerId: number, plan: StudyPlan): void {
+  const plans = readStore(careerId)?.plans ?? [];
+  writeStore(careerId, { plans: [...plans, plan], selectedId: plan.id });
+}
+
+/** A copy of the plan, with its own id and lists. */
+export const duplicatePlan = (plan: StudyPlan): StudyPlan => ({
+  ...plan,
+  id: newId(),
+  name: `${plan.name} (copia)`,
+  approved: [...plan.approved],
+  terms: plan.terms.map((courses) => [...courses]),
+});

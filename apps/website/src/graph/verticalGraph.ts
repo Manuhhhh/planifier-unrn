@@ -26,6 +26,7 @@ import {
   escape,
   keyArrow,
   text,
+  warningSign,
   wrapName,
 } from "./parts.ts";
 import type { CardBox, GraphOptions, KindEdge, PlanGraph } from "./planGraph.ts";
@@ -305,7 +306,7 @@ export function buildVerticalGraph(
     legend.forEach((entry, index) => {
       const y = rowY(index);
       if (entry.kind === "warning") {
-        key.push(text(PAD + 17, y, "!", 13, c.amber, 'font-weight="700" text-anchor="middle"'));
+        key.push(warningSign(PAD + 17, y - 4, c.amber));
       } else {
         key.push(keyArrow(PAD, y, entry.kind === "approved", c));
       }

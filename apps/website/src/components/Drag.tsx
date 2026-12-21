@@ -150,7 +150,7 @@ export function DragProvider({
         createPortal(
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed z-50 max-w-64 truncate rounded-control bg-garnet px-3 py-2 font-semibold text-garnet-ink shadow-[0_8px_24px_rgb(10_25_20/0.25)]"
+            className="pointer-events-none fixed z-50 max-w-64 truncate rounded-control bg-garnet-fill px-3 py-2 font-semibold text-garnet-ink shadow-[0_8px_24px_rgb(10_25_20/0.25)]"
             style={{ left: dragging.x + 14, top: dragging.y + 10 }}
           >
             {dragging.codes.length === 1

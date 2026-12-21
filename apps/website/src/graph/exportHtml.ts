@@ -11,10 +11,10 @@ const THEME_KEY = "planifier-unrn:view-theme";
 
 /** Page colours per theme, the app's own (style.css); the drawing inside brings its own. */
 const STYLES = `
-:root{--cloth:#12372f;--cloth-line:#3c5d54;--page:#fff;--bar:#fff;--ink:#16211d;--muted:#52625b;--line:#cdd6d0;--strong:#84948c;--tint:#e6ece8;--target:#12372f;--accent:#8c1d2f;--on-accent:#fff;--card:#fff;color-scheme:light}
-:root[data-theme=dark]{--cloth:#0d2a23;--cloth-line:#2f5146;--page:#121917;--bar:#18201d;--ink:#eaf0ed;--muted:#a3b3ab;--line:#3a4943;--strong:#6d7f77;--tint:#232e2a;--target:#1f5747;--accent:#e88d9b;--on-accent:#2b0a11;--card:#232e2a;color-scheme:dark}
+:root{--cloth:#12372f;--cloth-muted:#bdd0c8;--scrim:8 24 19;--cloth-line:#3c5d54;--page:#fff;--bar:#fff;--ink:#16211d;--muted:#52625b;--line:#cdd6d0;--strong:#84948c;--tint:#e6ece8;--target:#12372f;--accent:#8c1d2f;--fill:#8c1d2f;--on-accent:#fff;--card:#fff;color-scheme:light}
+:root[data-theme=dark]{--cloth:#0f1c38;--cloth-line:#33466e;--cloth-muted:#a9b8d3;--page:#0b0f18;--bar:#10151f;--ink:#e9edf5;--muted:#a0abbd;--line:#2a3446;--strong:#67758c;--tint:#1c2433;--target:#24488a;--accent:#e88d9b;--fill:#a32a41;--on-accent:#fff;--card:#1c2433;--scrim:2 5 12;color-scheme:dark}
 *{box-sizing:border-box}
-::selection{background:var(--accent);color:var(--on-accent)}
+::selection{background:var(--fill);color:var(--on-accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Libre Franklin Variable","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
 header{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 24px;background:var(--cloth);color:#fff}
@@ -22,7 +22,7 @@ header :focus-visible{outline-color:#fff}
 .mark{flex:none;width:28px;height:28px}
 .brand{margin-right:auto;min-width:0}
 .brand strong{display:block;font-size:18px;font-weight:600;line-height:1.3}
-.brand span{display:block;font-size:14px;color:#bdd0c8}
+.brand span{display:block;font-size:14px;color:var(--cloth-muted)}
 button{font:inherit;color:inherit;cursor:pointer}
 button.theme{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:2px;background:none}
 button.theme:hover{background:var(--cloth-line)}
@@ -39,12 +39,12 @@ button.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-wid
 #board{margin:0 auto}
 #board svg{display:block;width:100%;height:auto}
 #board .card{cursor:pointer;outline:none;transition:opacity .15s}
-.dim{position:fixed;inset:0;z-index:100;background:rgb(8 24 19/.92);opacity:0;transition:opacity .2s}
+.dim{position:fixed;inset:0;z-index:100;background:rgb(var(--scrim)/.92);opacity:0;transition:opacity .2s}
 .dim.show{opacity:1}
 .dim .top{position:absolute;inset:0 0 auto 0;display:flex;align-items:flex-start;gap:12px;height:72px;padding:16px 24px;background:var(--cloth);color:#fff}
 .dim .top div{margin-right:auto}
 .dim h2{margin:0;font-size:18px;font-weight:600}
-.dim p{margin:0;font-size:14px;color:#bdd0c8}
+.dim p{margin:0;font-size:14px;color:var(--cloth-muted)}
 .dim button{height:40px;padding:0 14px;border:1px solid var(--cloth-line);border-radius:2px;background:none;color:#fff}
 .dim button:hover,.dim button:focus-visible{border-color:#fff;outline-color:#fff}
 .dim img{position:fixed;z-index:102;max-width:none;opacity:0;transition:opacity .2s}
@@ -54,15 +54,16 @@ button.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-wid
 .fly .in.small{padding:4px 8px;font-size:11px;line-height:13px}
 .fly b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
 .fly small{display:block;font-size:10px;color:var(--muted)}
-.fly.root .in{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.fly.root .in{border-color:var(--accent);background:var(--fill);color:var(--on-accent)}
 .fly.root small{color:inherit}
 #board [data-from]{transition:opacity .15s}
 #board .card:focus-visible>rect{stroke:var(--accent);stroke-width:2}
 #board svg.focusing .card{opacity:.3}
 #board svg.focusing .card.rel{opacity:1}
 #board svg.focusing .card.rel>rect{stroke:var(--accent);stroke-width:2}
-#board svg.focusing .card.pick>rect{fill:var(--accent)}
+#board svg.focusing .card.pick>rect{fill:var(--fill)}
 #board svg.focusing .card.pick>text{fill:var(--on-accent)}
+#board svg.focusing .card.pick>.sign{stroke:var(--on-accent)}
 #board svg.focusing [data-from]{opacity:.2}
 #board svg.focusing [data-from].rel{opacity:1;stroke:var(--accent);stroke-width:3;marker-end:url(#${HEAD_FOCUSED})}
 @media (prefers-reduced-motion:reduce){#board *,.dim,.dim img{transition:none!important}}

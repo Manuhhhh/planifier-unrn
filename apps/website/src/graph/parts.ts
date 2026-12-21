@@ -18,21 +18,23 @@ export const PALETTES = {
     amber: "#805300",
     amberTint: "#fbf3e0",
     accent: "#8c1d2f",
+    fill: "#8c1d2f",
     onAccent: "#fffffe",
     edge: "#74857d",
   },
   dark: {
-    page: "#121917",
-    column: "#1a2320",
-    card: "#232e2a",
-    ink: "#eaf0ed",
-    muted: "#a3b3ab",
-    line: "#3a4943",
+    page: "#0b0f18",
+    column: "#121824",
+    card: "#1c2433",
+    ink: "#e9edf5",
+    muted: "#a0abbd",
+    line: "#313c50",
     amber: "#e2b557",
     amberTint: "#2e2613",
     accent: "#e88d9b",
-    onAccent: "#2b0a11",
-    edge: "#82958c",
+    fill: "#a32a41",
+    onAccent: "#ffffff",
+    edge: "#7f8da5",
   },
 } as const satisfies Record<GraphTheme, Record<string, string>>;
 export type Palette = (typeof PALETTES)[GraphTheme];
@@ -42,6 +44,10 @@ export const FONT_FAMILY =
   "'Libre Franklin Variable', 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif";
 /** Characters of the course name that fit on one line of a card. */
 export const LINE_CHARS = 30;
+
+/** The app's warning sign, centred on a point. */
+export const warningSign = (x: number, y: number, colour: string) =>
+  `<path class="sign" transform="translate(${x - 7} ${y - 7}) scale(0.58)" d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01" fill="none" stroke="${colour}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 export const escape = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -96,7 +102,7 @@ export function cardState(
   return related.has(code) ? "related" : "dimmed";
 }
 
-/** A course: its name on up to two lines and its data. The one in focus is filled with the accent. */
+/** A course: its name on up to two lines and its data. The one in focus is filled. */
 export function courseCard({
   code,
   course,
@@ -131,7 +137,7 @@ export function courseCard({
   const metaFill = picked ? c.onAccent : warning ? c.amber : c.muted;
   return [
     `<g class="card${state && ` ${state}`}" data-code="${code}"${state === "dimmed" ? ' opacity="0.3"' : ""}${attributes}>`,
-    `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="2" fill="${picked ? c.accent : warning ? c.amberTint : c.card}" stroke="${stroke}" stroke-width="${state === "related" ? 2 : 1}"/>`,
+    `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="2" fill="${picked ? c.fill : warning ? c.amberTint : c.card}" stroke="${stroke}" stroke-width="${state === "related" ? 2 : 1}"/>`,
     ...lines.map((line, index) =>
       text(left, top + index * lineH, line, size, picked ? c.onAccent : c.ink, 'font-weight="600"'),
     ),
@@ -142,18 +148,7 @@ export function courseCard({
       10,
       metaFill,
     ),
-    ...(warning
-      ? [
-          text(
-            x + width - 9,
-            y + height - 8,
-            "!",
-            13,
-            metaFill,
-            'font-weight="700" text-anchor="end"',
-          ),
-        ]
-      : []),
+    ...(warning ? [warningSign(x + width - 14, y + height - 13, metaFill)] : []),
     "</g>",
   ].join("");
 }

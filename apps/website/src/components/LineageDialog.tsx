@@ -117,7 +117,7 @@ export function LineageDialog({
   return (
     <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 z-50">
       <motion.div
-        className="absolute inset-0 bg-[rgb(8_24_19/0.92)]"
+        className="absolute inset-0 bg-[rgb(var(--scrim)/0.92)]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -215,7 +215,7 @@ function FlyingCard({ card, root, small, from, to, onLanded }: FlyingProps) {
       <div
         className={`h-full rounded-control border ${small ? "px-2 pt-1 text-[11px] leading-[13px]" : "px-[11px] pt-[7px] text-[12px] leading-[15px]"} ${
           root
-            ? "border-garnet bg-garnet text-garnet-ink"
+            ? "border-garnet bg-garnet-fill text-garnet-ink"
             : "border-line bg-sheet text-ink dark:bg-tint"
         }`}
       >

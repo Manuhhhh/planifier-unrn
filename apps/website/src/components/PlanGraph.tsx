@@ -12,11 +12,11 @@ import { useCoarsePointer } from "../hooks/useCoarsePointer.ts";
 import { useDarkMode } from "../hooks/useDarkMode.ts";
 import { useNarrowScreen } from "../hooks/useNarrowScreen.ts";
 import { planSlug } from "../planFile.ts";
-import { Download } from "./icons.tsx";
+import { ChevronDown, Download } from "./icons.tsx";
 import { LineageDialog } from "./LineageDialog.tsx";
 import type { Place } from "./LineageDialog.tsx";
 import { Menu } from "./Menu.tsx";
-import { Segmented } from "./ui.tsx";
+import { Button, Segmented } from "./ui.tsx";
 
 const FORMATS: { value: ImageFormat; label: string }[] = [
   { value: "png", label: "Imagen PNG" },
@@ -113,7 +113,7 @@ export function PlanGraph({ plan }: { plan: StudyPlan }) {
     try {
       exportInteractive(plan, CURRICULUM, rows, style, planSlug(plan));
     } catch {
-      setError("No se pudo exportar la página.");
+      setError("No se pudo descargar el HTML.");
     }
   };
 
@@ -137,19 +137,23 @@ export function PlanGraph({ plan }: { plan: StudyPlan }) {
             ? "Todavía no hay materias en este plan."
             : "Señalá una materia para seguir sus correlativas. Con un clic la ves aparte."}
         </p>
-        <Menu
-          items={[
-            ...FORMATS.map(({ value, label }) => ({
+        {/* The HTML page is the usual download; the still images are one step further. */}
+        <div className="ml-auto flex gap-px">
+          <Button variant="primary" onClick={saveInteractive}>
+            <Download /> {busy ? "Descargando…" : "Descargar HTML"}
+          </Button>
+          <Menu
+            label="Descargar en otro formato"
+            items={FORMATS.map(({ value, label }) => ({
               label,
               disabled: busy !== undefined,
               onSelect: () => save(value),
-            })),
-            { label: "Página web interactiva", onSelect: saveInteractive },
-          ]}
-          className="ml-auto inline-flex h-9 items-center gap-2 rounded-control bg-garnet px-4 font-semibold text-garnet-ink hover:bg-garnet-deep max-md:h-11"
-        >
-          <Download /> {busy ? "Descargando…" : "Descargar"}
-        </Menu>
+            }))}
+            className="flex h-9 w-9 items-center justify-center rounded-control bg-garnet-fill text-garnet-ink hover:bg-garnet-deep max-md:size-11"
+          >
+            <ChevronDown />
+          </Menu>
+        </div>
       </div>
       {error && (
         <p role="alert" className="border-b border-line bg-ochre-tint px-6 py-3 text-ochre">
@@ -157,7 +161,7 @@ export function PlanGraph({ plan }: { plan: StudyPlan }) {
         </p>
       )}
       {/* An <img> never runs anything inside the SVG, so plan names can't inject markup. */}
-      <div className="min-h-0 flex-1 overflow-auto bg-white dark:bg-[#121917]">
+      <div className="min-h-0 flex-1 overflow-auto bg-white dark:bg-[#0b0f18]">
         {/* Grows to fill the panel (up to a limit, so text stays readable) and scrolls when narrow. */}
         <div
           ref={board}

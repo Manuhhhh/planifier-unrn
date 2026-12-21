@@ -1,5 +1,5 @@
 import { AnimatePresence } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import {
   APPROVED_SLOT,
   addCourse,
@@ -9,17 +9,18 @@ import {
   locate,
   problemsFor,
   searchCourses,
+  stepSlot,
 } from "planner";
 import type { Course, CourseCode, StudyPlan } from "planner";
 import { CAREER, CURRICULUM, SISTEMAS_ID } from "../career.ts";
 import { byCode, nameOf } from "../courses.ts";
 import { useCoarsePointer } from "../hooks/useCoarsePointer.ts";
-import { courseMeta, describeProblem, slotLabel, yearLabel } from "../labels.ts";
+import { courseMeta, summarizeProblems, slotLabel, yearLabel } from "../labels.ts";
 import { useDrag } from "./Drag.tsx";
 import { SELECTION_SHEET_ROOM, SelectionSheet } from "./SelectionSheet.tsx";
 import { useTraceTarget } from "./Trace.tsx";
-import { ChevronDown, Plus } from "./icons.tsx";
-import { fieldClass, selectClass } from "./ui.tsx";
+import { ArrowRight, ChevronDown, Plus } from "./icons.tsx";
+import { Button, fieldClass, selectClass } from "./ui.tsx";
 
 interface Props {
   plan: StudyPlan;
@@ -61,6 +62,27 @@ export function CourseList({
   // The selection belongs to the cuatrimestre it was made for.
   useEffect(() => setSelected([]), [plan.active]);
 
+  const root = useRef<HTMLDivElement>(null);
+  const advance = () => {
+    onChange(stepSlot(plan, 1));
+    // The list is another one now, so it starts from its top; a phone scrolls the whole page.
+    root.current?.parentElement?.scrollTo({ top: 0 });
+  };
+
+  // Enter moves on too, unless it belongs to something: a focused control, a dialog or a search.
+  const onEnter = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key !== "Enter" || event.repeat || event.defaultPrevented) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (document.querySelector("[aria-modal=true], [role=menu]")) return;
+    const target = event.target as HTMLElement;
+    if (target === document.body || (target.id === "course-search" && !searching)) advance();
+  });
+  useEffect(() => {
+    const listener = (event: KeyboardEvent) => onEnter(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
+
   const { dragging, begin, justDragged } = useDrag();
   const covered = new Set(dragging?.source.order ? dragging.codes : []);
 
@@ -97,7 +119,7 @@ export function CourseList({
 
   // The room for the sheet is kept whether or not something is selected, so selecting never moves the list.
   return (
-    <div className={touch ? SELECTION_SHEET_ROOM : "pb-6"}>
+    <div ref={root} className={touch ? SELECTION_SHEET_ROOM : "pb-6"}>
       <div className="z-10 border-b border-line bg-sheet px-4 py-4 md:sticky md:top-0 md:px-6">
         <label className="mb-3 flex items-center justify-between gap-3" data-guide="destination">
           <span className="font-semibold whitespace-nowrap">Agregar en</span>
@@ -114,6 +136,15 @@ export function CourseList({
             <option value={plan.terms.length}>Un cuatrimestre nuevo</option>
           </select>
         </label>
+        <Button
+          data-guide="next-slot"
+          aria-keyshortcuts="Enter"
+          onClick={advance}
+          className="mb-3 w-full"
+        >
+          Siguiente cuatrimestre <ArrowRight />
+          <kbd className="ml-auto font-sans text-sm text-muted max-md:hidden">Enter</kbd>
+        </Button>
         <input
           id="course-search"
           data-guide="course-search"
@@ -250,11 +281,9 @@ function CourseRow({
             Desaprobada: agregala para volver a cursarla.
           </span>
         )}
-        {problems.map((problem) => (
-          <span key={JSON.stringify(problem)} className="block text-sm text-ochre">
-            {describeProblem(problem, plan, nameOf)}
-          </span>
-        ))}
+        {problems.length > 0 && (
+          <span className="block text-sm text-muted">{summarizeProblems(problems, nameOf)}</span>
+        )}
       </span>
       <Plus className="mt-0.5 size-5 text-line-strong group-hover:text-garnet group-focus-visible:text-garnet" />
     </button>

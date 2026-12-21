@@ -9,7 +9,7 @@ export interface GuideStep {
 export const GUIDE_STEPS: GuideStep[] = [
   {
     title: "Elegí el cuatrimestre",
-    text: "Las materias que sumes van al cuatrimestre marcado en verde. Lo cambiás acá, o tocando cualquier columna del plan.",
+    text: "Las materias que sumes van al cuatrimestre marcado en verde. Lo cambiás acá o tocando una columna; con Enter pasás al siguiente.",
     target: "destination",
   },
   {

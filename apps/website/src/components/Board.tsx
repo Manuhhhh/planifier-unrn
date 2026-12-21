@@ -12,13 +12,17 @@ import {
   removeCourse,
   removeTerm,
   slotCourses,
+  termOf,
   toggleFailed,
 } from "planner";
 import type { CourseCode, PlanProblem, StudyPlan } from "planner";
 import { CURRICULUM } from "../career.ts";
 import { byCode, nameOf, plural } from "../courses.ts";
-import { describeProblem, slotLabel } from "../labels.ts";
+import { describeProblem, ordinal, slotLabel } from "../labels.ts";
+import { ribbonPath } from "../ribbon.ts";
+import type { Box } from "../ribbon.ts";
 import type { Trace, TraceLink } from "../trace.ts";
+import { useCoarsePointer } from "../hooks/useCoarsePointer.ts";
 import { useConfirm } from "./Confirm.tsx";
 import { useDrag } from "./Drag.tsx";
 import { Menu } from "./Menu.tsx";
@@ -58,17 +62,24 @@ export function Board({ plan, onChange, onPick }: Props) {
 
   // The cuatrimestre that receives courses is always in view.
   useEffect(() => {
-    const column = scroller.current?.querySelector(`[data-slot="${plan.active}"]`);
-    if (matchMedia("(min-width: 768px)").matches) {
-      column?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    const board = scroller.current;
+    if (!board || !matchMedia("(min-width: 768px)").matches) return;
+    // The last one brings the button that adds another with it, so that button stays put on
+    // screen however many are added.
+    if (plan.active === plan.terms.length - 1) {
+      board.scrollTo({ left: board.scrollWidth, behavior: "smooth" });
+    } else {
+      board
+        .querySelector(`[data-slot="${plan.active}"]`)
+        ?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     }
-  }, [plan.active, plan.id]);
+  }, [plan.active, plan.id, plan.terms.length]);
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <Summary plan={plan} problems={problems} onChange={onChange} />
-      <div ref={scroller} data-board className="min-h-0 flex-1 p-4 md:overflow-auto md:p-6">
-        <div className="relative flex min-h-full gap-6 max-md:flex-col md:w-max">
+      <div ref={scroller} data-board className="board min-h-0 flex-1 p-4 md:overflow-auto md:p-5">
+        <div className="relative flex min-h-full gap-5 max-md:flex-col md:w-max">
           {slots.map((slot) => (
             <Column
               key={slot}
@@ -86,7 +97,7 @@ export function Board({ plan, onChange, onPick }: Props) {
               onChange(addTo(plan, [], plan.terms.length));
               onPick();
             }}
-            className={`${columnWidthClass} flex h-14 items-center justify-center gap-2 rounded-control border border-dashed border-line-strong md:w-48 ${
+            className={`${columnWidthClass} flex h-14 items-center justify-center gap-2 rounded-control border border-dashed border-line-strong ${
               dragging?.over === plan.terms.length
                 ? "border-solid border-garnet bg-garnet-tint"
                 : "hover:border-solid hover:border-ink hover:bg-sheet"
@@ -97,6 +108,65 @@ export function Board({ plan, onChange, onPick }: Props) {
           {trace && !dragging && <Ribbon trace={trace} plan={plan} />}
         </div>
       </div>
+      <Beyond scroller={scroller} plan={plan} />
+    </div>
+  );
+}
+
+/** Names the cuatrimestres that are off to a side and goes to them; absent when all are in view. */
+function Beyond({
+  scroller,
+  plan,
+}: {
+  scroller: React.RefObject<HTMLDivElement | null>;
+  plan: StudyPlan;
+}) {
+  const [hidden, setHidden] = useState({ before: 0, after: 0 });
+  const slots = plan.terms.length + 1;
+
+  useEffect(() => {
+    const board = scroller.current;
+    if (!board) return;
+    const measure = () => {
+      const { left, right } = board.getBoundingClientRect();
+      const boxes = [...board.querySelectorAll("section[data-slot]")].map((column) =>
+        column.getBoundingClientRect(),
+      );
+      const before = boxes.filter((box) => (box.left + box.right) / 2 < left).length;
+      const after = boxes.filter((box) => (box.left + box.right) / 2 > right).length;
+      setHidden((now) => (now.before === before && now.after === after ? now : { before, after }));
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(board);
+    board.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      resize.disconnect();
+      board.removeEventListener("scroll", measure);
+    };
+  }, [scroller, slots]);
+
+  if (hidden.before === 0 && hidden.after === 0) return null;
+  const go = (direction: 1 | -1) => {
+    const board = scroller.current!;
+    board.scrollBy({ left: direction * (board.clientWidth - 40), behavior: "smooth" });
+  };
+  const describe = (count: number, slot: number) =>
+    `${slotLabel(plan, slot)}${count > 1 ? ` y ${count - 1} más` : ""}`;
+  return (
+    <div className="flex h-10 shrink-0 items-center justify-between border-t border-line px-2 max-md:hidden">
+      {hidden.before > 0 ? (
+        <Button variant="quiet" onClick={() => go(-1)}>
+          <ArrowLeft /> {describe(hidden.before, hidden.before - 1 + APPROVED_SLOT)}
+        </Button>
+      ) : (
+        <span />
+      )}
+      {hidden.after > 0 && (
+        <Button variant="quiet" onClick={() => go(1)}>
+          {describe(hidden.after, slots - hidden.after + APPROVED_SLOT)} <ArrowRight />
+        </Button>
+      )}
     </div>
   );
 }
@@ -256,13 +326,14 @@ function Column({
       data-testid="slot"
       aria-label={label}
       aria-current={active || undefined}
-      className={`${columnWidthClass} flex scroll-m-6 flex-col rounded-control border bg-sheet transition-colors duration-150 ${
+      className={`${columnWidthClass} flex flex-col rounded-control border bg-sheet transition-colors duration-150 ${
         over ? "border-garnet bg-garnet-tint" : active ? "border-target" : "border-line"
       }`}
     >
       <div
-        className={`flex items-start gap-1 border-b py-1.5 pr-1.5 ${
-          active ? "on-cloth border-target bg-target text-cloth-ink" : "border-line"
+        data-block
+        className={`z-3 flex items-start gap-1 border-b md:sticky md:-top-5 py-1.5 pr-1.5 ${
+          active ? "on-cloth border-target bg-target text-cloth-ink" : "border-line bg-sheet"
         }`}
         {...(courses.length > 0 ? trace : {})}
       >
@@ -272,10 +343,13 @@ function Column({
           onClick={choose}
           className="min-w-0 flex-1 px-3 py-1 text-left -outline-offset-2"
         >
-          <span className="block font-semibold">{label}</span>
+          <span className="block text-lg leading-snug font-semibold">
+            {slot === APPROVED_SLOT ? label : termOf(plan, slot).year}
+          </span>
           <span className={`block text-sm ${active ? "text-cloth-muted" : "text-muted"}`}>
-            {plural(courses.length)}
-            {slot !== APPROVED_SLOT && hours > 0 && ` · ${hours} h`}
+            {slot === APPROVED_SLOT
+              ? plural(courses.length)
+              : `${ordinal(termOf(plan, slot).term)} cuatrimestre${hours > 0 ? ` · ${hours} h` : ""}`}
           </span>
         </button>
         {(courses.length > 0 || items.length > 1) && (
@@ -307,7 +381,7 @@ function Column({
       </ul>
 
       {/* The bottom of a column says what can be done with it, in place of a separate guide. */}
-      <div className="p-2 pt-0">
+      <div data-block className="p-2 pt-0">
         {dragging ? (
           <DropHint plan={plan} slot={slot} codes={dragging.codes} />
         ) : active ? (
@@ -361,7 +435,7 @@ function DropHint({
 }
 
 const ROLE_CLASS = {
-  focus: "border-garnet bg-garnet text-garnet-ink",
+  focus: "border-garnet bg-garnet-fill text-garnet-ink",
   needs: "border-garnet bg-garnet-tint",
   enables: "border-garnet bg-garnet-tint",
 } as const;
@@ -379,7 +453,8 @@ function PlannedCourse({
   plan: StudyPlan;
   onChange: (plan: StudyPlan) => void;
 }) {
-  const { trace } = useTrace();
+  const { codes, trace, show, hide } = useTrace();
+  const touch = useCoarsePointer();
   const target = useTraceTarget([code]);
   const { dragging, begin, justDragged } = useDrag();
   const failed = plan.failed?.includes(code) ?? false;
@@ -429,12 +504,18 @@ function PlannedCourse({
       onPointerDown={(event) => {
         if (!(event.target as Element).closest("button")) begin(event, { code });
       }}
+      // A finger has nothing to point with: a tap shows the relations, another one hides them.
+      onClick={(event) => {
+        if (!touch || (event.target as Element).closest("button")) return;
+        if (codes?.length === 1 && codes[0] === code) hide();
+        else show([code]);
+      }}
       onClickCapture={(event) => justDragged() && event.stopPropagation()}
       className={`relative z-2 cursor-grab rounded-control border transition-[background-color,border-color,color] duration-150 ${
         role
           ? ROLE_CLASS[role]
           : faded
-            ? "border-line bg-sheet text-muted"
+            ? `bg-sheet text-muted ${issues ? "border-ochre" : "border-line"}`
             : issues
               ? "border-ochre bg-ochre-tint"
               : "border-line bg-sheet"
@@ -463,7 +544,7 @@ function PlannedCourse({
       </div>
       {issues && (
         <ul
-          className={`flex flex-col gap-1 px-3 pb-2 text-sm leading-snug ${role === "focus" || faded ? "" : "text-ochre"}`}
+          className={`flex flex-col gap-1 px-3 pb-2 text-sm leading-snug text-ochre ${role === "focus" ? "bg-ochre-tint pt-2" : ""}`}
         >
           {issues.problems.map((problem) => (
             <li key={JSON.stringify(problem)}>{describeProblem(problem, plan, nameOf)}</li>
@@ -492,24 +573,35 @@ function Ribbon({ trace, plan }: { trace: Trace; plan: StudyPlan }) {
     const board = svg.current?.parentElement;
     if (!board || matchMedia("(max-width: 767px)").matches) return;
     const origin = board.getBoundingClientRect();
-    const boxOf = (code: CourseCode) =>
-      board.querySelector(`[data-planned="${code}"]`)?.getBoundingClientRect();
+    const boxOf = (element: Element): Box => {
+      const { left, right, top, bottom } = element.getBoundingClientRect();
+      return {
+        left: left - origin.left,
+        right: right - origin.left,
+        top: top - origin.top,
+        bottom: bottom - origin.top,
+      };
+    };
+    const columns = [...board.querySelectorAll<HTMLElement>("section[data-slot]")];
+    const place = (code: CourseCode) => {
+      const card = board.querySelector(`[data-planned="${code}"]`);
+      const column = columns.findIndex((entry) => entry.contains(card));
+      return card && { box: boxOf(card), column };
+    };
     setBands(
       trace.links.flatMap((link) => {
-        const from = boxOf(link.from);
-        const to = boxOf(link.to);
+        const from = place(link.from);
+        const to = place(link.to);
         if (!from || !to) return [];
-        const conflict = to.left <= from.left;
-        const x1 = from.right - origin.left;
-        const y1 = from.top + Math.min(from.height / 2, 20) - origin.top;
-        const y2 = to.top + Math.min(to.height / 2, 20) - origin.top;
-        // Out of order, it turns back on the right side of both instead of crossing them.
-        const x2 = (conflict ? to.right : to.left) - origin.left;
-        const bend = conflict ? 26 : Math.max(18, (x2 - x1) / 2);
-        const d = conflict
-          ? `M${x1} ${y1}C${Math.max(x1, x2) + bend} ${y1} ${Math.max(x1, x2) + bend} ${y2} ${x2} ${y2}`
-          : `M${x1} ${y1}C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`;
-        return [{ ...link, d, conflict }];
+        const conflict = to.column <= from.column;
+        const [first, last] = conflict ? [to.column, from.column] : [from.column, to.column];
+        const between = columns.slice(first + 1, last).map((column) => ({
+          left: boxOf(column).left,
+          right: boxOf(column).right,
+          blocks: [...column.querySelectorAll("[data-block], [data-planned]")].map(boxOf),
+        }));
+        if (conflict) between.reverse();
+        return [{ ...link, d: ribbonPath(from.box, to.box, between), conflict }];
       }),
     );
   }, [trace, plan]);

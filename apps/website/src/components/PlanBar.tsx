@@ -6,7 +6,7 @@ import { CURRICULUM } from "../career.ts";
 import { plural } from "../courses.ts";
 import { downloadText } from "../download.ts";
 import { MAX_PLAN_FILE_BYTES, parsePlanFile, planFileName, serializePlan } from "../planFile.ts";
-import { defaultStart, newId } from "../storage.ts";
+import { defaultStart, duplicatePlan, newId } from "../storage.ts";
 import { useConfirm } from "./Confirm.tsx";
 import { Menu } from "./Menu.tsx";
 import { ChevronDown, Close, Copy, Download, Eraser, Pencil, Plus, Upload } from "./icons.tsx";
@@ -74,14 +74,7 @@ export function PlanBar({ plans, plan, onSelect, onAdd, onChange, onRemove, chil
     {
       label: "Duplicar",
       icon: <Copy />,
-      onSelect: () =>
-        onAdd({
-          ...plan,
-          id: newId(),
-          name: `${plan.name} (copia)`,
-          approved: [...plan.approved],
-          terms: plan.terms.map((courses) => [...courses]),
-        }),
+      onSelect: () => onAdd(duplicatePlan(plan)),
     },
     {
       label: "Guardar en un archivo",

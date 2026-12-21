@@ -17,6 +17,7 @@ import {
   escape,
   keyArrow,
   text,
+  warningSign,
   LINE_CHARS,
   HEAD,
 } from "./parts.ts";
@@ -528,7 +529,7 @@ export function buildPlanGraph(
     legend.forEach((entry, index) => {
       const y = rowY(index);
       if (entry.kind === "warning") {
-        key.push(text(PAD + 17, y, "!", 13, c.amber, 'font-weight="700" text-anchor="middle"'));
+        key.push(warningSign(PAD + 17, y - 4, c.amber));
       } else if (entry.kind === "outer") {
         key.push(
           `<path d="M${PAD} ${y - 3} L${PAD + 6} ${y - 3} Q${PAD + 10} ${y - 3} ${PAD + 10} ${y - 7} Q${PAD + 10} ${y - 11} ${PAD + 14} ${y - 11} L${PAD + 20} ${y - 11} Q${PAD + 24} ${y - 11} ${PAD + 24} ${y - 7} Q${PAD + 24} ${y - 3} ${PAD + 28} ${y - 3} L${PAD + 34} ${y - 3}" fill="none" stroke="${c.edge}" stroke-width="1.5" marker-end="url(#${HEAD})"/>`,

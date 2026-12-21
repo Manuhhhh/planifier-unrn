@@ -5,13 +5,17 @@ import { AppSkeleton } from "./components/AppSkeleton.tsx";
 import "./style.css";
 
 // The app (motion, curriculum, planner) loads on its own so the skeleton paints first.
-// The career is chosen first: modules of the app read its curriculum when they load.
+// The career is chosen first: modules of the app read its curriculum when they load. That is also
+// why going between the home screen and the planner reloads the page.
 const App = lazy(async () => {
-  const { loadCareer } = await import("./career.ts");
+  const { PLAN_HASH, loadCareer } = await import("./career.ts");
+  if (location.hash !== PLAN_HASH) return { default: (await import("./Home.tsx")).Home };
   await loadCareer();
   const module = await import("./App.tsx");
   return { default: module.App };
 });
+
+window.addEventListener("hashchange", () => location.reload());
 
 createRoot(document.getElementById("app")!).render(
   <StrictMode>

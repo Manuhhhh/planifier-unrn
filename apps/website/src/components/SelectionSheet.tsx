@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import type { CourseCode, StudyPlan } from "planner";
-import { nameOf } from "../courses.ts";
 import { CourseRelations } from "./TraceBar.tsx";
 import { Button } from "./ui.tsx";
 
@@ -35,7 +34,6 @@ export function SelectionSheet({
       exit={{ y: "100%" }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
     >
-      <p className="font-semibold text-garnet">{nameOf(shown)}</p>
       <div className="min-h-0 overflow-auto text-sm">
         <CourseRelations key={shown} code={shown} plan={plan} />
       </div>

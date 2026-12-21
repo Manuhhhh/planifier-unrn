@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Academic cloth: bottle green frames the app and marks the cuatrimestre that receives courses,
+ * Academic cloth: bottle green (navy on black in the dark theme) frames the app and marks the cuatrimestre that receives courses,
  * garnet marks what is pointed at or about to happen, ochre marks a conflict. Nothing else has
  * colour. Components use these names, never a raw colour, so both themes stay in step.
  */
@@ -23,35 +23,42 @@
   --line: #cdd6d0;
   --line-strong: #84948c;
   --garnet: #8c1d2f;
+  --garnet-fill: #8c1d2f;
   --garnet-deep: #6f1425;
   --garnet-ink: #ffffff;
   --garnet-tint: #f8ecee;
   --ochre: #805300;
   --ochre-tint: #fbf3e0;
+  --scrim: 8 24 19;
   --ok: #1f6a4a;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2352625b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  --chevron-cloth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 }
 
 :root.dark {
   color-scheme: dark;
-  --cloth: #0d2a23;
-  --cloth-ink: #f2f7f4;
-  --cloth-muted: #a3bcb2;
-  --cloth-line: #2f5146;
-  --target: #1f5747;
-  --page: #0f1513;
-  --sheet: #18201d;
-  --tint: #232e2a;
-  --ink: #eaf0ed;
-  --muted: #a3b3ab;
-  --line: #34423c;
-  --line-strong: #6d7f77;
+  --cloth: #0f1c38;
+  --cloth-ink: #f3f6fc;
+  --cloth-muted: #a9b8d3;
+  --cloth-line: #33466e;
+  --target: #24488a;
+  --page: #080b12;
+  --sheet: #10151f;
+  --tint: #1c2433;
+  --ink: #e9edf5;
+  --muted: #a0abbd;
+  --line: #2a3446;
+  --line-strong: #67758c;
   --garnet: #e88d9b;
-  --garnet-deep: #f2a9b4;
-  --garnet-ink: #2b0a11;
+  --garnet-fill: #a32a41;
+  --garnet-deep: #b83a53;
+  --garnet-ink: #ffffff;
   --garnet-tint: #361c22;
   --ochre: #e2b557;
   --ochre-tint: #2e2613;
-  --ok: #7cc7a2;
+  --scrim: 2 5 12;
+  --ok: #8fbcf2;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a0abbd' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 }
 
 @theme inline {
@@ -69,6 +76,7 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-garnet: var(--garnet);
+  --color-garnet-fill: var(--garnet-fill);
   --color-garnet-deep: var(--garnet-deep);
   --color-garnet-ink: var(--garnet-ink);
   --color-garnet-tint: var(--garnet-tint);
@@ -88,7 +96,7 @@
     caret-color: var(--garnet);
   }
   ::selection {
-    background: var(--garnet);
+    background: var(--garnet-fill);
     color: var(--garnet-ink);
   }
   :focus-visible {
@@ -106,10 +114,73 @@
   select {
     cursor: pointer;
   }
+  select {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: var(--chevron);
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+  }
+  .on-cloth select {
+    background-image: var(--chevron-cloth);
+  }
   h1,
   h2,
   h3 {
     text-wrap: balance;
+  }
+}
+
+/*
+ * As many whole columns as fit, never one cut in half: the width of a column divides the board,
+ * and scrolling stops on column edges.
+ */
+.board {
+  --columns: 2;
+  --column-gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .board {
+    container-type: inline-size;
+    scroll-padding: var(--column-gap);
+    scroll-snap-type: x mandatory;
+  }
+  .board > div {
+    --columns: 2;
+    --column: calc((100cqw - (var(--columns) - 1) * var(--column-gap)) / var(--columns));
+  }
+  @container (min-width: 660px) {
+    .board > div {
+      --columns: 3;
+    }
+  }
+  @container (min-width: 880px) {
+    .board > div {
+      --columns: 4;
+    }
+  }
+  @container (min-width: 1110px) {
+    .board > div {
+      --columns: 5;
+    }
+  }
+  @container (min-width: 1340px) {
+    .board > div {
+      --columns: 6;
+    }
+  }
+  @container (min-width: 1570px) {
+    .board > div {
+      --columns: 7;
+    }
+  }
+  .board [data-slot] {
+    scroll-snap-align: start;
+  }
+  /* The board scrolls by itself when something is dragged to its side; stops would hold it back. */
+  :root[data-dragging] .board {
+    scroll-snap-type: none;
   }
 }
 
