@@ -8,47 +8,33 @@ export interface GuideStep {
 // Content specific to this planner; GuideOverlay (the player) is generic over any GuideStep[].
 export const GUIDE_STEPS: GuideStep[] = [
   {
-    title: "Así se usa el planificador",
-    text: "Te muestro, paso a paso, dónde está cada cosa. Dale «Siguiente» para seguir, o cerrá esto cuando quieras.",
-  },
-  {
-    title: "Buscá materias",
-    text: "Escribí acá para buscar por nombre o contenido: entiende sinónimos y no le importan los acentos.",
-    target: "course-search",
-  },
-  {
-    title: "«Solo habilitadas»",
-    text: "Por defecto solo ves lo que podés cursar ya. Desactivá esto para ver el resto, con lo que le falta a cada una.",
-    target: "only-enabled",
+    title: "Elegí el cuatrimestre",
+    text: "Las materias que sumes van al cuatrimestre marcado en verde. Lo cambiás acá, o tocando cualquier columna del plan.",
+    target: "destination",
   },
   {
     title: "Agregá materias",
-    text: "Tocá una materia para sumarla al cuatrimestre actual. Lo que no encaje ahí queda marcado con una advertencia.",
+    text: "Primero aparecen las que podés cursar en ese cuatrimestre. Hacé clic para agregarlas, o arrastralas hasta la columna que quieras. Si deslizás por la lista, tomás varias juntas.",
     target: "course-list",
   },
   {
-    title: "Movete entre cuatrimestres",
-    text: "Con «Anterior» y «Siguiente» recorrés el plan. Un cuatrimestre puede quedar vacío sin problema.",
-    target: "stepper",
+    title: "Buscá por nombre o tema",
+    text: "«Redes», «nube» o «estadística» también encuentran materias por su contenido.",
+    target: "course-search",
   },
   {
-    title: "Tu plan",
-    text: "Acá se va armando: un bloque por cuatrimestre, con lo que agregaste y las horas de cada uno. Si te lleváz una materia, marcala ahí como desaprobada; «Reacomodar» vuelve a planificar desde ese punto.",
-    target: "plan-panel",
+    title: "Ordená tu plan",
+    text: "Arrastrá una materia para cambiarla de cuatrimestre. Si algo no encaja, se marca en ocre y dice por qué. En los tres puntos podés marcarla como desaprobada.",
+    target: "board",
   },
   {
-    title: "Vista de grafo",
-    text: "Cambiá a «Gráfico» para ver el plan completo de un vistazo, y exportarlo como imagen o página interactiva.",
+    title: "Mirá las correlativas",
+    text: "Al señalar una materia, una cinta la une con las que necesita y las que habilita. El detalle aparece en esta barra.",
+    target: "trace-bar",
+  },
+  {
+    title: "Mirá el plan completo",
+    text: "«Gráfico» muestra todo el recorrido y lo descarga como imagen o página web.",
     target: "view-switch",
-  },
-  {
-    title: "Preferencias",
-    text: "Tema claro, oscuro o del sistema, y animaciones — todo se guarda solo en este navegador.",
-    target: "preferences-button",
-  },
-  {
-    title: "Listo",
-    text: "Volvés a ver esta guía cuando quieras, tocando este mismo botón.",
-    target: "help-button",
   },
 ];

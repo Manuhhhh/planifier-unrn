@@ -1,76 +1,77 @@
 import type { Course, CourseCode, StudyPlan } from "planner";
 import { downloadBlob } from "../download.ts";
-import { AREAS, areaOf } from "./areas.ts";
 import { buildGraph } from "./buildGraph.ts";
 import type { GraphLayout, GraphStyle } from "./buildGraph.ts";
-import { escape, neighboursOf } from "./planGraph.ts";
+import { FONT_FACE } from "./font.ts";
+import { HEAD_FOCUSED, cardMeta, escape } from "./parts.ts";
+import { neighboursOf } from "./planGraph.ts";
 import type { GraphRows } from "./planGraph.ts";
 
 const THEME_KEY = "planifier-unrn:view-theme";
 
-/** Page colours per theme; the drawing inside brings its own. */
+/** Page colours per theme, the app's own (style.css); the drawing inside brings its own. */
 const STYLES = `
-:root{--bg:#fafaf9;--panel:#fff;--border:#e7e5e4;--ink:#1c1917;--muted:#78716c;--accent:#b91c1c;--card:#fff;--cardline:#e7e5e4;color-scheme:light}
-:root[data-theme=dark]{--bg:#1c1917;--panel:#1c1917;--border:#44403c;--ink:#fafaf9;--muted:#a8a29e;--accent:#f87171;--card:#2e2926;--cardline:#44403c;color-scheme:dark}
+:root{--cloth:#12372f;--cloth-line:#3c5d54;--page:#fff;--bar:#fff;--ink:#16211d;--muted:#52625b;--line:#cdd6d0;--strong:#84948c;--tint:#e6ece8;--target:#12372f;--accent:#8c1d2f;--on-accent:#fff;--card:#fff;color-scheme:light}
+:root[data-theme=dark]{--cloth:#0d2a23;--cloth-line:#2f5146;--page:#121917;--bar:#18201d;--ink:#eaf0ed;--muted:#a3b3ab;--line:#3a4943;--strong:#6d7f77;--tint:#232e2a;--target:#1f5747;--accent:#e88d9b;--on-accent:#2b0a11;--card:#232e2a;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Poppins,"Segoe UI",system-ui,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--border)}
-.mark{flex:none;width:32px;height:32px}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Libre Franklin Variable","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 24px;background:var(--cloth);color:#fff}
+header :focus-visible{outline-color:#fff}
+.mark{flex:none;width:28px;height:28px}
 .brand{margin-right:auto;min-width:0}
-.brand strong{display:block;font-size:16px;line-height:1.2}
-.brand span{display:block;font-size:12px;color:var(--muted)}
-button.theme{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:inherit;font:inherit;cursor:pointer}
-button.theme:hover{border-color:var(--accent)}
+.brand strong{display:block;font-size:18px;font-weight:600;line-height:1.3}
+.brand span{display:block;font-size:14px;color:#bdd0c8}
+button{font:inherit;color:inherit;cursor:pointer}
+button.theme{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:2px;background:none}
+button.theme:hover{background:var(--cloth-line)}
 button.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :root:not([data-theme=dark]) .to-light,:root[data-theme=dark] .to-dark{display:none}
-main{padding:16px 24px 24px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:12px}
-.hint{margin:0 auto 0 0;font-size:12px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--bar)}
+.hint{margin:0;font-size:14px;color:var(--muted)}
 .hint .touch{display:none}
-.rows,.styles{display:flex;overflow:hidden;border:1px solid var(--border);border-radius:8px}
-.rows button,.styles button{padding:6px 12px;border:0;background:var(--panel);color:inherit;font:inherit;font-size:13px;cursor:pointer}
-.rows button:hover,.styles button:hover{background:var(--bg)}
-.rows button[aria-pressed=true],.styles button[aria-pressed=true]{background:#fee2e2;color:#991b1b;font-weight:600}
-:root[data-theme=dark] .rows button[aria-pressed=true],:root[data-theme=dark] .styles button[aria-pressed=true]{background:#450a0a;color:#fecaca}
-.frame{overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.rows,.styles{display:flex;border:1px solid var(--strong);border-radius:2px}
+.rows button,.styles button{height:34px;padding:0 12px;border:0;background:none}
+.rows button:hover,.styles button:hover{background:var(--tint)}
+.rows button[aria-pressed=true],.styles button[aria-pressed=true]{background:var(--target);color:#fff;font-weight:600}
+.frame{overflow:auto}
 #board{margin:0 auto}
 #board svg{display:block;width:100%;height:auto}
 #board .card{cursor:pointer;outline:none;transition:opacity .15s}
-.dim{position:fixed;inset:0;z-index:100;background:rgba(12,10,9,.85);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.dim{position:fixed;inset:0;z-index:100;background:rgb(8 24 19/.92);opacity:0;transition:opacity .2s}
 .dim.show{opacity:1}
-.dim .top{position:absolute;inset:0 0 auto 0;display:flex;align-items:flex-start;gap:12px;height:72px;padding:16px 24px;color:#fff;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s}
-.dim.show .top{opacity:1;transform:none}
+.dim .top{position:absolute;inset:0 0 auto 0;display:flex;align-items:flex-start;gap:12px;height:72px;padding:16px 24px;background:var(--cloth);color:#fff}
 .dim .top div{margin-right:auto}
 .dim h2{margin:0;font-size:18px;font-weight:600}
-.dim p{margin:0;font-size:14px;color:#d6d3d1}
-.dim button{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:18px;line-height:1;cursor:pointer;transition:background .15s}
-.dim button:hover{background:rgba(255,255,255,.3)}
-.dim img{position:fixed;max-width:none;border-radius:12px;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
+.dim p{margin:0;font-size:14px;color:#bdd0c8}
+.dim button{height:40px;padding:0 14px;border:1px solid var(--cloth-line);border-radius:2px;background:none;color:#fff}
+.dim button:hover,.dim button:focus-visible{border-color:#fff;outline-color:#fff}
+.dim img{position:fixed;z-index:102;max-width:none;opacity:0;transition:opacity .2s}
 .dim img.in{opacity:1}
 .fly{position:fixed;left:0;top:0;z-index:101;transform-origin:0 0;pointer-events:none}
-.fly .in{display:flex;gap:10px;height:100%;padding:6px 12px 6px 6px;border:1px solid var(--cardline);border-radius:8px;background:var(--card);color:var(--ink);box-shadow:0 10px 15px -3px rgba(0,0,0,.2)}
-.fly.root .in{border:2.5px solid var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
-.fly i{flex:none;width:4px;border-radius:2px}
-.fly b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:4px;font-size:12px;line-height:15px;font-weight:600}
+.fly .in{height:100%;padding:7px 11px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);font-size:12px;line-height:15px}
+.fly .in.small{padding:4px 8px;font-size:11px;line-height:13px}
+.fly b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
 .fly small{display:block;font-size:10px;color:var(--muted)}
-.fly .in.oval{align-items:center;justify-content:center;padding:0;border:1.5px solid;border-radius:50%;font-size:11px;font-weight:600}
-.fly.root .in.oval{border-width:3px}
-#board [data-from]{transition:opacity .15s,stroke-width .15s}
-#board .card:focus-visible>rect:first-child,#board .card:focus-visible>ellipse{stroke:var(--accent);stroke-width:2}
+.fly.root .in{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.fly.root small{color:inherit}
+#board [data-from]{transition:opacity .15s}
+#board .card:focus-visible>rect{stroke:var(--accent);stroke-width:2}
 #board svg.focusing .card{opacity:.3}
 #board svg.focusing .card.rel{opacity:1}
-#board svg.focusing .card.pick>rect:first-child{stroke:var(--ink);stroke-width:2}
-#board svg.focusing .card.pick>ellipse{stroke-width:3}
-#board svg.focusing [data-from]{opacity:.15}
-#board svg.focusing [data-from].rel{opacity:1;stroke-width:2.25}
-@media (prefers-reduced-motion:reduce){#board *{transition:none!important}}
-@media (max-width:767px){.rows{display:none}.hint{flex-basis:100%}.hint .mouse{display:none}.hint .touch{display:inline}.dim .top{padding:12px 16px}}
-@media (max-width:640px){header,main{padding-left:16px;padding-right:16px}.brand span{display:none}button.theme span{display:none}button.theme{padding:8px}}
+#board svg.focusing .card.rel>rect{stroke:var(--accent);stroke-width:2}
+#board svg.focusing .card.pick>rect{fill:var(--accent)}
+#board svg.focusing .card.pick>text{fill:var(--on-accent)}
+#board svg.focusing [data-from]{opacity:.2}
+#board svg.focusing [data-from].rel{opacity:1;stroke:var(--accent);stroke-width:3;marker-end:url(#${HEAD_FOCUSED})}
+@media (prefers-reduced-motion:reduce){#board *,.dim,.dim img{transition:none!important}}
+@media (max-width:767px){.rows{display:none}.hint .mouse{display:none}.hint .touch{display:inline}header,.bar,.dim .top{padding-left:16px;padding-right:16px}.brand span,button.theme span{display:none}}
 `;
 
-/** Brand mark: the plan as a route to a starred goal, as the app header draws it. */
+/** Brand mark: two courses joined by the ribbon, as the app header draws it. */
 const MARK =
-  '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mark-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mark-gradient)"/><path d="M8 23.5C12.5 23.5 13 19.5 16.5 19.5S23.5 15 23.5 8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="23.5" r="2.7" fill="#dc2626" stroke="#fff" stroke-width="2"/><circle cx="16.5" cy="19.5" r="2.7" fill="#c42727" stroke="#fff" stroke-width="2"/><circle cx="23.5" cy="8.5" r="4" fill="#fff"/><path d="M23.5 6.3l.65 1.55 1.55.65-1.55.65-.65 1.55-.65-1.55-1.55-.65 1.55-.65z" fill="#b91c1c"/></svg>';
+  '<svg class="mark" viewBox="4 5 24 22" aria-hidden="true"><path d="M8 23H12C19 23 13 9 20 9H24" fill="none" stroke="#e88d9b" stroke-width="4"/><path d="M4 19h8v8H4zM20 5h8v8h-8z" fill="#fff"/></svg>';
 
 const ICON = (name: string, path: string) =>
   `<svg class="${name}" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
@@ -99,6 +100,8 @@ const SCRIPT = `
   // A finger does not hover: a tap opens the chain without first fading the other cards.
   var touch = matchMedia("(pointer: coarse)");
   var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  // The images of the chains load nothing from the page, so each takes the typeface with it.
+  var face = document.getElementById("face").textContent;
   var MARGIN = 24;
   var HEADING_H = 72;
   var rows = document.body.dataset.rows;
@@ -189,7 +192,7 @@ const SCRIPT = `
     if (!data || dialog) return;
     var theme = root.dataset.theme === "dark" ? "dark" : "light";
     var opener = document.activeElement;
-    var ms = calm.matches ? 0 : 600;
+    var ms = calm.matches ? 0 : 450;
     hovered = null;
     refresh();
 
@@ -210,8 +213,7 @@ const SCRIPT = `
       : "Necesita " + plural(data.needs) + " · Habilita " + plural(data.unlocks);
     var closeButton = document.createElement("button");
     closeButton.type = "button";
-    closeButton.setAttribute("aria-label", "Cerrar");
-    closeButton.textContent = "\\u00d7";
+    closeButton.textContent = "Cerrar";
     text.append(title, summary);
     top.append(text, closeButton);
     dim.append(top);
@@ -235,27 +237,15 @@ const SCRIPT = `
       node.style.height = card.height + "px";
       var inner = document.createElement("div");
       inner.className = "in";
-      if (data.oval) {
-        // A map oval: its code in a ring of its colour.
-        inner.className = "in oval";
-        inner.style.borderColor = theme === "dark" ? card.dark : card.color;
-        inner.textContent = card.code;
-        node.append(inner);
-        dim.append(node);
-        return { node: node, from: from, to: to, landing: move(node, from, to, ms, "cubic-bezier(.2,.9,.25,1)") };
-      }
-      var bar = document.createElement("i");
-      bar.style.background = theme === "dark" ? card.dark : card.color;
-      var label = document.createElement("span");
+      if (data.small) inner.className = "in small";
       var name = document.createElement("b");
       name.textContent = card.name;
       var meta = document.createElement("small");
-      meta.textContent = card.code + (card.hours ? " \\u00b7 " + card.hours + " h" : "");
-      label.append(name, meta);
-      inner.append(bar, label);
+      meta.textContent = card.meta;
+      inner.append(name, meta);
       node.append(inner);
       dim.append(node);
-      return { node: node, from: from, to: to, landing: move(node, from, to, ms, "cubic-bezier(.2,.9,.25,1)") };
+      return { node: node, from: from, to: to, landing: move(node, from, to, ms, "cubic-bezier(.16,1,.3,1)") };
     });
 
     var picture = null;
@@ -270,7 +260,7 @@ const SCRIPT = `
       picture.style.top = topEdge + "px";
       picture.style.width = data.width * scale + "px";
       picture.style.height = data.height * scale + "px";
-      picture.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(data[theme]);
+      picture.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(data[theme].replace(/^<svg[^>]*>/, function (tag) { return tag + "<style>" + face + "</style>"; }));
       dim.insertBefore(picture, flyers[0].node);
       requestAnimationFrame(function () { picture.classList.add("in"); });
     });
@@ -287,7 +277,7 @@ const SCRIPT = `
       if (picture) picture.remove();
       dim.classList.remove("show");
       Promise.all(flyers.map(function (flyer) {
-        return move(flyer.node, flyer.to, flyer.from, ms === 0 ? 0 : 450, "cubic-bezier(.4,0,.2,1)");
+        return move(flyer.node, flyer.to, flyer.from, ms === 0 ? 0 : 300, "cubic-bezier(.4,0,.2,1)");
       })).then(function () {
         dim.remove();
         dialog = null;
@@ -364,8 +354,8 @@ const PICK_THEME = `
 /** What the page needs to open the chain of one course: its flying cards and its graph, per theme. */
 interface Lineage {
   name: string;
-  /** Drawn as map ovals: the cards fly as rings of their colour (`color`/`dark`), not as cards. */
-  oval: boolean;
+  /** Drawn as the map's cards, which are smaller. */
+  small: boolean;
   needs: number;
   unlocks: number;
   width: number;
@@ -373,9 +363,8 @@ interface Lineage {
   cards: {
     code: CourseCode;
     name: string;
-    hours: number;
-    color: string;
-    dark: string;
+    /** The line under the name. */
+    meta: string;
     x: number;
     y: number;
     width: number;
@@ -411,11 +400,10 @@ function lineagesOf(
     const dark = buildGraph(plan, curriculum, { ...options, theme: "dark" });
     // A course on several boards flies as one card: the first it is drawn on.
     const seen = new Set<CourseCode>();
-    const oval = style === "map";
-    const darkColour = new Map(dark.cards.map((card) => [card.code, card.colour]));
+    const small = style === "map";
     result[code] = {
       name,
-      oval,
+      small,
       needs: needs.size,
       unlocks: unlocks.size,
       width: light.width,
@@ -425,10 +413,7 @@ function lineagesOf(
         .map((card) => ({
           code: card.code,
           name: card.name,
-          hours: byCode.get(card.code)?.hours ?? 0,
-          // A card's bar shows its area; an oval's ring, its own colour in each theme.
-          color: oval ? card.colour! : AREAS[areaOf(card.code)].color,
-          dark: oval ? darkColour.get(card.code)! : AREAS[areaOf(card.code)].dark,
+          meta: cardMeta(card.code, byCode.get(card.code)?.hours, !small),
           x: card.x,
           y: card.y,
           width: card.width,
@@ -445,7 +430,7 @@ const MODES: readonly GraphRows[] = ["split", "single"];
 /** Every drawing the page can show: the wide one in both row layouts, and the stacked one. */
 const DRAWINGS = [...MODES, "tall"] as const;
 const THEMES = ["light", "dark"] as const;
-const ROW_LABELS: Record<GraphRows, string> = { split: "Varias filas", single: "Una fila" };
+const ROW_LABELS: Record<GraphRows, string> = { split: "Por separado", single: "Todo junto" };
 const STYLE_OPTIONS: { value: GraphStyle; label: string }[] = [
   { value: "cards", label: "Tarjetas" },
   { value: "map", label: "Mapa" },
@@ -498,6 +483,7 @@ export function buildInteractiveHtml(
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<title>${name} · Planificador UNRN</title>`,
     `<script>${PICK_THEME}</script>`,
+    `<style id="face">${FONT_FACE}</style>`,
     `<style>${STYLES}@media (min-width:768px){#board{min-width:${width}px;max-width:${Math.round(width * 1.5)}px}}@media (max-width:767px){#board{max-width:${Math.round(tallWidth * 1.5)}px}}body[data-style=map] #board{min-width:${mapWidth}px;max-width:${Math.round(mapWidth * 1.5)}px}body[data-style=map] .rows{display:none}</style>`,
     "</head>",
     `<body data-rows="${rows}" data-style="${style}">`,
@@ -507,7 +493,7 @@ export function buildInteractiveHtml(
     `<button type="button" class="theme" id="theme">${SUN}${MOON}<span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>`,
     "</header>",
     "<main>",
-    '<div class="bar"><p class="hint"><span class="mouse">Pasá el cursor sobre una materia para ver sus correlativas, o hacé click para verla aparte con las que tiene a un paso.</span><span class="touch">Tocá una materia para verla aparte con las que tiene a un paso.</span></p>',
+    '<div class="bar"><p class="hint"><span class="mouse">Señalá una materia para seguir sus correlativas. Con un clic la ves aparte.</span><span class="touch">Tocá una materia para verla aparte con sus correlativas.</span></p>',
     `<div class="styles" role="group" aria-label="Estilo del gráfico">${STYLE_OPTIONS.map(
       ({ value, label }) => `<button type="button" data-style="${value}">${label}</button>`,
     ).join("")}</div>`,

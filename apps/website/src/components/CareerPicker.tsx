@@ -1,6 +1,5 @@
 import type { Level, Sede } from "planner";
 import { CAREER, CATALOG, chooseCareer } from "../career.ts";
-import { fieldClass } from "./ui.tsx";
 
 const SEDES: Record<Sede, string> = {
   andina: "Sede Andina",
@@ -32,7 +31,7 @@ export function CareerPicker() {
       aria-label="Carrera"
       value={CAREER.id}
       onChange={(event) => chooseCareer(Number(event.target.value))}
-      className={`${fieldClass} w-full max-w-md truncate !py-0.5 text-xs`}
+      className="h-9 w-full max-w-md truncate rounded-control border border-cloth-line bg-cloth px-2 text-cloth-ink hover:border-cloth-muted sm:w-auto"
     >
       {groups
         .filter((group) => group.careers.length > 0)

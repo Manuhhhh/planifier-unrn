@@ -100,7 +100,6 @@ test("carries the map drawing in both themes, with a switch between cards and ma
   const page = html();
   expect(page).toContain('<template id="svg-map-light">');
   expect(page).toContain('<template id="svg-map-dark">');
-  expect(page).toContain("<ellipse");
   expect(page).toContain('data-style="cards"');
   expect(page).toContain('data-style="map"');
 });
@@ -112,15 +111,15 @@ test("starts on the style the app was showing", () => {
   expect(html()).toContain('data-style="cards">');
 });
 
-test("carries the map chain of every planned course, flying as ovals with their colour", () => {
+test("carries the map chain of every planned course, flying as small cards", () => {
   const page = html();
   const chains = lineages(page, "lineages-map") as Record<
     string,
-    { oval: boolean; light: string; cards: { code: string; color: string }[] }
+    { small: boolean; light: string; cards: { code: string; meta: string }[] }
   >;
   expect(Object.keys(chains).toSorted()).toEqual(["V1281", "V1283"]);
-  expect(chains.V1283!.oval).toBe(true);
-  expect(chains.V1283!.light).toContain("<ellipse");
+  expect(chains.V1283!.small).toBe(true);
+  expect(chains.V1283!.light).toContain("V1283");
   expect(chains.V1283!.cards.map((card) => card.code).toSorted()).toEqual(["V1281", "V1283"]);
-  for (const card of chains.V1283!.cards) expect(card.color).toMatch(/^#[0-9a-f]{6}$/);
+  for (const card of chains.V1283!.cards) expect(card.meta).toContain(card.code);
 });

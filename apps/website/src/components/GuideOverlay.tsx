@@ -4,7 +4,7 @@ import { placeCard, placeCenteredCard, spotlightFor } from "../guideLayout.ts";
 import type { GuideStep } from "../guideSteps.ts";
 import { useGuideTarget } from "../hooks/useGuideTarget.ts";
 import { Close } from "./icons.tsx";
-import { Button, IconButton, mutedClass } from "./ui.tsx";
+import { Button, IconButton } from "./ui.tsx";
 
 interface Props {
   steps: GuideStep[];
@@ -56,7 +56,7 @@ export function GuideOverlay({ steps, onExit }: Props) {
       {spotlight && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed rounded-lg ring-2 ring-red-600 transition-all duration-200 dark:ring-red-400"
+          className="pointer-events-none fixed border-2 border-garnet transition-all duration-200"
           style={{
             left: spotlight.x,
             top: spotlight.y,
@@ -67,28 +67,25 @@ export function GuideOverlay({ steps, onExit }: Props) {
       )}
       <div
         ref={cardRef}
-        className="fixed w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-stone-200 bg-white p-4 shadow-2xl transition-all duration-200 dark:border-stone-700 dark:bg-stone-800"
+        className="fixed w-80 max-w-[calc(100vw-2rem)] rounded-control bg-sheet p-5 text-ink shadow-[0_16px_40px_rgb(8_24_19/0.3)] transition-all duration-200"
         style={{ left: cardPos.x, top: cardPos.y }}
       >
         <div className="mb-1 flex items-start justify-between gap-2">
-          <p className="text-sm font-semibold">{step.title}</p>
-          <IconButton
-            aria-label="Cerrar guía"
-            spin={false}
-            onClick={onExit}
-            className="-m-1 -mr-1.5 shrink-0"
-          >
+          <p className="font-semibold">{step.title}</p>
+          <IconButton aria-label="Cerrar guía" onClick={onExit} className="-m-1 -mr-1.5 shrink-0">
             <Close />
           </IconButton>
         </div>
-        <p className={`mb-3 text-sm ${mutedClass}`}>{step.text}</p>
+        <p className="mb-5 text-muted">{step.text}</p>
         <div className="flex items-center justify-between gap-2">
-          <span className={`text-xs ${mutedClass}`}>
-            {index + 1} / {steps.length}
+          <span className="text-sm text-muted">
+            {index + 1} de {steps.length}
           </span>
           <div className="flex gap-2">
             {index > 0 && <Button onClick={back}>Atrás</Button>}
-            <Button onClick={next}>{isLast ? "Listo" : "Siguiente"}</Button>
+            <Button variant="primary" onClick={next}>
+              {isLast ? "Listo" : "Siguiente"}
+            </Button>
           </div>
         </div>
       </div>
@@ -102,7 +99,7 @@ function rectOf(domRect: DOMRect): Rect {
 
 /** Four panels around the spotlight hole; a single full-screen panel when there is no target. */
 function Dimmer({ spotlight, viewport }: { spotlight: Rect | undefined; viewport: Size }) {
-  const common = "fixed bg-black/60 transition-all duration-200";
+  const common = "fixed bg-[rgb(8_24_19/0.6)] transition-all duration-200";
   if (!spotlight) return <div aria-hidden="true" className={common} style={{ inset: 0 }} />;
 
   const { x, y, width, height } = spotlight;

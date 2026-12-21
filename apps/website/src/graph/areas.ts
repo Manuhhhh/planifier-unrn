@@ -2,14 +2,14 @@ import type { CourseCode } from "planner";
 
 export type Area = "programming" | "math" | "software" | "data" | "systems" | "general";
 
-/** Display order of the key, with the colour of each area's bar on a light and a dark page. */
-export const AREAS: Record<Area, { label: string; color: string; dark: string }> = {
-  programming: { label: "Programación", color: "#1d4ed8", dark: "#60a5fa" },
-  math: { label: "Matemática", color: "#7c3aed", dark: "#a78bfa" },
-  software: { label: "Ingeniería de software", color: "#0f766e", dark: "#2dd4bf" },
-  data: { label: "Bases de datos", color: "#be185d", dark: "#f472b6" },
-  systems: { label: "Sistemas y redes", color: "#4d7c0f", dark: "#a3e635" },
-  general: { label: "Formación general", color: "#57534e", dark: "#a8a29e" },
+/** Name of each area, as the cards show it. */
+export const AREAS: Record<Area, string> = {
+  programming: "Programación",
+  math: "Matemática",
+  software: "Ingeniería de software",
+  data: "Bases de datos",
+  systems: "Sistemas y redes",
+  general: "Formación general",
 };
 
 /** Grouping for the picture only; the plan of studies does not define areas. */

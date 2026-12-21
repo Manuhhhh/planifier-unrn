@@ -1,54 +1,30 @@
-import { useId } from "react";
 import type { ReactNode } from "react";
 import { CareerPicker } from "./CareerPicker.tsx";
 import { headerClass } from "./ui.tsx";
 
 /**
- * The plan as a route: two courses still to take joined by a rising curve to the goal, a starred
- * node. The same drawing is the favicon (public/favicon.svg) and the exported page's mark.
+ * Two courses joined by the ribbon that marks correlatives on the board. The same drawing is the
+ * favicon (public/favicon.svg) and the exported page's mark.
  */
-export function BrandMark({ className = "size-9" }: { className?: string }) {
-  // Several marks can share a page, so each needs its own gradient id.
-  const gradient = useId();
+export function BrandMark({ className = "size-8" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" className={`shrink-0 ${className}`}>
-      <defs>
-        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ef4444" />
-          <stop offset="1" stopColor="#991b1b" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="9" fill={`url(#${gradient})`} />
-      <path
-        d="M8 23.5C12.5 23.5 13 19.5 16.5 19.5S23.5 15 23.5 8.5"
-        fill="none"
-        stroke="white"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <circle cx="8" cy="23.5" r="2.7" fill="#dc2626" stroke="white" strokeWidth="2" />
-      <circle cx="16.5" cy="19.5" r="2.7" fill="#c42727" stroke="white" strokeWidth="2" />
-      <circle cx="23.5" cy="8.5" r="4" fill="white" />
-      <path
-        d="M23.5 6.3l.65 1.55 1.55.65-1.55.65-.65 1.55-.65-1.55-1.55-.65 1.55-.65z"
-        fill="#b91c1c"
-      />
+    <svg aria-hidden="true" viewBox="4 5 24 22" className={`shrink-0 ${className}`}>
+      <path d="M8 23H12C19 23 13 9 20 9H24" fill="none" stroke="#e88d9b" strokeWidth="4" />
+      <path d="M4 19h8v8H4zM20 5h8v8h-8z" fill="currentColor" />
     </svg>
   );
 }
 
-/** Top bar of the page: who it is for on the left, `children` (the settings) on the right. */
+/** Top bar of the page: the tool and the career on the left, `children` (help, settings) right. */
 export function Header({ children }: { children: ReactNode }) {
   return (
     <header className={headerClass}>
-      <div className="flex min-w-0 items-center gap-3">
-        <BrandMark />
-        <div className="min-w-0">
-          <h1 className="truncate text-base font-semibold leading-tight md:text-lg">
-            Planificador de cursada
-          </h1>
-          <CareerPicker />
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-1">
+        <div className="flex items-center gap-3">
+          <BrandMark className="size-7 max-sm:hidden" />
+          <h1 className="text-lg font-semibold whitespace-nowrap">Planificador de cursada</h1>
         </div>
+        <CareerPicker />
       </div>
       {children}
     </header>

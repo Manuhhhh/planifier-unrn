@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useNarrowScreen } from "../hooks/useNarrowScreen.ts";
 import { Close } from "./icons.tsx";
+import { IconButton } from "./ui.tsx";
 
 const KEY = "planifier-unrn:mobile-notice-seen:v1";
 
@@ -46,20 +47,14 @@ export function MobileNotice() {
           transition={{ duration: 0.2 }}
           className="overflow-hidden"
         >
-          <div className="mx-4 mt-3 flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-200">
+          <div className="flex items-start gap-3 border-b border-line bg-ochre-tint px-4 py-3 text-sm">
             <p className="mr-auto">
               <strong className="font-semibold">Este sitio está pensado para computadora.</strong>{" "}
-              En el celular los gráficos y las listas se ven más apretados, y la experiencia es
-              peor. Para planificar con comodidad, entrá desde una pantalla más grande.
+              En el celular funciona, pero más apretado: no se ven todos los cuatrimestres a la vez.
             </p>
-            <button
-              type="button"
-              aria-label="Cerrar aviso"
-              onClick={dismiss}
-              className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-amber-200 dark:hover:bg-amber-900"
-            >
+            <IconButton aria-label="Cerrar aviso" onClick={dismiss} className="-my-2 -mr-3">
               <Close />
-            </button>
+            </IconButton>
           </div>
         </motion.div>
       )}

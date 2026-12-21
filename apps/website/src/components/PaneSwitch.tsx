@@ -16,13 +16,13 @@ export function PaneSwitch({
 }) {
   const options: { value: Pane; label: string }[] = [
     { value: "courses", label: "Materias" },
-    { value: "plan", label: "Tu plan" },
+    { value: "plan", label: `Tu plan (${planned})` },
   ];
   return (
     <div
       role="group"
       aria-label="Panel visible"
-      className="sticky top-2 z-20 mt-3 flex rounded-xl border border-stone-200 bg-white p-1 shadow-md md:hidden dark:border-stone-700 dark:bg-stone-800"
+      className="sticky top-0 z-20 flex border-b border-line bg-sheet md:hidden"
     >
       {options.map(({ value, label }) => (
         <button
@@ -30,18 +30,11 @@ export function PaneSwitch({
           type="button"
           aria-pressed={pane === value}
           onClick={() => onChange(value)}
-          className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
-            pane === value
-              ? "bg-red-100 font-semibold text-red-800 dark:bg-red-950 dark:text-red-200"
-              : "text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700"
+          className={`h-12 flex-1 border-b-3 ${
+            pane === value ? "border-garnet font-semibold" : "border-transparent text-muted"
           }`}
         >
           {label}
-          {value === "plan" && (
-            <span className="min-w-5 rounded-full bg-red-700 px-1.5 text-xs font-semibold leading-5 text-white dark:bg-red-500">
-              {planned}
-            </span>
-          )}
         </button>
       ))}
     </div>

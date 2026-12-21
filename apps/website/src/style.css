@@ -3,34 +3,120 @@
 /* Dark mode is the `dark` class on <html> (set from the preferences), not the OS setting alone. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --animate-shimmer: shimmer 3s linear infinite;
-  --animate-march: march 0.5s linear infinite;
-
-  /* One dash period (6 + 4) per cycle, so the loop is seamless. */
-  @keyframes march {
-    to {
-      stroke-dashoffset: -10;
-    }
-  }
-
-  @keyframes shimmer {
-    from {
-      background-position: 0% 50%;
-    }
-    to {
-      background-position: 200% 50%;
-    }
-  }
-}
-
+/*
+ * Academic cloth: bottle green frames the app and marks the cuatrimestre that receives courses,
+ * garnet marks what is pointed at or about to happen, ochre marks a conflict. Nothing else has
+ * colour. Components use these names, never a raw colour, so both themes stay in step.
+ */
 :root {
   color-scheme: light;
+  --cloth: #12372f;
+  --cloth-ink: #ffffff;
+  --cloth-muted: #bdd0c8;
+  --cloth-line: #3c5d54;
+  --target: #12372f;
+  --page: #eef1ee;
+  --sheet: #ffffff;
+  --tint: #e6ece8;
+  --ink: #16211d;
+  --muted: #52625b;
+  --line: #cdd6d0;
+  --line-strong: #84948c;
+  --garnet: #8c1d2f;
+  --garnet-deep: #6f1425;
+  --garnet-ink: #ffffff;
+  --garnet-tint: #f8ecee;
+  --ochre: #805300;
+  --ochre-tint: #fbf3e0;
+  --ok: #1f6a4a;
 }
 
 :root.dark {
   color-scheme: dark;
+  --cloth: #0d2a23;
+  --cloth-ink: #f2f7f4;
+  --cloth-muted: #a3bcb2;
+  --cloth-line: #2f5146;
+  --target: #1f5747;
+  --page: #0f1513;
+  --sheet: #18201d;
+  --tint: #232e2a;
+  --ink: #eaf0ed;
+  --muted: #a3b3ab;
+  --line: #34423c;
+  --line-strong: #6d7f77;
+  --garnet: #e88d9b;
+  --garnet-deep: #f2a9b4;
+  --garnet-ink: #2b0a11;
+  --garnet-tint: #361c22;
+  --ochre: #e2b557;
+  --ochre-tint: #2e2613;
+  --ok: #7cc7a2;
+}
+
+@theme inline {
+  --font-sans: "Libre Franklin Variable", "Helvetica Neue", Arial, sans-serif;
+  --color-cloth: var(--cloth);
+  --color-cloth-ink: var(--cloth-ink);
+  --color-cloth-muted: var(--cloth-muted);
+  --color-cloth-line: var(--cloth-line);
+  --color-target: var(--target);
+  --color-page: var(--page);
+  --color-sheet: var(--sheet);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-garnet: var(--garnet);
+  --color-garnet-deep: var(--garnet-deep);
+  --color-garnet-ink: var(--garnet-ink);
+  --color-garnet-tint: var(--garnet-tint);
+  --color-ochre: var(--ochre);
+  --color-ochre-tint: var(--ochre-tint);
+  --color-ok: var(--ok);
+  --radius-control: 2px;
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    accent-color: var(--garnet);
+    caret-color: var(--garnet);
+  }
+  ::selection {
+    background: var(--garnet);
+    color: var(--garnet-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--garnet);
+    outline-offset: 2px;
+  }
+  .on-cloth :focus-visible {
+    outline-color: var(--cloth-ink);
+  }
+  * {
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* While something is dragged the whole page shows it, and no text gets selected on the way. */
+:root[data-dragging] * {
+  cursor: grabbing !important;
+  user-select: none;
 }
 
 /* "Animaciones" off: no CSS transition or animation anywhere (motion is skipped in JS). */

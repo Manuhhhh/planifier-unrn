@@ -6,11 +6,9 @@ test("every course of the curriculum has an area chosen on purpose", () => {
   expect(CURRICULUM.filter((course) => !hasArea(course.code))).toEqual([]);
 });
 
-test("areas have distinct colours, in light and in dark", () => {
-  for (const key of ["color", "dark"] as const) {
-    const colours = Object.values(AREAS).map((area) => area[key]);
-    expect(new Set(colours).size).toBe(colours.length);
-  }
+test("areas have distinct names", () => {
+  const names = Object.values(AREAS);
+  expect(new Set(names).size).toBe(names.length);
 });
 
 test("an unknown code falls back to general training", () => {

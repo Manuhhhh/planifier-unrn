@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
-import { Warning } from "./icons.tsx";
 import { Button } from "./ui.tsx";
 
 export interface ConfirmOptions {
@@ -91,51 +90,38 @@ function ConfirmDialog({
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(8_24_19/0.6)] p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.15 }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose(false);
       }}
     >
-      <motion.div
+      <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={messageId}
         onKeyDown={trapFocus}
-        className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-700 dark:bg-stone-800"
-        initial={{ opacity: 0, y: 24, scale: 0.92 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 12, scale: 0.96 }}
-        transition={{ type: "spring", stiffness: 380, damping: 28 }}
+        className="w-full max-w-md rounded-control bg-sheet p-6 shadow-[0_16px_40px_rgb(8_24_19/0.3)]"
       >
-        <motion.div
-          aria-hidden="true"
-          className="mb-3 flex size-10 items-center justify-center rounded-full bg-red-100 text-xl text-red-700 dark:bg-red-950 dark:text-red-400"
-          initial={{ scale: 0, rotate: -30 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 500, damping: 15, delay: 0.1 }}
-        >
-          <Warning className="size-5" />
-        </motion.div>
-        <h2 id={titleId} className="mb-1 text-lg font-semibold">
+        <h2 id={titleId} className="mb-2 text-lg font-semibold">
           {options.title}
         </h2>
-        <p id={messageId} className="mb-5 text-sm text-stone-600 dark:text-stone-300">
+        <p id={messageId} className="mb-6 text-muted">
           {options.message}
         </p>
         <div className="flex justify-end gap-2">
           <Button ref={cancelRef} onClick={() => onClose(false)}>
             Cancelar
           </Button>
-          <Button ref={confirmRef} variant="danger" onClick={() => onClose(true)}>
+          <Button ref={confirmRef} variant="primary" onClick={() => onClose(true)}>
             {options.confirmLabel}
           </Button>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

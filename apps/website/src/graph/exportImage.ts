@@ -1,4 +1,5 @@
 import { downloadBlob } from "../download.ts";
+import { withFont } from "./font.ts";
 import type { PlanGraph } from "./planGraph.ts";
 
 export type ImageFormat = "svg" | "png" | "jpg";
@@ -10,7 +11,7 @@ const SCALE = 2;
 const MAX_SIDE = 16_000;
 
 export const svgDataUrl = (svg: string) =>
-  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(withFont(svg))}`;
 
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -47,7 +48,7 @@ async function rasterize(graph: PlanGraph, type: "image/png" | "image/jpeg"): Pr
 export async function exportGraph(graph: PlanGraph, baseName: string, format: ImageFormat) {
   const blob =
     format === "svg"
-      ? new Blob([graph.svg], { type: MIME.svg })
+      ? new Blob([withFont(graph.svg)], { type: MIME.svg })
       : await rasterize(graph, MIME[format]);
   downloadBlob(`${baseName}.${format}`, blob);
 }

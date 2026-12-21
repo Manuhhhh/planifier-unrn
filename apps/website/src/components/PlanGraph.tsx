@@ -15,31 +15,24 @@ import { planSlug } from "../planFile.ts";
 import { Download } from "./icons.tsx";
 import { LineageDialog } from "./LineageDialog.tsx";
 import type { Place } from "./LineageDialog.tsx";
-import { Button, problemClass } from "./ui.tsx";
+import { Menu } from "./Menu.tsx";
+import { Segmented } from "./ui.tsx";
 
 const FORMATS: { value: ImageFormat; label: string }[] = [
-  { value: "svg", label: "SVG" },
-  { value: "png", label: "PNG" },
-  { value: "jpg", label: "JPG" },
+  { value: "png", label: "Imagen PNG" },
+  { value: "jpg", label: "Imagen JPG" },
+  { value: "svg", label: "Imagen SVG, para editar o imprimir" },
 ];
 
-const ROWS: { value: GraphRows; label: string }[] = [
-  { value: "single", label: "Una fila" },
-  { value: "split", label: "Varias filas" },
-];
+const ROWS = [
+  { value: "split", label: "Por separado" },
+  { value: "single", label: "Todo junto" },
+] as const;
 
-const STYLES: { value: GraphStyle; label: string; title: string }[] = [
-  {
-    value: "cards",
-    label: "Tarjetas",
-    title: "Cada materia con su nombre, cuatrimestre a cuatrimestre",
-  },
-  {
-    value: "map",
-    label: "Mapa",
-    title: "Cada materia con su código, agrupadas por año, como el plan oficial",
-  },
-];
+const STYLES = [
+  { value: "cards", label: "Tarjetas", title: "Una columna por cuatrimestre" },
+  { value: "map", label: "Mapa", title: "Agrupado por año, como el mapa de correlatividades" },
+] as const;
 
 /** How much larger than its natural size the board may be drawn on a wide screen. */
 const MAX_GROWTH = 1.5;
@@ -125,83 +118,46 @@ export function PlanGraph({ plan }: { plan: StudyPlan }) {
   };
 
   return (
-    <div>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h2 className="mr-auto text-lg font-semibold">Gráfico del plan</h2>
-        <div
-          role="group"
-          aria-label="Estilo del gráfico"
-          className="flex overflow-hidden rounded-md border border-stone-200 dark:border-stone-700"
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line px-4 py-3 md:px-6">
+        <Segmented label="Estilo del gráfico" options={STYLES} value={style} onChange={setStyle} />
+        {style === "cards" && (
+          <div className="flex items-center gap-3 max-md:hidden">
+            <span className="text-muted">Correlativas a distancia</span>
+            <Segmented
+              label="Correlativas a distancia"
+              options={ROWS}
+              value={rows}
+              onChange={setRows}
+            />
+          </div>
+        )}
+        <p className="text-sm text-muted max-md:hidden">
+          {plan.terms.flat().length + plan.approved.length === 0
+            ? "Todavía no hay materias en este plan."
+            : "Señalá una materia para seguir sus correlativas. Con un clic la ves aparte."}
+        </p>
+        <Menu
+          items={[
+            ...FORMATS.map(({ value, label }) => ({
+              label,
+              disabled: busy !== undefined,
+              onSelect: () => save(value),
+            })),
+            { label: "Página web interactiva", onSelect: saveInteractive },
+          ]}
+          className="ml-auto inline-flex h-9 items-center gap-2 rounded-control bg-garnet px-4 font-semibold text-garnet-ink hover:bg-garnet-deep max-md:h-11"
         >
-          {STYLES.map(({ value, label, title }) => (
-            <button
-              key={value}
-              type="button"
-              title={title}
-              aria-pressed={style === value}
-              onClick={() => setStyle(value)}
-              className={`cursor-pointer px-3 py-1.5 text-sm transition-colors ${
-                style === value
-                  ? "bg-red-100 font-semibold text-red-800 dark:bg-red-950 dark:text-red-200"
-                  : "bg-white hover:bg-stone-100 dark:bg-stone-800 dark:hover:bg-stone-700"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div
-          role="group"
-          aria-label="Correlativas a distancia"
-          className={`flex overflow-hidden rounded-md border border-stone-200 max-md:hidden dark:border-stone-700 ${style === "map" ? "hidden" : ""}`}
-        >
-          {ROWS.map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={rows === value}
-              onClick={() => setRows(value)}
-              className={`cursor-pointer px-3 py-1.5 text-sm transition-colors max-md:flex-1 ${
-                rows === value
-                  ? "bg-red-100 font-semibold text-red-800 dark:bg-red-950 dark:text-red-200"
-                  : "bg-white hover:bg-stone-100 dark:bg-stone-800 dark:hover:bg-stone-700"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        {/* A phone lays the export buttons out as a grid under their label. */}
-        <div className="grid w-full grid-cols-3 items-center gap-2 md:contents">
-          <span className="col-span-3 text-sm text-stone-500 dark:text-stone-400">
-            Exportar como
-          </span>
-          {FORMATS.map(({ value, label }) => (
-            <Button
-              key={value}
-              disabled={busy !== undefined}
-              onClick={() => save(value)}
-              className="flex items-center justify-center gap-1.5"
-            >
-              <Download /> {label}
-            </Button>
-          ))}
-          <Button
-            onClick={saveInteractive}
-            title="Una página web con el gráfico, de solo lectura, con modo claro y oscuro"
-            className="col-span-3 flex items-center justify-center gap-1.5"
-          >
-            <Download /> HTML interactivo
-          </Button>
-        </div>
+          <Download /> {busy ? "Descargando…" : "Descargar"}
+        </Menu>
       </div>
       {error && (
-        <p role="alert" className={`mb-3 text-sm ${problemClass}`}>
+        <p role="alert" className="border-b border-line bg-ochre-tint px-6 py-3 text-ochre">
           {error}
         </p>
       )}
       {/* An <img> never runs anything inside the SVG, so plan names can't inject markup. */}
-      <div className="overflow-auto rounded-lg border border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-900">
+      <div className="min-h-0 flex-1 overflow-auto bg-white dark:bg-[#121917]">
         {/* Grows to fill the panel (up to a limit, so text stays readable) and scrolls when narrow. */}
         <div
           ref={board}
@@ -242,7 +198,7 @@ export function PlanGraph({ plan }: { plan: StudyPlan }) {
               onFocus={() => !touch && setFocus(card.code)}
               onBlur={() => setFocus(undefined)}
               onClick={() => open(card)}
-              className="absolute cursor-pointer rounded-lg outline-offset-2 focus-visible:outline-2 focus-visible:outline-stone-900"
+              className="absolute cursor-pointer outline-offset-2"
               style={{
                 left: `${(card.x / graph.width) * 100}%`,
                 top: `${(card.y / graph.height) * 100}%`,
@@ -253,15 +209,6 @@ export function PlanGraph({ plan }: { plan: StudyPlan }) {
           ))}
         </div>
       </div>
-      <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
-        <span className="max-md:hidden">
-          Pasá el cursor sobre una materia para ver sus correlativas, o hacé click para verla aparte
-          con las que tiene a un paso.
-        </span>
-        <span className="md:hidden">
-          Tocá una materia para verla aparte con las que tiene a un paso.
-        </span>
-      </p>
       <AnimatePresence>
         {opened && (
           <LineageDialog

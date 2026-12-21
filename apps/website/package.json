@@ -10,7 +10,7 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@fontsource/poppins": "^5.3.0",
+    "@fontsource-variable/libre-franklin": "^5.3.1",
     "motion": "^14.9.0",
     "planner": "workspace:*",
     "react": "^19.3.1",

@@ -1,17 +1,26 @@
-import { hoursSuffix } from "../labels.ts";
 import { careerTitle } from "../career.ts";
 import { APPROVED_SLOT, planProblems, slotCourses } from "planner";
 import type { Course, CourseCode, StudyPlan } from "planner";
 import { slotLabel } from "../labels.ts";
 import { arrangeColumns, edgeCurve } from "./arrange.ts";
 import type { Edge } from "./arrange.ts";
-import { AREAS, areaOf, hasArea } from "./areas.ts";
-import type { Area } from "./areas.ts";
 import { splitCrowded } from "./crowding.ts";
-import { arrowColours, arrowHeads } from "./colours.ts";
 import { impliedEdges } from "./implied.ts";
 import { assignLanes } from "./lanes.ts";
 import type { Arc } from "./lanes.ts";
+import {
+  PALETTES,
+  arrow,
+  arrowDefs,
+  cardState,
+  courseCard,
+  escape,
+  keyArrow,
+  text,
+  LINE_CHARS,
+  HEAD,
+} from "./parts.ts";
+import type { GraphTheme } from "./parts.ts";
 import { placeVertically } from "./place.ts";
 import { assignPorts } from "./ports.ts";
 
@@ -22,8 +31,6 @@ export interface CardBox {
   y: number;
   width: number;
   height: number;
-  /** Outline colour of the course, when the drawing gives each course one. */
-  colour?: string;
 }
 
 export interface PlanGraph {
@@ -72,7 +79,7 @@ const TITLE_H = 76;
 /** Heading above each board, and the free space between the two boards. */
 const SECTION_H = 28;
 const SECTION_GAP = 40;
-export const CARD_H = 56;
+export const CARD_H = 62;
 /** Free space between two cards of a cuatrimestre, roomy enough to tell their arrows apart. */
 export const CARD_GAP = 28;
 const CARD_INSET = 8;
@@ -85,43 +92,6 @@ const LANE_MARGIN = 22;
 const LANE_STEP = 12;
 /** Past this, distant arrows move on to another board. */
 const CROWDING = { lanes: 3, ends: 3 };
-/** Characters of the course name that fit on one line of a card. */
-export const LINE_CHARS = 30;
-/** Rough width of one character of the 11px key text, to lay the area swatches in rows. */
-export const KEY_CHAR_W = 5.6;
-export const FONT = "font-family=\"Poppins, 'Segoe UI', Helvetica, Arial, sans-serif\"";
-
-export type GraphTheme = "light" | "dark";
-
-/** Colours of the drawing. The layout is the same in both themes; only these change. */
-export const PALETTES = {
-  light: {
-    page: "#ffffff",
-    column: "#fafaf9",
-    card: "#ffffff",
-    ink: "#1c1917",
-    muted: "#78716c",
-    line: "#e7e5e4",
-    amber: "#b45309",
-    accent: "#b91c1c",
-    edge: "#78716c",
-    area: "color",
-  },
-  dark: {
-    page: "#1c1917",
-    column: "#231f1d",
-    card: "#2e2926",
-    ink: "#f5f5f4",
-    muted: "#a8a29e",
-    line: "#44403c",
-    amber: "#fbbf24",
-    accent: "#f87171",
-    edge: "#a8a29e",
-    area: "dark",
-  },
-} as const satisfies Record<GraphTheme, { area: "color" | "dark" } & Record<string, string>>;
-export const DASH = "5 4";
-
 /** Seconds between one column and the next as the drawing builds up, and when each part starts. */
 export const STAGGER = 0.12;
 export const CARD_DELAY = 0.1;
@@ -143,38 +113,6 @@ export const BUILD_UP =
   ".edge-approved{animation:fade .5s ease-out both}" +
   "@media (prefers-reduced-motion:reduce){*{animation:none!important}.edge-regular{stroke-dasharray:none}}" +
   "</style>";
-
-export const escape = (text: string) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-/** Greedy word wrap into at most two lines, with an ellipsis when the second one overflows. */
-export function wrapName(name: string, lineChars = LINE_CHARS): string[] {
-  const lines: string[] = [];
-  let current = "";
-  for (const word of name.split(/\s+/).filter(Boolean)) {
-    const next = current === "" ? word : `${current} ${word}`;
-    if (next.length <= lineChars || current === "") {
-      current = next;
-    } else {
-      lines.push(current);
-      current = word;
-    }
-  }
-  if (current !== "") lines.push(current);
-  if (lines.length <= 2) return lines;
-  const rest = lines.slice(1).join(" ");
-  return [lines[0]!, `${rest.slice(0, lineChars - 1).trimEnd()}…`];
-}
-
-export const text = (
-  x: number,
-  y: number,
-  content: string,
-  size: number,
-  fill: string,
-  extra = "",
-): string =>
-  `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${FONT} ${extra}>${escape(content)}</text>`;
 
 export const plural = (count: number) => `${count} ${count === 1 ? "materia" : "materias"}`;
 
@@ -266,9 +204,9 @@ export function neighboursOf(
  * neighbouring columns; the boards below repeat the cards joined by arrows that skip
  * cuatrimestres, which run around them in lanes, farther out the more they skip. Arrows implied by
  * a chain of others are left out. The arrows of a card fan out along its edge so each one can be
- * told apart. Cards slide vertically to sit level with what they are joined to, and their bar
- * shows the course's area. A key at the bottom explains lines and colours. Courses that break a
- * rule get an amber bar. With a `focus` course, everything not joined to it fades and its implied
+ * told apart. Cards slide vertically to sit level with what they are joined to. A key at the
+ * bottom explains the lines. Colour is only used to say something: amber for courses that break a
+ * rule, the accent for the course in focus and what it is joined to. With a `focus` course, everything not joined to it fades and its implied
  * arrows show too, without moving anything; `only`, `root` and `title` draw a part of the plan
  * about one course, and `animate` builds it up on screen. The result is a plain, self-contained
  * SVG so it can be shown, saved, or rasterized as is.
@@ -314,10 +252,6 @@ export function buildPlanGraph(
     cardH: CARD_H,
   });
   const offset = placeVertically(arranged, direct, rowStep);
-  // Each course's arrows share a colour, so they can be followed across the drawing.
-  const colourOf = arrowColours(arranged.flat(), kept, theme);
-  const heads = arrowHeads();
-  const colour = (edge: Edge) => colourOf.get(edge.from) ?? c.edge;
   const cardsH = Math.max(CARD_H, ...[...offset.values()].map((value) => value + CARD_H));
 
   // Which side of its board each skipping arrow takes. They spread over as many boards as
@@ -379,22 +313,7 @@ export function buildPlanGraph(
         ]
       : []),
   ];
-  // Area swatches go side by side, wrapping onto a new row when the board is too narrow.
-  const areas = (Object.keys(AREAS) as Area[]).filter((area) =>
-    [...columnOf.keys()].some((code) => hasArea(code) && areaOf(code) === area),
-  );
-  const areaRows: { area: Area; x: number }[][] = [];
-  let cursor = Infinity;
-  for (const area of areas) {
-    const swatchW = 12 + AREAS[area].label.length * KEY_CHAR_W + 20;
-    if (cursor + swatchW > width - PAD) {
-      areaRows.push([]);
-      cursor = PAD;
-    }
-    areaRows.at(-1)!.push({ area, x: cursor });
-    cursor += swatchW;
-  }
-  const keyRows = legend.length + areaRows.length;
+  const keyRows = legend.length;
   const legendH = keyRows > 0 ? 28 + keyRows * LEGEND_ROW_H : 0;
 
   // Vertical layout: title, first board, then each board of distant arrows with its lanes. On a
@@ -446,7 +365,7 @@ export function buildPlanGraph(
 
       columns.push(
         `<g class="column"${delay(column * STAGGER)}>`,
-        `<rect x="${x}" y="${top}" width="${COLUMN_W}" height="${bodyH}" rx="10" fill="${c.column}" stroke="${c.line}"/>`,
+        `<rect x="${x}" y="${top}" width="${COLUMN_W}" height="${bodyH}" rx="2" fill="${c.column}" stroke="${c.line}"/>`,
         text(x + 14, top + 24, slotLabel(plan, slot), 13, c.ink, 'font-weight="600"'),
         text(
           x + 14,
@@ -468,70 +387,38 @@ export function buildPlanGraph(
         if (only !== undefined && !only.has(code)) continue;
         const course = byCode.get(code);
         const y = cardsTop + offset.get(code)!;
-        const warning = warned.has(`${slot}:${code}`);
-        const name = course?.name ?? code;
-        const lines = wrapName(name);
-        // The code and hours sit right under the name, not pinned to the bottom of the card.
-        const metaY = y + 20 + lines.length * 15 + 2;
-        const dimmed = focus !== undefined && !related.has(code);
-        const state =
-          code === focus ? " focused" : code === root ? " root" : dimmed ? " dimmed" : "";
-        const stroke =
-          code === root
-            ? `stroke="${c.accent}" stroke-width="2.5"`
-            : code === focus
-              ? `stroke="${c.ink}" stroke-width="2"`
-              : `stroke="${warning ? c.amber : c.line}"`;
-
-        boxes.push({ code, name, x: x + CARD_INSET, y, width: CARD_W, height: CARD_H });
+        const box = { x: x + CARD_INSET, y, width: CARD_W, height: CARD_H };
+        boxes.push({ code, name: course?.name ?? code, ...box });
         cards.push(
-          `<g class="card${state}" data-code="${code}"${dimmed ? ' opacity="0.3"' : ""}${delay(CARD_DELAY + column * STAGGER)}>`,
-          // The clicked course gets a soft halo so it reads at a glance among its neighbours.
-          ...(code === root
-            ? [
-                `<rect x="${x + CARD_INSET - 5}" y="${y - 5}" width="${CARD_W + 10}" height="${CARD_H + 10}" rx="12" fill="${c.accent}" opacity="0.22"/>`,
-              ]
-            : []),
-          `<rect x="${x + CARD_INSET}" y="${y}" width="${CARD_W}" height="${CARD_H}" rx="8" fill="${c.card}" ${stroke}/>`,
-          `<rect x="${x + CARD_INSET}" y="${y + 6}" width="4" height="${CARD_H - 12}" rx="2" fill="${warning ? c.amber : AREAS[areaOf(code)][c.area]}"/>`,
-          ...lines.map((line, index) =>
-            text(x + 22, y + 20 + index * 15, line, 12, c.ink, 'font-weight="600"'),
-          ),
-          text(
-            x + 22,
-            metaY,
-            `${code}${hoursSuffix(course?.hours)}`,
-            10,
-            warning ? c.amber : c.muted,
-          ),
+          courseCard({
+            code,
+            course,
+            box,
+            lineChars: LINE_CHARS,
+            warning: warned.has(`${slot}:${code}`),
+            state: cardState(code, { focus, root, related }),
+            attributes: delay(CARD_DELAY + column * STAGGER),
+            c,
+          }),
         );
-        if (warning) {
-          cards.push(
-            text(x + COLUMN_W - 20, metaY, "!", 13, c.amber, 'font-weight="700" text-anchor="end"'),
-          );
-        }
-        cards.push("</g>");
       }
     });
     return { columns, cards };
   };
 
-  const draw = (edge: KindEdge, d: string) => {
-    // The ends are tagged so a page can pick out a course's arrows without redrawing anything.
-    const ends = `data-from="${edge.from}" data-to="${edge.to}"`;
-    const dash = edge.kind === "approved" ? ` stroke-dasharray="${DASH}"` : "";
-    if (focus === undefined) {
-      // A solid arrow is drawn along its length once its target column is in; pathLength
-      // makes that length 1 whatever the route.
-      const growing = animate
-        ? `${edge.kind === "regular" ? ' pathLength="1"' : ""}${delay(EDGE_DELAY + columnOf.get(edge.to)! * STAGGER)}`
-        : "";
-      return `<path class="edge-${edge.kind}" ${ends} d="${d}" fill="none" stroke="${colour(edge)}" stroke-width="1.5"${dash}${growing} marker-end="url(#${heads.id(colour(edge))})"/>`;
-    }
-    return touchesFocus(edge)
-      ? `<path class="edge-${edge.kind} focused" ${ends} d="${d}" fill="none" stroke="${colour(edge)}" stroke-width="2.25"${dash} marker-end="url(#${heads.id(colour(edge), 5)})"/>`
-      : `<path class="edge-${edge.kind}" ${ends} d="${d}" fill="none" stroke="${colour(edge)}" stroke-width="1.5" opacity="0.15"${dash} marker-end="url(#${heads.id(colour(edge))})"/>`;
-  };
+  const draw = (edge: KindEdge, d: string) =>
+    arrow({
+      edge,
+      d,
+      state: focus === undefined ? "" : touchesFocus(edge) ? "focused" : "dimmed",
+      // A solid arrow is drawn along its length once its target column is in; pathLength makes
+      // that length 1 whatever the route.
+      attributes:
+        animate && focus === undefined
+          ? `${edge.kind === "regular" ? ' pathLength="1"' : ""}${delay(EDGE_DELAY + columnOf.get(edge.to)! * STAGGER)}`
+          : "",
+      c,
+    });
 
   /**
    * Arrows of one board. On a board of distant arrows (`around`) they run around it in lanes;
@@ -644,30 +531,18 @@ export function buildPlanGraph(
         key.push(text(PAD + 17, y, "!", 13, c.amber, 'font-weight="700" text-anchor="middle"'));
       } else if (entry.kind === "outer") {
         key.push(
-          `<path d="M${PAD} ${y - 3} L${PAD + 6} ${y - 3} Q${PAD + 10} ${y - 3} ${PAD + 10} ${y - 7} Q${PAD + 10} ${y - 11} ${PAD + 14} ${y - 11} L${PAD + 20} ${y - 11} Q${PAD + 24} ${y - 11} ${PAD + 24} ${y - 7} Q${PAD + 24} ${y - 3} ${PAD + 28} ${y - 3} L${PAD + 34} ${y - 3}" fill="none" stroke="${c.edge}" stroke-width="1.5" marker-end="url(#${heads.id(c.edge)})"/>`,
+          `<path d="M${PAD} ${y - 3} L${PAD + 6} ${y - 3} Q${PAD + 10} ${y - 3} ${PAD + 10} ${y - 7} Q${PAD + 10} ${y - 11} ${PAD + 14} ${y - 11} L${PAD + 20} ${y - 11} Q${PAD + 24} ${y - 11} ${PAD + 24} ${y - 7} Q${PAD + 24} ${y - 3} ${PAD + 28} ${y - 3} L${PAD + 34} ${y - 3}" fill="none" stroke="${c.edge}" stroke-width="1.5" marker-end="url(#${HEAD})"/>`,
         );
       } else if (entry.kind !== "note") {
-        key.push(
-          `<line x1="${PAD}" y1="${y - 4}" x2="${PAD + 34}" y2="${y - 4}" stroke="${c.edge}" stroke-width="1.5"${entry.kind === "approved" ? ` stroke-dasharray="${DASH}"` : ""} marker-end="url(#${heads.id(c.edge)})"/>`,
-        );
+        key.push(keyArrow(PAD, y, entry.kind === "approved", c));
       }
       key.push(text(PAD + 48, y, entry.label, 11, entry.kind === "warning" ? c.amber : c.muted));
     });
-    areaRows.forEach((row, index) => {
-      const y = rowY(legend.length + index);
-      for (const { area, x } of row) {
-        key.push(
-          `<rect x="${x}" y="${y - 10}" width="4" height="12" rx="2" fill="${AREAS[area][c.area]}"/>`,
-          text(x + 12, y, AREAS[area].label, 11, c.muted),
-        );
-      }
-    });
   }
 
-  const defs = `<defs>${heads.defs()}</defs>`;
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(title ?? plan.name)}">` +
-    [defs, ...(animate ? [BUILD_UP] : []), ...heading, ...parts, ...key].join("") +
+    [arrowDefs(c), ...(animate ? [BUILD_UP] : []), ...heading, ...parts, ...key].join("") +
     `</svg>`;
   return { svg, width, height, cards: boxes };
 }

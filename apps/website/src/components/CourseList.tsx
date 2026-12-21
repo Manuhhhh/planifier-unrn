@@ -1,20 +1,25 @@
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { APPROVED_SLOT, addCourse, canRetake, locate, problemsFor, searchCourses } from "planner";
+import { AnimatePresence } from "motion/react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  APPROVED_SLOT,
+  addCourse,
+  addTo,
+  canRetake,
+  goTo,
+  locate,
+  problemsFor,
+  searchCourses,
+} from "planner";
+import type { Course, CourseCode, StudyPlan } from "planner";
 import { CAREER, CURRICULUM, SISTEMAS_ID } from "../career.ts";
-import type { Course, StudyPlan, Year } from "planner";
-import { rangeBetween } from "../dragRange.ts";
-import { courseMeta, describeProblem, slotLabel, yearLabel } from "../labels.ts";
+import { byCode, nameOf } from "../courses.ts";
 import { useCoarsePointer } from "../hooks/useCoarsePointer.ts";
-import { useCourseHover } from "./RelationHover.tsx";
+import { courseMeta, describeProblem, slotLabel, yearLabel } from "../labels.ts";
+import { useDrag } from "./Drag.tsx";
 import { SELECTION_SHEET_ROOM, SelectionSheet } from "./SelectionSheet.tsx";
-import { CircleX, Warning } from "./icons.tsx";
-import { Checkbox, fieldClass, mutedClass, problemClass } from "./ui.tsx";
-
-const byCode = new Map(CURRICULUM.map((course) => [course.code, course]));
-const nameOf = (code: string) => byCode.get(code)?.name ?? code;
-
-type Row = { kind: "year"; year: Year } | { kind: "course"; course: Course };
+import { useTraceTarget } from "./Trace.tsx";
+import { ChevronDown, Plus } from "./icons.tsx";
+import { fieldClass, selectClass } from "./ui.tsx";
 
 interface Props {
   plan: StudyPlan;
@@ -25,11 +30,7 @@ interface Props {
   onChange: (plan: StudyPlan) => void;
 }
 
-const spring = { type: "spring", stiffness: 420, damping: 34 } as const;
-
-const warningClass =
-  "mb-3 rounded-md border border-amber-600 px-3 py-2 text-xs dark:border-amber-400";
-
+/** The courses left to plan: first the ones that fit the chosen cuatrimestre, then the rest. */
 export function CourseList({
   plan,
   query,
@@ -40,34 +41,18 @@ export function CourseList({
 }: Props) {
   const searching = query.trim() !== "";
 
-  const { rows, hidden } = useMemo(() => {
-    const ranked = searchCourses(query, CURRICULUM).filter(
+  const { enabled, locked } = useMemo(() => {
+    const listed = searchCourses(query, CURRICULUM).filter(
       (code) => locate(plan, code) === undefined || canRetake(plan, code),
     );
-    const enabled = ranked.filter(
-      (code) => problemsFor(byCode.get(code)!, plan, plan.active, CURRICULUM).length === 0,
-    );
-    const shown = (onlyEnabled ? enabled : ranked).map((code) => byCode.get(code)!);
+    const fits = (code: CourseCode) =>
+      problemsFor(byCode.get(code)!, plan, plan.active, CURRICULUM).length === 0;
+    return { enabled: listed.filter(fits), locked: listed.filter((code) => !fits(code)) };
+  }, [plan, query]);
 
-    const rows: Row[] = [];
-    shown.forEach((course, index) => {
-      if (!searching && course.year !== shown[index - 1]?.year) {
-        rows.push({ kind: "year", year: course.year });
-      }
-      rows.push({ kind: "course", course });
-    });
-    return { rows, hidden: ranked.length - shown.length };
-  }, [plan, query, onlyEnabled, searching]);
-
-  // Press on a course and drag over others to add the whole run at once, in list order.
-  const order = useMemo(
-    () => rows.flatMap((row) => (row.kind === "course" ? [row.course.code] : [])),
-    [rows],
-  );
-  const [drag, setDrag] = useState<{ anchor: string; current: string }>();
-  // A drag that ends on another card must not also count as a click on it.
-  const dragged = useRef(false);
-  const covered = new Set(drag ? rangeBetween(order, drag.anchor, drag.current) : []);
+  // With nothing to add here the rest shows by itself: an empty list would explain nothing.
+  const showLocked = !onlyEnabled || enabled.length === 0 || searching;
+  const order = showLocked ? [...enabled, ...locked] : enabled;
 
   // With a finger a tap only selects; a sheet shows the courses' relations and asks to confirm.
   const touch = useCoarsePointer();
@@ -75,169 +60,134 @@ export function CourseList({
   const chosen = selected.filter((code) => order.includes(code));
   // The selection belongs to the cuatrimestre it was made for.
   useEffect(() => setSelected([]), [plan.active]);
-  const toggle = (code: string) =>
+
+  const { dragging, begin, justDragged } = useDrag();
+  const covered = new Set(dragging?.source.order ? dragging.codes : []);
+
+  const add = (code: string) => {
+    if (justDragged()) return;
+    if (!touch) return onChange(addCourse(plan, code));
     setSelected((codes) =>
       codes.includes(code) ? codes.filter((entry) => entry !== code) : [...codes, code],
     );
+  };
 
-  useEffect(() => {
-    if (drag === undefined) return;
-    const move = (event: PointerEvent) => {
-      const code = document
-        .elementFromPoint(event.clientX, event.clientY)
-        ?.closest("[data-course]")
-        ?.getAttribute("data-course");
-      if (code && code !== drag.current) setDrag({ ...drag, current: code });
-    };
-    const finish = () => {
-      const codes = rangeBetween(order, drag.anchor, drag.current);
-      if (codes.length > 1) {
-        dragged.current = true;
-        // The click (if any) follows this pointerup right away; after it, clicks count again.
-        setTimeout(() => (dragged.current = false));
-        onChange(codes.reduce(addCourse, plan));
-      }
-      setDrag(undefined);
-    };
-    const cancel = () => setDrag(undefined);
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", finish);
-    window.addEventListener("pointercancel", cancel);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", finish);
-      window.removeEventListener("pointercancel", cancel);
-    };
-  }, [drag, order, plan, onChange]);
-
-  const emptyReason = searching
-    ? "Ninguna materia coincide con la búsqueda."
-    : onlyEnabled
-      ? plan.active === APPROVED_SLOT
-        ? "No hay materias habilitadas."
-        : "No hay materias habilitadas para este cuatrimestre. Podés dejarlo vacío y pasar al siguiente."
-      : "Ya agregaste todas las materias.";
+  const rows = (codes: readonly CourseCode[]) =>
+    codes.map((code, index) => {
+      const course = byCode.get(code)!;
+      const newYear = !searching && course.year !== byCode.get(codes[index - 1] ?? "")?.year;
+      return (
+        <li key={code}>
+          {newYear && (
+            <h3 className="px-4 pt-5 pb-1.5 font-semibold text-muted md:px-6">
+              {yearLabel(course.year)}
+            </h3>
+          )}
+          <CourseRow
+            course={course}
+            plan={plan}
+            withYear={searching}
+            covered={covered.has(code) || chosen.includes(code)}
+            onPress={(event) => begin(event, { code, order })}
+            onAdd={() => add(code)}
+          />
+        </li>
+      );
+    });
 
   // The room for the sheet is kept whether or not something is selected, so selecting never moves the list.
   return (
-    <div className={touch ? SELECTION_SHEET_ROOM : ""}>
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+    <div className={touch ? SELECTION_SHEET_ROOM : "pb-6"}>
+      <div className="z-10 border-b border-line bg-sheet px-4 py-4 md:sticky md:top-0 md:px-6">
+        <label className="mb-3 flex items-center justify-between gap-3" data-guide="destination">
+          <span className="font-semibold whitespace-nowrap">Agregar en</span>
+          <select
+            value={plan.active}
+            onChange={(event) => onChange(goToSlot(plan, Number(event.target.value)))}
+            className={`${selectClass} min-w-0 flex-1 max-md:h-11`}
+          >
+            {[APPROVED_SLOT, ...plan.terms.keys()].map((slot) => (
+              <option key={slot} value={slot}>
+                {slotLabel(plan, slot)}
+              </option>
+            ))}
+            <option value={plan.terms.length}>Un cuatrimestre nuevo</option>
+          </select>
+        </label>
         <input
+          id="course-search"
           data-guide="course-search"
           type="search"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Buscar materias (ej. redes, IA)"
+          placeholder="Buscar por nombre o tema"
           aria-label="Buscar materias"
-          className={`${fieldClass} min-w-56 flex-1`}
+          className={`${fieldClass} w-full max-md:h-11`}
         />
-        <div data-guide="only-enabled">
-          <Checkbox checked={onlyEnabled} onChange={onOnlyEnabledChange}>
-            Solo habilitadas
-          </Checkbox>
-        </div>
       </div>
 
-      {!CAREER.correlatives && (
-        <p role="note" className={warningClass}>
-          Correlativas no verificadas: este plan no las tiene cargadas, así que todas las materias
-          aparecen habilitadas. Consultá el plan oficial.
-        </p>
-      )}
-      {CAREER.id !== SISTEMAS_ID && CAREER.correlatives && (
-        <p role="note" className={warningClass}>
-          Plan extraído automáticamente y sin revisar. Confirmá las correlativas en el plan oficial.
+      {(!CAREER.correlatives || CAREER.id !== SISTEMAS_ID) && (
+        <p role="note" className="border-b border-line bg-ochre-tint px-4 py-3 text-sm md:px-6">
+          <strong className="font-semibold text-ochre">
+            {CAREER.correlatives ? "Plan sin revisar." : "Correlativas no verificadas."}
+          </strong>{" "}
+          {CAREER.correlatives
+            ? "Se extrajo automáticamente. Confirmá las correlativas en el plan oficial."
+            : "Este plan no las tiene cargadas y todas las materias aparecen habilitadas. Consultá el plan oficial."}
         </p>
       )}
 
-      <h2 className="mb-3 text-lg font-semibold">
-        Materias para{" "}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={slotLabel(plan, plan.active)}
-            className="inline-block"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.15 }}
+      <div data-guide="course-list" className="select-none">
+        {enabled.length > 0 && (
+          <section aria-labelledby="enabled-title">
+            <h2 id="enabled-title" className="px-4 pt-5 text-lg font-semibold md:px-6">
+              {plan.active === APPROVED_SLOT ? "Podés marcarlas" : "Podés cursarlas"}{" "}
+              <span className="font-normal text-muted">{enabled.length}</span>
+            </h2>
+            <ul>{rows(enabled)}</ul>
+          </section>
+        )}
+
+        {order.length === 0 && locked.length === 0 && (
+          <p className="px-4 py-6 text-muted md:px-6">
+            {searching
+              ? "Ninguna materia sin planificar coincide con la búsqueda."
+              : "Ya ubicaste todas las materias de la carrera."}
+          </p>
+        )}
+
+        {locked.length > 0 && (
+          <section
+            aria-labelledby="locked-title"
+            className={enabled.length > 0 ? "mt-6 border-t border-line" : ""}
           >
-            {slotLabel(plan, plan.active)}
-          </motion.span>
-        </AnimatePresence>
-      </h2>
-
-      <p className={`-mt-2 mb-3 text-xs ${mutedClass}`}>
-        {touch
-          ? "Tocá las materias que quieras y confirmá para agregarlas juntas."
-          : "Mantené presionado y arrastrá sobre varias materias para agregarlas juntas."}
-      </p>
-
-      <motion.div data-guide="course-list" layout className="flex select-none flex-col gap-2">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {rows.map((row, index) =>
-            row.kind === "year" ? (
-              <motion.h3
-                key={`year-${row.year}`}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                // Not `first:mt-0`: a notice that is still fading out stays in the DOM ahead of the heading and
-                // would give it a margin until it is gone, growing the list for a moment.
-                className={`text-xs font-semibold uppercase tracking-wide ${index === 0 ? "" : "mt-3"} ${mutedClass}`}
-              >
-                {yearLabel(row.year)}
-              </motion.h3>
-            ) : (
-              <CourseCard
-                key={row.course.code}
-                course={row.course}
-                plan={plan}
-                covered={covered.has(row.course.code) || chosen.includes(row.course.code)}
-                onPress={(code) => {
-                  dragged.current = false;
-                  setDrag({ anchor: code, current: code });
-                }}
-                onAdd={(code) => {
-                  if (dragged.current) {
-                    dragged.current = false;
-                    return;
-                  }
-                  if (touch) toggle(code);
-                  else onChange(addCourse(plan, code));
-                }}
-              />
-            ),
-          )}
-          {rows.length === 0 && (hidden === 0 || !searching) && (
-            <motion.p
-              key="empty"
-              layout
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={spring}
-              className={`text-sm ${mutedClass}`}
-            >
-              {emptyReason}
-            </motion.p>
-          )}
-          {hidden > 0 && (
-            <motion.p
-              key="hidden"
-              layout
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={spring}
-              className={`text-sm ${mutedClass}`}
-            >
-              Hay {hidden} {hidden === 1 ? "materia" : "materias"} más que no están habilitadas.
-              Desactivá el filtro para verlas.
-            </motion.p>
-          )}
-        </AnimatePresence>
-      </motion.div>
+            <h2 id="locked-title" className="text-lg font-semibold">
+              {enabled.length === 0 || searching ? (
+                <span className="block px-4 pt-5 md:px-6">
+                  Todavía no podés cursarlas{" "}
+                  <span className="font-normal text-muted">{locked.length}</span>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  aria-expanded={showLocked}
+                  onClick={() => onOnlyEnabledChange(!onlyEnabled)}
+                  className="flex w-full items-center justify-between gap-2 px-4 py-4 text-left -outline-offset-2 hover:bg-tint md:px-6"
+                >
+                  <span>
+                    Todavía no podés cursarlas{" "}
+                    <span className="font-normal text-muted">{locked.length}</span>
+                  </span>
+                  <ChevronDown
+                    className={`text-muted transition-transform duration-200 ${showLocked ? "rotate-180" : ""}`}
+                  />
+                </button>
+              )}
+            </h2>
+            {showLocked && <ul>{rows(locked)}</ul>}
+          </section>
+        )}
+      </div>
 
       <AnimatePresence>
         {touch && chosen.length > 0 && (
@@ -256,62 +206,57 @@ export function CourseList({
   );
 }
 
-function CourseCard({
+/** Chooses the slot that receives courses, opening a new cuatrimestre when it is past the last. */
+const goToSlot = (plan: StudyPlan, slot: number) =>
+  slot < plan.terms.length ? goTo(plan, slot) : addTo(plan, [], slot);
+
+function CourseRow({
   course,
   plan,
+  withYear,
   covered,
   onPress,
   onAdd,
 }: {
   course: Course;
   plan: StudyPlan;
-  /** Inside the run being dragged over. */
+  withYear: boolean;
+  /** Inside the run being dragged over, or picked with a finger. */
   covered: boolean;
-  onPress: (code: string) => void;
-  onAdd: (code: string) => void;
+  onPress: (event: React.PointerEvent) => void;
+  onAdd: () => void;
 }) {
-  const hover = useCourseHover(course.code);
+  const trace = useTraceTarget([course.code]);
   const problems = problemsFor(course, plan, plan.active, CURRICULUM);
-  const retake = canRetake(plan, course.code);
 
   return (
-    <motion.button
+    <button
       type="button"
-      {...hover}
-      layout
+      {...trace}
       data-testid="card"
       data-course={course.code}
-      // Touch keeps scrolling the list; only a mouse or pen starts a drag.
-      onPointerDown={(event) => {
-        if (event.pointerType !== "touch" && event.button === 0) onPress(course.code);
-      }}
-      onClick={() => onAdd(course.code)}
-      initial={{ opacity: 0, y: 12, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, x: 48, scale: 0.95 }}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.98 }}
-      transition={spring}
-      className={`flex w-full cursor-pointer flex-col items-start gap-0.5 rounded-md border px-3 py-1.5 text-left transition-[border-color,box-shadow] hover:border-red-700 hover:shadow-md dark:hover:border-red-400 ${
-        covered
-          ? "border-red-700 bg-red-50 ring-2 ring-red-700/30 dark:border-red-400 dark:bg-red-950"
-          : problems.length > 0
-            ? "border-dashed border-stone-300 bg-stone-50 dark:border-stone-600 dark:bg-stone-900"
-            : "border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-800"
+      aria-pressed={covered || undefined}
+      onPointerDown={onPress}
+      onClick={onAdd}
+      className={`group flex w-full items-start gap-3 border-b border-line px-4 py-2.5 text-left -outline-offset-2 md:px-6 ${
+        covered ? "bg-garnet-tint" : "hover:bg-tint"
       }`}
     >
-      <span className="font-semibold">{course.name}</span>
-      <small className={mutedClass}>{courseMeta(course)}</small>
-      {retake && (
-        <small className={`font-semibold ${problemClass}`}>
-          <CircleX /> Desaprobada: tocala para volver a cursarla acá
-        </small>
-      )}
-      {problems.map((problem) => (
-        <small key={JSON.stringify(problem)} className={problemClass}>
-          <Warning /> {describeProblem(problem, plan, nameOf)}
-        </small>
-      ))}
-    </motion.button>
+      <span className="min-w-0 flex-1">
+        <span className={`block ${problems.length > 0 ? "" : "font-medium"}`}>{course.name}</span>
+        <span className="block text-sm text-muted">{courseMeta(course, withYear)}</span>
+        {canRetake(plan, course.code) && (
+          <span className="block text-sm font-semibold text-ochre">
+            Desaprobada: agregala para volver a cursarla.
+          </span>
+        )}
+        {problems.map((problem) => (
+          <span key={JSON.stringify(problem)} className="block text-sm text-ochre">
+            {describeProblem(problem, plan, nameOf)}
+          </span>
+        ))}
+      </span>
+      <Plus className="mt-0.5 size-5 text-line-strong group-hover:text-garnet group-focus-visible:text-garnet" />
+    </button>
   );
 }

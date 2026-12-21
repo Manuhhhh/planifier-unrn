@@ -148,3 +148,39 @@ export const Shuffle = (props: Props) => (
     <path d="m18 2 4 4-4 4M18 14l4 4-4 4" />
   </Icon>
 );
+
+export const Plus = (props: Props) => (
+  <Icon {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </Icon>
+);
+
+export const More = (props: Props) => (
+  <Icon {...props} strokeWidth={3}>
+    <path d="M5 12h.01M12 12h.01M19 12h.01" />
+  </Icon>
+);
+
+export const ArrowLeft = (props: Props) => (
+  <Icon {...props}>
+    <path d="M19 12H5M11 18l-6-6 6-6" />
+  </Icon>
+);
+
+export const ArrowRight = (props: Props) => (
+  <Icon {...props}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Icon>
+);
+
+export const Copy = (props: Props) => (
+  <Icon {...props}>
+    <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
+  </Icon>
+);
+
+export const Upload = (props: Props) => (
+  <Icon {...props}>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+  </Icon>
+);

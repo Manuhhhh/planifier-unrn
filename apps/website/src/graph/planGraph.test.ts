@@ -1,7 +1,8 @@
 import { CURRICULUM, emptyPlan } from "planner";
 import type { Course, StudyPlan } from "planner";
 import { expect, test } from "vite-plus/test";
-import { buildPlanGraph, neighboursOf, wrapName } from "./planGraph.ts";
+import { PALETTES, wrapName } from "./parts.ts";
+import { buildPlanGraph, neighboursOf } from "./planGraph.ts";
 
 const start = { year: 2027, term: 1 as const };
 const blank = emptyPlan("p", "Mi plan", start);
@@ -228,9 +229,8 @@ test("drawing only some courses leaves out the rest and the columns left empty",
   expect(svg).toContain(`>${withCursada.name}</text>`);
   // The root stands out without fading anything else.
   expect(svg).toContain('class="card root"');
-  // ...and carries a halo and an accent border, which no other card has.
-  expect(svg).toContain('stroke="#b91c1c" stroke-width="2.5"');
-  expect(svg).toContain('fill="#b91c1c" opacity="0.22"');
+  // ...and is the only card filled with the accent.
+  expect(count(svg, `rx="2" fill="${PALETTES.light.accent}"`)).toBe(1);
   expect(svg).not.toContain('opacity="0.3"');
 });
 
@@ -253,14 +253,14 @@ test("a dark drawing swaps every light colour for a dark one", () => {
   expect(light).toContain('fill="#ffffff"');
   expect(dark).not.toContain('fill="#ffffff"');
   // No text keeps the light theme's ink, which would vanish on the dark page.
-  expect(dark).not.toContain('fill="#1c1917" font-family');
-  expect(dark).toContain('fill="#f5f5f4"');
+  expect(dark).not.toContain(`fill="${PALETTES.light.ink}" font-family`);
+  expect(dark).toContain(`fill="${PALETTES.dark.ink}"`);
   // Same layout either way: only the colours change.
   const sizes = (svg: string) => svg.match(/viewBox="[^"]+"/)![0];
   expect(sizes(dark)).toBe(sizes(light));
 });
 
-test("lists the areas of the courses in the plan, and only those", () => {
+test("each card names the area of its course", () => {
   const { svg } = buildPlanGraph({ ...blank, terms: [["V1281", "V1250"]] }, CURRICULUM);
   expect(svg).toContain("Matemática</text>");
   expect(svg).toContain("Programación</text>");

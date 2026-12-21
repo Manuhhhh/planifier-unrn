@@ -1,32 +1,33 @@
-import { hoursSuffix } from "../labels.ts";
 import { careerTitle } from "../career.ts";
 import { APPROVED_SLOT, planProblems } from "planner";
 import type { Course, CourseCode, StudyPlan } from "planner";
 import { slotLabel } from "../labels.ts";
 import type { Edge } from "./arrange.ts";
-import { AREAS, areaOf, hasArea } from "./areas.ts";
-import type { Area } from "./areas.ts";
-import { arrowColours, arrowHeads } from "./colours.ts";
 import { impliedEdges } from "./implied.ts";
 import {
   BUILD_UP,
   CARD_DELAY,
   CARD_GAP,
   CARD_H,
-  DASH,
   EDGE_DELAY,
-  KEY_CHAR_W,
   LEGEND_ROW_H,
-  LINE_CHARS,
-  PALETTES,
   STAGGER,
   columnsOf,
-  escape,
   forwardEdges,
   plural,
+} from "./planGraph.ts";
+import {
+  LINE_CHARS,
+  PALETTES,
+  arrow,
+  arrowDefs,
+  cardState,
+  courseCard,
+  escape,
+  keyArrow,
   text,
   wrapName,
-} from "./planGraph.ts";
+} from "./parts.ts";
 import type { CardBox, GraphOptions, KindEdge, PlanGraph } from "./planGraph.ts";
 
 const PAD = 12;
@@ -100,14 +101,6 @@ export function buildVerticalGraph(
   // Rows first: where every card sits depends on nothing but the order of the cuatrimestres.
   const rowStep = CARD_H + CARD_GAP;
   const sections = slots.map((slot, column) => ({ slot, column, codes: coursesIn(slot) }));
-  // Each course's arrows share a colour, so they can be followed across the drawing.
-  const colourOf = arrowColours(
-    sections.flatMap((section) => section.codes),
-    kept,
-    theme,
-  );
-  const heads = arrowHeads();
-  const colour = (edge: Edge) => colourOf.get(edge.from) ?? c.edge;
   const cardY = new Map<CourseCode, number>();
   const sectionTops: { top: number; height: number }[] = [];
   let cursor = titleH;
@@ -206,7 +199,7 @@ export function buildVerticalGraph(
     const { top, height } = sectionTops[index]!;
     columns.push(
       `<g class="column"${delay(column * STAGGER)}>`,
-      `<rect x="${panelX}" y="${top}" width="${panelW}" height="${height}" rx="10" fill="${c.column}" stroke="${c.line}"/>`,
+      `<rect x="${panelX}" y="${top}" width="${panelW}" height="${height}" rx="2" fill="${c.column}" stroke="${c.line}"/>`,
       text(panelX + 14, top + 22, slotLabel(plan, slot), 13, c.ink, 'font-weight="600"'),
       text(
         panelX + 14,
@@ -229,47 +222,20 @@ export function buildVerticalGraph(
     for (const code of codes) {
       const course = byCode.get(code);
       const y = cardY.get(code)!;
-      const warning = warned.has(`${slot}:${code}`);
-      const name = course?.name ?? code;
-      const lines = wrapName(name, lineChars);
-      const metaY = y + 20 + lines.length * 15 + 2;
-      const dimmed = focus !== undefined && !related.has(code);
-      const state = code === focus ? " focused" : code === root ? " root" : dimmed ? " dimmed" : "";
-      const stroke =
-        code === root
-          ? `stroke="${c.accent}" stroke-width="2.5"`
-          : code === focus
-            ? `stroke="${c.ink}" stroke-width="2"`
-            : `stroke="${warning ? c.amber : c.line}"`;
-
-      boxes.push({ code, name, x: cardX, y, width: cardW, height: CARD_H });
+      const box = { x: cardX, y, width: cardW, height: CARD_H };
+      boxes.push({ code, name: course?.name ?? code, ...box });
       cards.push(
-        `<g class="card${state}" data-code="${code}"${dimmed ? ' opacity="0.3"' : ""}${delay(CARD_DELAY + column * STAGGER)}>`,
-        // The clicked course gets a soft halo so it reads at a glance among its neighbours.
-        ...(code === root
-          ? [
-              `<rect x="${cardX - 5}" y="${y - 5}" width="${cardW + 10}" height="${CARD_H + 10}" rx="12" fill="${c.accent}" opacity="0.22"/>`,
-            ]
-          : []),
-        `<rect x="${cardX}" y="${y}" width="${cardW}" height="${CARD_H}" rx="8" fill="${c.card}" ${stroke}/>`,
-        `<rect x="${cardX}" y="${y + 6}" width="4" height="${CARD_H - 12}" rx="2" fill="${warning ? c.amber : AREAS[areaOf(code)][c.area]}"/>`,
-        ...lines.map((line, row) =>
-          text(cardX + 14, y + 20 + row * 15, line, 12, c.ink, 'font-weight="600"'),
-        ),
-        text(
-          cardX + 14,
-          metaY,
-          `${code}${hoursSuffix(course?.hours)}`,
-          10,
-          warning ? c.amber : c.muted,
-        ),
+        courseCard({
+          code,
+          course,
+          box,
+          lineChars,
+          warning: warned.has(`${slot}:${code}`),
+          state: cardState(code, { focus, root, related }),
+          attributes: delay(CARD_DELAY + column * STAGGER),
+          c,
+        }),
       );
-      if (warning) {
-        cards.push(
-          text(cardX + cardW - 12, metaY, "!", 13, c.amber, 'font-weight="700" text-anchor="end"'),
-        );
-      }
-      cards.push("</g>");
     }
   });
 
@@ -289,19 +255,19 @@ export function buildVerticalGraph(
       `H${edgeX + sign * 2}`,
     ].join(" ");
   };
-  const draw = (edge: KindEdge, d: string) => {
-    const ends = `data-from="${edge.from}" data-to="${edge.to}"`;
-    const dash = edge.kind === "approved" ? ` stroke-dasharray="${DASH}"` : "";
-    if (focus === undefined) {
-      const growing = animate
-        ? `${edge.kind === "regular" ? ' pathLength="1"' : ""}${delay(EDGE_DELAY + columnOf.get(edge.to)! * STAGGER)}`
-        : "";
-      return `<path class="edge-${edge.kind}" ${ends} d="${d}" fill="none" stroke="${colour(edge)}" stroke-width="1.5"${dash}${growing} marker-end="url(#${heads.id(colour(edge))})"/>`;
-    }
-    return touchesFocus(edge)
-      ? `<path class="edge-${edge.kind} focused" ${ends} d="${d}" fill="none" stroke="${colour(edge)}" stroke-width="2.25"${dash} marker-end="url(#${heads.id(colour(edge), 5)})"/>`
-      : `<path class="edge-${edge.kind}" ${ends} d="${d}" fill="none" stroke="${colour(edge)}" stroke-width="1.5" opacity="0.15"${dash} marker-end="url(#${heads.id(colour(edge))})"/>`;
-  };
+  const draw = (edge: KindEdge, d: string) =>
+    arrow({
+      edge,
+      d,
+      state: focus === undefined ? "" : touchesFocus(edge) ? "focused" : "dimmed",
+      // A solid arrow is drawn along its length once its target column is in; pathLength makes
+      // that length 1 whatever the route.
+      attributes:
+        animate && focus === undefined
+          ? `${edge.kind === "regular" ? ' pathLength="1"' : ""}${delay(EDGE_DELAY + columnOf.get(edge.to)! * STAGGER)}`
+          : "",
+      c,
+    });
   const arrows = routes.map((route, index) => draw(route.edge, path(route, index)));
   // The implied arrows of the focus ride the right margin, past every lane of the drawing.
   extra.forEach((edge, index) => {
@@ -328,21 +294,7 @@ export function buildVerticalGraph(
       ? [{ kind: "warning" as const, label: "No cumple correlatividades o cuatrimestre" }]
       : []),
   ];
-  const areas = (Object.keys(AREAS) as Area[]).filter((area) =>
-    [...columnOf.keys()].some((code) => hasArea(code) && areaOf(code) === area),
-  );
-  const areaRows: { area: Area; x: number }[][] = [];
-  let at = Infinity;
-  for (const area of areas) {
-    const swatchW = 12 + AREAS[area].label.length * KEY_CHAR_W + 16;
-    if (at + swatchW > width - PAD) {
-      areaRows.push([]);
-      at = PAD;
-    }
-    areaRows.at(-1)!.push({ area, x: at });
-    at += swatchW;
-  }
-  const keyRows = legend.length + areaRows.length;
+  const keyRows = legend.length;
   const keyTop = sectionsBottom + 24;
   const height = keyRows > 0 ? keyTop + 8 + keyRows * LEGEND_ROW_H + PAD : sectionsBottom + PAD;
 
@@ -355,24 +307,12 @@ export function buildVerticalGraph(
       if (entry.kind === "warning") {
         key.push(text(PAD + 17, y, "!", 13, c.amber, 'font-weight="700" text-anchor="middle"'));
       } else {
-        key.push(
-          `<line x1="${PAD}" y1="${y - 4}" x2="${PAD + 34}" y2="${y - 4}" stroke="${c.edge}" stroke-width="1.5"${entry.kind === "approved" ? ` stroke-dasharray="${DASH}"` : ""} marker-end="url(#${heads.id(c.edge)})"/>`,
-        );
+        key.push(keyArrow(PAD, y, entry.kind === "approved", c));
       }
       key.push(text(PAD + 48, y, entry.label, 11, entry.kind === "warning" ? c.amber : c.muted));
     });
-    areaRows.forEach((row, index) => {
-      const y = rowY(legend.length + index);
-      for (const { area, x } of row) {
-        key.push(
-          `<rect x="${x}" y="${y - 10}" width="4" height="12" rx="2" fill="${AREAS[area][c.area]}"/>`,
-          text(x + 12, y, AREAS[area].label, 11, c.muted),
-        );
-      }
-    });
   }
 
-  const defs = `<defs>${heads.defs()}</defs>`;
   const head = [
     `<rect width="${width}" height="${height}" fill="${c.page}"/>`,
     ...heading.map((line, index) =>
@@ -382,9 +322,15 @@ export function buildVerticalGraph(
   ];
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(title ?? plan.name)}">` +
-    [defs, ...(animate ? [BUILD_UP] : []), ...head, ...columns, ...arrows, ...cards, ...key].join(
-      "",
-    ) +
+    [
+      arrowDefs(c),
+      ...(animate ? [BUILD_UP] : []),
+      ...head,
+      ...columns,
+      ...arrows,
+      ...cards,
+      ...key,
+    ].join("") +
     `</svg>`;
   return { svg, width, height, cards: boxes };
 }

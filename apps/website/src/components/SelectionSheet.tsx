@@ -1,19 +1,16 @@
 import { motion } from "motion/react";
-import { CURRICULUM } from "../career.ts";
 import type { CourseCode, StudyPlan } from "planner";
-import { RelationDiagram } from "./RelationHover.tsx";
+import { nameOf } from "../courses.ts";
+import { CourseRelations } from "./TraceBar.tsx";
 import { Button } from "./ui.tsx";
 
-const nameOf = (code: CourseCode) =>
-  CURRICULUM.find((course) => course.code === code)?.name ?? code;
-
 /** Room the sheet takes at the bottom of the list on a phone, so the last courses can still be reached. */
-export const SELECTION_SHEET_ROOM = "max-md:pb-96";
+export const SELECTION_SHEET_ROOM = "pb-72";
 
 /**
- * On a phone a tap selects a course instead of adding it. This sheet floats above the
- * cuatrimestre bar with what the last selected course needs and enables, so it can be judged
- * before anything is added, and with the button that confirms.
+ * On a phone a tap selects a course instead of adding it. This sheet shows what the last
+ * selected course needs and enables, so it can be judged before anything is added, and the
+ * button that confirms.
  */
 export function SelectionSheet({
   plan,
@@ -32,21 +29,21 @@ export function SelectionSheet({
     <motion.div
       role="region"
       aria-label="Materias seleccionadas"
-      className="fixed inset-x-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.75rem)] z-30 flex max-h-[55dvh] flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xl md:inset-x-auto md:right-6 md:bottom-6 md:w-md dark:border-stone-700 dark:bg-stone-800"
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 24 }}
-      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+      className="fixed inset-x-0 bottom-0 z-30 flex max-h-[55dvh] flex-col gap-3 border-t-2 border-garnet bg-sheet px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgb(10_25_20/0.16)] md:inset-x-auto md:left-0 md:w-92"
+      initial={{ y: "100%" }}
+      animate={{ y: 0 }}
+      exit={{ y: "100%" }}
+      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
     >
-      <p className="truncate font-semibold">{nameOf(shown)}</p>
-      <div className="min-h-0 overflow-auto rounded-[10px] border border-stone-200 dark:border-stone-700">
-        <RelationDiagram key={shown} code={shown} plan={plan} />
+      <p className="font-semibold text-garnet">{nameOf(shown)}</p>
+      <div className="min-h-0 overflow-auto text-sm">
+        <CourseRelations key={shown} code={shown} plan={plan} />
       </div>
       <div className="flex gap-2">
-        <Button onClick={onCancel} className="flex-1 py-2.5">
+        <Button onClick={onCancel} className="flex-1">
           Cancelar
         </Button>
-        <Button variant="danger" onClick={onConfirm} className="flex-[2] py-2.5 font-semibold">
+        <Button variant="primary" onClick={onConfirm} className="flex-[2]">
           {codes.length === 1 ? "Agregar materia" : `Agregar ${codes.length} materias`}
         </Button>
       </div>

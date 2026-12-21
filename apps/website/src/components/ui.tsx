@@ -1,137 +1,106 @@
-import { motion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
 
-export const panelClass =
-  "relative rounded-xl border border-stone-200 bg-white p-4 shadow-sm md:h-full md:overflow-y-auto dark:border-stone-700 dark:bg-stone-800";
-
-/** Page frame, header bar and main grid, shared by the app and its loading skeleton so they never drift. */
+/** Page frame, shared by the app and its loading skeleton so they never drift. */
 export const shellClass = "flex min-h-dvh w-full flex-col md:h-dvh";
 export const headerClass =
-  "relative z-30 flex items-center justify-between gap-4 border-b border-stone-200 bg-white px-4 py-3 md:px-8 dark:border-stone-700 dark:bg-stone-900";
-export const pageClass = "flex min-h-0 flex-1 flex-col px-4 pb-4 pt-4 md:px-8";
-/** Extra room at the bottom of a phone page, so the floating cuatrimestre bar never covers content. */
-export const floatingBarRoom = "max-md:pb-28";
-// `grid-cols-1` is minmax(0, 1fr): without it a wide child (the graph) stretches the whole page.
-export const mainClass = "mt-4 grid min-h-0 flex-1 grid-cols-1 gap-6 md:grid-cols-2";
+  "on-cloth relative z-30 flex min-h-16 items-center justify-between gap-4 bg-cloth px-4 py-2.5 text-cloth-ink md:px-6";
+export const planBarClass =
+  "relative z-20 flex min-h-13 flex-wrap items-stretch justify-between gap-x-6 border-b border-line bg-sheet px-4 md:px-6";
+export const workClass =
+  "flex min-h-0 flex-1 flex-col md:grid md:grid-cols-[21rem_minmax(0,1fr)] lg:grid-cols-[23rem_minmax(0,1fr)]";
+export const listPaneClass =
+  "min-h-0 min-w-0 bg-sheet md:overflow-y-auto md:border-r md:border-line";
+/** Width of one cuatrimestre on the board; a phone stacks them at full width. */
+export const columnWidthClass = "w-full md:w-62 md:shrink-0";
 
-export const fieldClass =
-  "rounded-md border border-stone-200 bg-white px-2 py-1.5 transition-shadow focus:shadow-md dark:border-stone-700 dark:bg-stone-800";
-
-export const mutedClass = "text-stone-500 dark:text-stone-400";
-export const problemClass = "text-amber-700 dark:text-amber-400";
+const fieldBase = "rounded-control border border-line-strong bg-sheet text-ink";
+export const fieldClass = `${fieldBase} h-10 px-3 placeholder:text-muted hover:border-ink`;
+export const selectClass = `${fieldBase} h-9 px-2 hover:border-ink`;
 
 /** A pulsing placeholder block; size it with `className` to match the content it stands for. */
 export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded-md bg-stone-200 motion-reduce:animate-none dark:bg-stone-700 ${className}`}
+      className={`animate-pulse bg-tint motion-reduce:animate-none ${className}`}
     />
   );
 }
 
-const pressable = "transition duration-150 active:scale-95 motion-reduce:transition-none";
+const BUTTON_VARIANTS = {
+  default:
+    "border-line-strong bg-sheet text-ink enabled:hover:border-ink enabled:hover:bg-tint enabled:active:bg-line",
+  primary:
+    "border-garnet bg-garnet font-semibold text-garnet-ink enabled:hover:border-garnet-deep enabled:hover:bg-garnet-deep",
+  /** Text only, for the actions that sit around the work and not in it. */
+  quiet: "border-transparent text-ink enabled:hover:bg-tint enabled:active:bg-line",
+  /** On the green of the header. */
+  cloth: "border-transparent text-cloth-ink enabled:hover:bg-cloth-line",
+} as const;
 
 export function Button({
   className = "",
   variant = "default",
   ...props
-}: ComponentProps<"button"> & { variant?: "default" | "danger" }) {
-  const colors =
-    variant === "danger"
-      ? "border-red-700 bg-red-700 text-white enabled:hover:bg-red-800 dark:border-red-500 dark:bg-red-600 dark:enabled:hover:bg-red-500"
-      : "border-stone-200 bg-white enabled:hover:-translate-y-0.5 enabled:hover:border-red-700 enabled:hover:shadow-md dark:border-stone-700 dark:bg-stone-800 dark:enabled:hover:border-red-400";
+}: ComponentProps<"button"> & { variant?: keyof typeof BUTTON_VARIANTS }) {
   return (
     <button
       type="button"
-      className={`cursor-pointer rounded-md border px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-45 ${pressable} ${colors} ${className}`}
+      className={`inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-control border px-3 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45 max-md:h-11 ${BUTTON_VARIANTS[variant]} ${className}`}
       {...props}
     />
   );
 }
 
-export function IconButton({
-  className = "",
-  spin = true,
-  ...props
-}: ComponentProps<"button"> & { spin?: boolean }) {
+export function IconButton({ className = "", ...props }: ComponentProps<"button">) {
   return (
     <button
       type="button"
-      className={`cursor-pointer px-2 text-stone-500 max-md:p-2.5 ${spin ? "hover:rotate-90" : ""} hover:text-red-700 dark:text-stone-400 dark:hover:text-red-400 ${pressable} ${className}`}
+      className={`flex size-8 shrink-0 items-center justify-center rounded-control text-muted transition-colors duration-150 hover:bg-tint hover:text-ink max-md:size-11 ${className}`}
       {...props}
     />
   );
 }
 
-/** Fades and rises into place; `delay` staggers sibling sections on first load. */
-export function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/**
- * A checkbox drawn by hand. The real input stays in the page, hidden but focusable, so the
- * keyboard, the label click and screen readers all work as with a native one.
- */
-export function Checkbox({
-  checked,
+/** A few exclusive options side by side, the chosen one filled. */
+export function Segmented<Value extends string>({
+  label,
+  options,
+  value,
   onChange,
-  children,
+  className = "",
+  ...props
 }: {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-  children: ReactNode;
+  label: string;
+  options: readonly { value: Value; label: ReactNode; title?: string }[];
+  value: Value;
+  onChange: (value: Value) => void;
+  className?: string;
+  "data-guide"?: string;
 }) {
   return (
-    <label className="group flex cursor-pointer select-none items-center gap-2 whitespace-nowrap">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(event) => onChange(event.target.checked)}
-        className="peer sr-only"
-      />
-      <motion.span
-        aria-hidden="true"
-        whileTap={{ scale: 0.85 }}
-        transition={{ type: "spring", stiffness: 500, damping: 20 }}
-        className={`flex size-5 items-center justify-center rounded-md border-2 transition-colors duration-150 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-red-700 dark:peer-focus-visible:outline-red-400 ${
-          checked
-            ? "border-red-700 bg-red-700 dark:border-red-500 dark:bg-red-500"
-            : "border-stone-300 bg-white group-hover:border-red-700 dark:border-stone-600 dark:bg-stone-800 dark:group-hover:border-red-400"
-        }`}
-      >
-        <svg viewBox="0 0 16 16" className="size-3.5">
-          <motion.path
-            d="M3 8.5 L6.5 12 L13 4.5"
-            fill="none"
-            stroke="white"
-            strokeWidth={2.2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={false}
-            animate={{ pathLength: checked ? 1 : 0, opacity: checked ? 1 : 0 }}
-            transition={{ duration: 0.2 }}
-          />
-        </svg>
-      </motion.span>
-      {children}
-    </label>
+    <div
+      role="group"
+      aria-label={label}
+      className={`inline-flex rounded-control border border-line-strong bg-sheet ${className}`}
+      {...props}
+    >
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          title={option.title}
+          aria-pressed={value === option.value}
+          onClick={() => onChange(option.value)}
+          className={`inline-flex h-8.5 flex-1 items-center justify-center gap-1.5 whitespace-nowrap px-3 transition-colors duration-150 max-md:h-10 ${
+            value === option.value
+              ? "bg-target font-semibold text-cloth-ink"
+              : "text-ink hover:bg-tint"
+          }`}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import { CURRICULUM, emptyPlan } from "planner";
 import type { StudyPlan } from "planner";
 import { expect, test } from "vite-plus/test";
 import { buildPlanGraph } from "./planGraph.ts";
+import { PALETTES } from "./parts.ts";
 import { buildVerticalGraph } from "./verticalGraph.ts";
 
 const blank = emptyPlan("p", "Mi plan", { year: 2027, term: 1 });
@@ -61,10 +62,10 @@ test("a course that breaks a rule gets the amber warning, and a focus fades the 
   const { svg } = buildVerticalGraph(plan, CURRICULUM, { focus: "V1283" });
   expect(svg).toContain('class="card focused"');
   expect(svg).toContain('opacity="0.3"');
-  expect(svg).toMatch(/class="edge-regular focused"[^>]*stroke-width="2.25"/);
+  expect(svg).toMatch(/class="edge-regular focused"[^>]*stroke-width="3"/);
 });
 
-test("the root is outlined with its halo and `only` leaves the others out", () => {
+test("the root is filled with the accent and `only` leaves the others out", () => {
   const { svg, cards } = buildVerticalGraph(plan, CURRICULUM, {
     only: new Set(["V1281", "V1283"]),
     root: "V1283",
@@ -72,14 +73,14 @@ test("the root is outlined with its halo and `only` leaves the others out", () =
   });
   expect(cards.map((card) => card.code).toSorted()).toEqual(["V1281", "V1283"]);
   expect(svg).toContain('class="card root"');
-  expect(svg).toContain('fill="#b91c1c" opacity="0.22"');
+  expect(svg).toContain(`rx="2" fill="${PALETTES.light.accent}"`);
   expect(svg).not.toContain('opacity="0.3"');
 });
 
 test("builds up when animated, and is still otherwise; dark has its own colours", () => {
   expect(buildVerticalGraph(plan, CURRICULUM).svg).not.toContain("@keyframes");
   expect(buildVerticalGraph(plan, CURRICULUM, { animate: true }).svg).toContain("@keyframes");
-  expect(buildVerticalGraph(plan, CURRICULUM, { theme: "dark" }).svg).toContain("#2e2926");
+  expect(buildVerticalGraph(plan, CURRICULUM, { theme: "dark" }).svg).toContain(PALETTES.dark.card);
 });
 
 test("escapes the plan name", () => {
