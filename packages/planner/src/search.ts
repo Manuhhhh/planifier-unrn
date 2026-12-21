@@ -111,6 +111,36 @@ function weightedQueryTerms(query: string): Map<string, number> {
   return terms;
 }
 
+interface Index {
+  documents: { code: CourseCode; weights: Map<string, number> }[];
+  /** Words that appear in fewer courses say more about a course. */
+  idf: (term: string) => number;
+}
+
+/** Built once per curriculum: reading every syllabus again on each keystroke made typing lag. */
+const indexes = new WeakMap<readonly Course[], Index>();
+
+function indexOf(curriculum: readonly Course[]): Index {
+  const cached = indexes.get(curriculum);
+  if (cached) return cached;
+
+  const containing = new Map<string, number>();
+  const documents = curriculum.map((course) => {
+    const weights = new Map<string, number>();
+    const add = (word: string, weight: number) =>
+      weights.set(word, (weights.get(word) ?? 0) + weight);
+    for (const word of tokens(course.name)) add(word, NAME_WEIGHT);
+    for (const word of tokens(SYLLABUS[course.code] ?? "")) add(word, 1);
+    for (const word of weights.keys()) containing.set(word, (containing.get(word) ?? 0) + 1);
+    return { code: course.code, weights };
+  });
+  const idf = (term: string) => Math.log(1 + documents.length / (1 + (containing.get(term) ?? 0)));
+
+  const index = { documents, idf };
+  indexes.set(curriculum, index);
+  return index;
+}
+
 /**
  * Ranks courses by how well their name and syllabus match the query, understanding
  * accents, word endings, partial words and related concepts. Not an AI model: it works
@@ -120,20 +150,7 @@ export function searchCourses(query: string, curriculum: readonly Course[]): Cou
   const terms = weightedQueryTerms(query);
   if (terms.size === 0) return curriculum.map((course) => course.code);
 
-  const documents = curriculum.map((course) => {
-    const weights = new Map<string, number>();
-    const add = (word: string, weight: number) =>
-      weights.set(word, (weights.get(word) ?? 0) + weight);
-    for (const word of tokens(course.name)) add(word, NAME_WEIGHT);
-    for (const word of tokens(SYLLABUS[course.code] ?? "")) add(word, 1);
-    return { code: course.code, weights };
-  });
-
-  // Words that appear in fewer courses say more about a course.
-  const idf = (term: string) => {
-    const containing = documents.filter(({ weights }) => weights.has(term)).length;
-    return Math.log(1 + documents.length / (1 + containing));
-  };
+  const { documents, idf } = indexOf(curriculum);
 
   const scored = documents.map(({ code, weights }, position) => {
     let score = 0;

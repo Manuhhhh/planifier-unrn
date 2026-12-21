@@ -1,5 +1,5 @@
 import { MotionConfig } from "motion/react";
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { careerTitle } from "./career.ts";
 import { Board } from "./components/Board.tsx";
 import { ConfirmProvider } from "./components/Confirm.tsx";
@@ -7,21 +7,27 @@ import { CourseList } from "./components/CourseList.tsx";
 import { DragProvider } from "./components/Drag.tsx";
 import { Header } from "./components/Header.tsx";
 import { HelpGuide } from "./components/HelpGuide.tsx";
+import { LoadBoundary } from "./components/LoadBoundary.tsx";
 import { MobileNotice } from "./components/MobileNotice.tsx";
 import { PaneSwitch } from "./components/PaneSwitch.tsx";
 import type { Pane } from "./components/PaneSwitch.tsx";
 import { PlanBar } from "./components/PlanBar.tsx";
-import { PlanGraph } from "./components/PlanGraph.tsx";
 import { PreferencesMenu } from "./components/PreferencesMenu.tsx";
 import { TraceProvider } from "./components/Trace.tsx";
 import { TraceBar } from "./components/TraceBar.tsx";
 import { ViewSwitch } from "./components/ViewSwitch.tsx";
 import type { View } from "./components/ViewSwitch.tsx";
 import { Folder } from "./components/icons.tsx";
-import { Button, listPaneClass, shellClass, workClass } from "./components/ui.tsx";
+import { Button, Skeleton, listPaneClass, shellClass, workClass } from "./components/ui.tsx";
 import { useNarrowScreen } from "./hooks/useNarrowScreen.ts";
 import { usePlans } from "./hooks/usePlans.ts";
 import { usePreferences } from "./hooks/usePreferences.ts";
+
+// The graph and its exports carry their own copy of the font: loaded only when asked for.
+const PlanGraph = lazy(async () => {
+  const module = await import("./components/PlanGraph.tsx");
+  return { default: module.PlanGraph };
+});
 
 export function App() {
   const { plans, plan, update, select, add, remove } = usePlans();
@@ -63,7 +69,11 @@ export function App() {
 
               {view === "graph" ? (
                 <main className="min-h-0 flex-1">
-                  <PlanGraph plan={plan} />
+                  <LoadBoundary>
+                    <Suspense fallback={<Skeleton className="m-6 h-64" />}>
+                      <PlanGraph plan={plan} />
+                    </Suspense>
+                  </LoadBoundary>
                 </main>
               ) : (
                 <main className={workClass}>

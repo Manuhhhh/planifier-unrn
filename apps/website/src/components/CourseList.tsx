@@ -1,5 +1,5 @@
 import { AnimatePresence } from "motion/react";
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import {
   APPROVED_SLOT,
   addCourse,
@@ -40,16 +40,18 @@ export function CourseList({
   onOnlyEnabledChange,
   onChange,
 }: Props) {
-  const searching = query.trim() !== "";
+  // The input follows every keystroke; the list catches up when the browser has a moment.
+  const listedQuery = useDeferredValue(query);
+  const searching = listedQuery.trim() !== "";
 
   const { enabled, locked } = useMemo(() => {
-    const listed = searchCourses(query, CURRICULUM).filter(
+    const listed = searchCourses(listedQuery, CURRICULUM).filter(
       (code) => locate(plan, code) === undefined || canRetake(plan, code),
     );
     const fits = (code: CourseCode) =>
       problemsFor(byCode.get(code)!, plan, plan.active, CURRICULUM).length === 0;
     return { enabled: listed.filter(fits), locked: listed.filter((code) => !fits(code)) };
-  }, [plan, query]);
+  }, [plan, listedQuery]);
 
   // With nothing to add here the rest shows by itself: an empty list would explain nothing.
   const showLocked = !onlyEnabled || enabled.length === 0 || searching;
@@ -75,7 +77,8 @@ export function CourseList({
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (document.querySelector("[aria-modal=true], [role=menu]")) return;
     const target = event.target as HTMLElement;
-    if (target === document.body || (target.id === "course-search" && !searching)) advance();
+    // The input itself, not the deferred list: Enter can arrive before the list has caught up.
+    if (target === document.body || (target.id === "course-search" && !query.trim())) advance();
   });
   useEffect(() => {
     const listener = (event: KeyboardEvent) => onEnter(event);
