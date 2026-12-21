@@ -696,23 +696,23 @@
       },
       {
         "name": "board-3-columns",
-        "value": "660px (container)"
+        "value": "710px (container)"
       },
       {
         "name": "board-4-columns",
-        "value": "880px (container)"
+        "value": "930px (container)"
       },
       {
         "name": "board-5-columns",
-        "value": "1110px (container)"
+        "value": "1160px (container)"
       },
       {
         "name": "board-6-columns",
-        "value": "1340px (container)"
+        "value": "1390px (container)"
       },
       {
         "name": "board-7-columns",
-        "value": "1570px (container)"
+        "value": "1620px (container)"
       }
     ]
   },
