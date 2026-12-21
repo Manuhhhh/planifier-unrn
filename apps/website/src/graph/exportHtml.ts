@@ -16,7 +16,7 @@ const STYLES = `
 *{box-sizing:border-box}
 ::selection{background:var(--fill);color:var(--on-accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Libre Franklin Variable","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Source Serif 4 Variable",Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
 header{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 24px;background:var(--cloth);color:#fff}
 header :focus-visible{outline-color:#fff}
 .mark{flex:none;width:28px;height:28px}
@@ -70,9 +70,9 @@ button.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-wid
 @media (max-width:767px){.rows{display:none}.hint .mouse{display:none}.hint .touch{display:inline}header,.bar,.dim .top{padding-left:16px;padding-right:16px}.brand span,button.theme span{display:none}}
 `;
 
-/** Brand mark: two courses joined by the ribbon, as the app header draws it. */
+/** Brand mark: a serif P inside a rule, as the app header draws it. */
 const MARK =
-  '<svg class="mark" viewBox="4 5 24 22" aria-hidden="true"><path d="M8 23H12C19 23 13 9 20 9H24" fill="none" stroke="#e88d9b" stroke-width="4"/><path d="M4 19h8v8H4zM20 5h8v8h-8z" fill="#fff"/></svg>';
+  '<svg class="mark" viewBox="4 4 24 24" aria-hidden="true"><path d="M4.5 4.5h23v23h-23z" fill="none" stroke="#fff"/><path d="M9 8h9c4 0 6 2.2 6 5.2s-2.2 5.4-6.4 5.4h-2.1V23H18v1.5H9V23h2.2V9.5H9zM15.5 9.5v7.6h1.8c1.8 0 2.6-1.5 2.6-3.8s-.9-3.8-2.8-3.8z" fill="#fff"/></svg>';
 
 const ICON = (name: string, path: string) =>
   `<svg class="${name}" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;

@@ -62,7 +62,7 @@
 }
 
 @theme inline {
-  --font-sans: "Libre Franklin Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
   --color-cloth: var(--cloth);
   --color-cloth-ink: var(--cloth-ink);
   --color-cloth-muted: var(--cloth-muted);

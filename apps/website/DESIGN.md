@@ -44,28 +44,28 @@ colors:
   line-strong-dark: "#67758c"
 typography:
   headline:
-    fontFamily: "Libre Franklin Variable, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Source Serif 4 Variable, Georgia, Times New Roman, serif"
     fontSize: "1.5rem"
     fontWeight: 600
     lineHeight: 1.333
   title:
-    fontFamily: "Libre Franklin Variable, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Source Serif 4 Variable, Georgia, Times New Roman, serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.556
   body:
-    fontFamily: "Libre Franklin Variable, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Source Serif 4 Variable, Georgia, Times New Roman, serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
     fontFeature: "lining-nums tabular-nums"
   label:
-    fontFamily: "Libre Franklin Variable, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Source Serif 4 Variable, Georgia, Times New Roman, serif"
     fontSize: "0.9375rem"
     fontWeight: 600
     lineHeight: 1.5
   detail:
-    fontFamily: "Libre Franklin Variable, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Source Serif 4 Variable, Georgia, Times New Roman, serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.429
@@ -197,7 +197,7 @@ The system carries no crest, seal or other institutional mark: the tool is not a
 
 - One board in view, with columns that are never cut in half
 - Cloth, garnet and ochre, each with a fixed meaning
-- One typeface, Libre Franklin, in a short range of sizes
+- One typeface, Source Serif 4, in a short range of sizes
 - Near-square corners (2px), hairline borders, flat at rest
 - The ribbon: correlatives drawn over the plan itself
 
@@ -253,9 +253,9 @@ The graphs and the exported page use literal copies of these colours, because an
 ## Typography
 
 **Display Font:** none; the interface has no display size
-**Body Font:** Libre Franklin Variable (with Helvetica Neue, Arial, sans-serif)
+**Body Font:** Source Serif 4 Variable (with Georgia, Times New Roman, serif)
 
-**Character:** One sober grotesque does all the work. Hierarchy comes from weight and from muted ink more than from size, which keeps a dense board calm.
+**Character:** One academic serif does all the work. Hierarchy comes from weight and from muted ink more than from size, which keeps a dense board calm.
 
 ### Hierarchy
 
@@ -271,7 +271,7 @@ The drawings have a scale of their own, in SVG units: 24 (700) for the plan name
 
 ### Named Rules
 
-**The One Family Rule.** Libre Franklin sets everything, including key names and the drawings. The exported page embeds it.
+**The One Family Rule.** Source Serif 4 sets everything, including key names and the drawings. The exported page embeds it.
 
 **The Sentence Case Rule.** Labels, headings and buttons are written in sentence case with normal letter spacing.
 
@@ -325,7 +325,7 @@ Borders are 1px. Three kinds of line are thicker and always mean something: 3px 
 
 Icons are outlines on a 24-unit grid with a 2-unit stroke and rounded ends. They take their colour and size (1.1em) from the text beside them.
 
-The brand mark is two squares joined by an S-shaped rose band, the ribbon in miniature. The same drawing serves the header, the favicon and the exported page.
+The brand mark is a serif P inside a one-unit rule, like a library book plate. The same drawing serves the header, the favicon and the exported page.
 
 ## Components
 

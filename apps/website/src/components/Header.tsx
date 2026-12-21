@@ -2,14 +2,17 @@ import type { ReactNode } from "react";
 import { headerClass } from "./ui.tsx";
 
 /**
- * Two courses joined by the ribbon that marks correlatives on the board. The same drawing is the
- * favicon (public/favicon.svg) and the exported page's mark.
+ * A serif P inside a book-plate rule. The same drawing is the favicon (public/favicon.svg) and the
+ * exported page's mark.
  */
 export function BrandMark({ className = "size-8" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="4 5 24 22" className={`shrink-0 ${className}`}>
-      <path d="M8 23H12C19 23 13 9 20 9H24" fill="none" stroke="#e88d9b" strokeWidth="4" />
-      <path d="M4 19h8v8H4zM20 5h8v8h-8z" fill="currentColor" />
+    <svg aria-hidden="true" viewBox="4 4 24 24" className={`shrink-0 ${className}`}>
+      <path d="M4.5 4.5h23v23h-23z" fill="none" stroke="currentColor" />
+      <path
+        d="M9 8h9c4 0 6 2.2 6 5.2s-2.2 5.4-6.4 5.4h-2.1V23H18v1.5H9V23h2.2V9.5H9zM15.5 9.5v7.6h1.8c1.8 0 2.6-1.5 2.6-3.8s-.9-3.8-2.8-3.8z"
+        fill="currentColor"
+      />
     </svg>
   );
 }

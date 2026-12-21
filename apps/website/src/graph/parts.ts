@@ -41,7 +41,7 @@ export type Palette = (typeof PALETTES)[GraphTheme];
 
 export const DASH = "6 4";
 export const FONT_FAMILY =
-  "'Libre Franklin Variable', 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif";
+  "'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif";
 /** Characters of the course name that fit on one line of a card. */
 export const LINE_CHARS = 30;
 
