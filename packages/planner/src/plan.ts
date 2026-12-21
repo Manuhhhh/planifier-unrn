@@ -148,6 +148,26 @@ export function addCourse(plan: StudyPlan, code: CourseCode): StudyPlan {
   };
 }
 
+/**
+ * Adds the courses to `slot`, which becomes the active one. One past the last cuatrimestre opens
+ * a new one.
+ */
+export function addTo(plan: StudyPlan, codes: readonly CourseCode[], slot: number): StudyPlan {
+  return codes.reduce(addCourse, goTo(withSlot(plan, slot), slot));
+}
+
+/** Takes a planned course to another slot. The active slot does not change; a failed mark is lost. */
+export function moveCourse(plan: StudyPlan, code: CourseCode, slot: number): StudyPlan {
+  const from = locate(plan, code);
+  if (from === undefined || from === slot) return plan;
+  return { ...addTo(removeCourse(plan, code), [code], slot), active: plan.active };
+}
+
+/** The plan with a new cuatrimestre at the end when `slot` is one past the last. */
+function withSlot(plan: StudyPlan, slot: number): StudyPlan {
+  return slot === plan.terms.length ? { ...plan, terms: [...plan.terms, []] } : plan;
+}
+
 export function removeCourse(plan: StudyPlan, code: CourseCode): StudyPlan {
   return withFailed(
     {

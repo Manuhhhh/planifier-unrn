@@ -4,11 +4,13 @@ export type { Career, Level, PlanRow, Sede } from "./careers.ts";
 export {
   APPROVED_SLOT,
   addCourse,
+  addTo,
   clearPlan,
   clearSlot,
   emptyPlan,
   goTo,
   locate,
+  moveCourse,
   planProblems,
   problemsFor,
   removeCourse,

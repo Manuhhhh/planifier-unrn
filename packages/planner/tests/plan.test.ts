@@ -3,12 +3,14 @@ import { CURRICULUM } from "../src/curriculum.ts";
 import {
   APPROVED_SLOT,
   addCourse,
+  addTo,
   canRetake,
   clearPlan,
   clearSlot,
   emptyPlan,
   goTo,
   locate,
+  moveCourse,
   planProblems,
   problemsFor,
   removeCourse,
@@ -304,5 +306,40 @@ describe("retaking a failed course", () => {
   test("keeps the other failed courses marked", () => {
     const both = toggleFailed(failedIn0, "V1282");
     expect(addCourse(both, "V1281").failed).toEqual(["V1282"]);
+  });
+});
+
+describe("placing a course on a chosen cuatrimestre", () => {
+  const start = plan({ terms: [["V1281"], ["V1285"]], active: 0 });
+
+  test("adds to the slot asked for and makes it the active one", () => {
+    const next = addTo(start, ["V1280", "V1282"], 1);
+    expect(next.terms).toEqual([["V1281"], ["V1285", "V1280", "V1282"]]);
+    expect(next.active).toBe(1);
+    expect(addTo(start, ["V1280"], APPROVED_SLOT).approved).toEqual(["V1280"]);
+  });
+
+  test("one past the last cuatrimestre opens a new one", () => {
+    const next = addTo(start, ["V1280"], 2);
+    expect(next.terms).toEqual([["V1281"], ["V1285"], ["V1280"]]);
+    expect(next.active).toBe(2);
+  });
+
+  test("moves a planned course, leaving the active slot where it was", () => {
+    const next = moveCourse(start, "V1281", 1);
+    expect(next.terms).toEqual([[], ["V1285", "V1281"]]);
+    expect(next.active).toBe(0);
+    expect(moveCourse(start, "V1285", 2).terms).toEqual([["V1281"], [], ["V1285"]]);
+    expect(moveCourse(start, "V1285", APPROVED_SLOT).approved).toEqual(["V1285"]);
+  });
+
+  test("moving to the same slot, or an unplanned course, changes nothing", () => {
+    expect(moveCourse(start, "V1281", 0)).toBe(start);
+    expect(moveCourse(start, "V1280", 1)).toBe(start);
+  });
+
+  test("a failed course loses its mark when it is planned somewhere else", () => {
+    const failed = toggleFailed(start, "V1281");
+    expect(moveCourse(failed, "V1281", 1).failed).toBeUndefined();
   });
 });
