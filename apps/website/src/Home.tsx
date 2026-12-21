@@ -19,6 +19,7 @@ import {
   planFileName,
   serializePlan,
 } from "./planFile.ts";
+import { readRecentCareers, rememberCareer } from "./recentCareers.ts";
 import { addPlan, defaultStart, duplicatePlan, newId, readStore, writeStore } from "./storage.ts";
 import type { Store } from "./storage.ts";
 
@@ -270,7 +271,12 @@ function NewPlan({ first }: { first: boolean }) {
   const ready = found.filter((career) => career.courses > 0);
   const missing = found.filter((career) => career.courses === 0);
 
+  // Read once: choosing a career leaves this screen.
+  const [recentIds] = useState(readRecentCareers);
+  const recent = recentIds.flatMap((id) => ready.find((career) => career.id === id) ?? []);
+
   const create = (career: Career) => {
+    rememberCareer(career.id);
     const count = readStore(career.id)?.plans.length ?? 0;
     addPlan(career.id, emptyPlan(newId(), `Plan ${count + 1}`, defaultStart()));
     openCareer(career.id);
@@ -323,37 +329,14 @@ function NewPlan({ first }: { first: boolean }) {
             ? "Ninguna carrera con plan de estudios cargado coincide con la búsqueda."
             : "Elegí tu carrera para empezar el plan."}
         </p>
+        {recent.length > 0 && <CareerGroup title="Recientes" careers={recent} onChoose={create} />}
         {(Object.keys(LEVELS) as Level[]).map((level) => {
-          const careers = ready.filter((career) => career.level === level);
+          const careers = ready.filter(
+            (career) => career.level === level && !recent.includes(career),
+          );
           if (careers.length === 0) return null;
           return (
-            <section key={level}>
-              <h3 className="px-4 pt-6 pb-1.5 text-lg font-semibold md:px-10">{LEVELS[level]}</h3>
-              <ul>
-                {careers.map((career) => (
-                  <li key={career.id}>
-                    <button
-                      type="button"
-                      onClick={() => create(career)}
-                      className="group flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left -outline-offset-2 hover:bg-tint md:px-10"
-                    >
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-medium">{career.name}</span>
-                        <span className="block text-sm text-muted">
-                          {career.sedes.map((entry) => SEDES[entry]).join(", ")} · {career.courses}{" "}
-                          materias
-                          {career.id !== SISTEMAS_ID &&
-                            (career.correlatives
-                              ? " · correlativas sin revisar"
-                              : " · sin correlativas cargadas")}
-                        </span>
-                      </span>
-                      <ArrowRight className="size-5 text-line-strong group-hover:text-garnet group-focus-visible:text-garnet" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <CareerGroup key={level} title={LEVELS[level]} careers={careers} onChoose={create} />
           );
         })}
         {missing.length > 0 && (
@@ -369,6 +352,45 @@ function NewPlan({ first }: { first: boolean }) {
           </section>
         )}
       </div>
+    </section>
+  );
+}
+
+function CareerGroup({
+  title,
+  careers,
+  onChoose,
+}: {
+  title: string;
+  careers: Career[];
+  onChoose: (career: Career) => void;
+}) {
+  return (
+    <section>
+      <h3 className="px-4 pt-6 pb-1.5 text-lg font-semibold md:px-10">{title}</h3>
+      <ul>
+        {careers.map((career) => (
+          <li key={career.id}>
+            <button
+              type="button"
+              onClick={() => onChoose(career)}
+              className="group flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left -outline-offset-2 hover:bg-tint md:px-10"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{career.name}</span>
+                <span className="block text-sm text-muted">
+                  {career.sedes.map((entry) => SEDES[entry]).join(", ")} · {career.courses} materias
+                  {career.id !== SISTEMAS_ID &&
+                    (career.correlatives
+                      ? " · correlativas sin revisar"
+                      : " · sin correlativas cargadas")}
+                </span>
+              </span>
+              <ArrowRight className="size-5 text-line-strong group-hover:text-garnet group-focus-visible:text-garnet" />
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
