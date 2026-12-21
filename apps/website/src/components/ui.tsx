@@ -34,7 +34,7 @@ const BUTTON_VARIANTS = {
     "border-garnet-fill bg-garnet-fill font-semibold text-garnet-ink enabled:hover:border-garnet-deep enabled:hover:bg-garnet-deep",
   /** Text only, for the actions that sit around the work and not in it. */
   quiet: "border-transparent text-ink enabled:hover:bg-tint enabled:active:bg-line",
-  /** On the green of the header. */
+  /** On the cloth of the header. */
   cloth: "border-transparent text-cloth-ink enabled:hover:bg-cloth-line",
 } as const;
 

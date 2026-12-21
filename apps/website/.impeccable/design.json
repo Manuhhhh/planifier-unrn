@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T22:49:01.433Z",
+  "title": "Design System: Planificador de cursada UNRN",
+  "extensions": {
+    "colorMeta": {
+      "cloth": {
+        "role": "primary",
+        "displayName": "Cloth",
+        "canonical": "#12372f",
+        "tonalRamp": [
+          "#000f0b",
+          "#092c24",
+          "#264a41",
+          "#456a60",
+          "#668b82",
+          "#88afa4",
+          "#b1d1c8",
+          "#def4ee"
+        ]
+      },
+      "cloth-ink": {
+        "role": "primary",
+        "displayName": "Cloth Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "cloth-muted": {
+        "role": "primary",
+        "displayName": "Cloth Muted",
+        "canonical": "#bdd0c8",
+        "tonalRamp": [
+          "#050d0a",
+          "#1b2923",
+          "#364640",
+          "#55665f",
+          "#758780",
+          "#98aaa2",
+          "#becdc7",
+          "#e7f1ed"
+        ]
+      },
+      "cloth-line": {
+        "role": "primary",
+        "displayName": "Cloth Line",
+        "canonical": "#3c5d54",
+        "tonalRamp": [
+          "#000f0b",
+          "#0d2b24",
+          "#294941",
+          "#486960",
+          "#688b81",
+          "#8baea4",
+          "#b3d1c8",
+          "#dff4ee"
+        ]
+      },
+      "target": {
+        "role": "primary",
+        "displayName": "Destination",
+        "canonical": "#12372f",
+        "tonalRamp": [
+          "#000f0b",
+          "#092c24",
+          "#264a41",
+          "#456a60",
+          "#668b82",
+          "#88afa4",
+          "#b1d1c8",
+          "#def4ee"
+        ]
+      },
+      "garnet": {
+        "role": "secondary",
+        "displayName": "Garnet",
+        "canonical": "#8c1d2f",
+        "tonalRamp": [
+          "#200003",
+          "#4d0010",
+          "#7d0923",
+          "#a33541",
+          "#ca5861",
+          "#f27c83",
+          "#feb2b4",
+          "#fee9e9"
+        ]
+      },
+      "garnet-fill": {
+        "role": "secondary",
+        "displayName": "Garnet Fill",
+        "canonical": "#8c1d2f",
+        "tonalRamp": [
+          "#200003",
+          "#4d0010",
+          "#7d0923",
+          "#a33541",
+          "#ca5861",
+          "#f27c83",
+          "#feb2b4",
+          "#fee9e9"
+        ]
+      },
+      "garnet-deep": {
+        "role": "secondary",
+        "displayName": "Garnet Deep",
+        "canonical": "#6f1425",
+        "tonalRamp": [
+          "#200003",
+          "#4d0012",
+          "#761b2a",
+          "#9b3e48",
+          "#c16068",
+          "#e8838a",
+          "#ffb1b5",
+          "#fee9e9"
+        ]
+      },
+      "garnet-ink": {
+        "role": "secondary",
+        "displayName": "Garnet Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "garnet-tint": {
+        "role": "secondary",
+        "displayName": "Garnet Tint",
+        "canonical": "#f8ecee",
+        "tonalRamp": [
+          "#0f0a0b",
+          "#2b2324",
+          "#493f41",
+          "#685e60",
+          "#8a7f81",
+          "#ada2a4",
+          "#d0c6c8",
+          "#f3ecee"
+        ]
+      },
+      "ochre": {
+        "role": "tertiary",
+        "displayName": "Ochre",
+        "canonical": "#805300",
+        "tonalRamp": [
+          "#150800",
+          "#362000",
+          "#5b3a00",
+          "#845607",
+          "#a77835",
+          "#cc9b59",
+          "#eac18d",
+          "#feebd4"
+        ]
+      },
+      "ochre-tint": {
+        "role": "tertiary",
+        "displayName": "Ochre Tint",
+        "canonical": "#fbf3e0",
+        "tonalRamp": [
+          "#0e0b04",
+          "#2a2417",
+          "#484132",
+          "#676150",
+          "#898271",
+          "#aca493",
+          "#cfc9ba",
+          "#f3eee4"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Resolved",
+        "canonical": "#1f6a4a",
+        "tonalRamp": [
+          "#001006",
+          "#002e1b",
+          "#004f33",
+          "#277150",
+          "#4c9371",
+          "#6fb793",
+          "#9fd8ba",
+          "#d2fae4"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#eef1ee",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#242624",
+          "#404340",
+          "#5f625f",
+          "#808380",
+          "#a3a6a3",
+          "#c7cac7",
+          "#edefed"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#e6ece8",
+        "tonalRamp": [
+          "#090c0a",
+          "#222624",
+          "#3f4340",
+          "#5e635f",
+          "#7e8480",
+          "#a1a7a3",
+          "#c6cac7",
+          "#ecefed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16211d",
+        "tonalRamp": [
+          "#070d0a",
+          "#1d2824",
+          "#394541",
+          "#586560",
+          "#798681",
+          "#9ba9a3",
+          "#c1ccc8",
+          "#e8f1ed"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#52625b",
+        "tonalRamp": [
+          "#050d0a",
+          "#1b2823",
+          "#37463f",
+          "#55665e",
+          "#76877f",
+          "#98aaa2",
+          "#bfcdc7",
+          "#e7f1ed"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cdd6d0",
+        "tonalRamp": [
+          "#080c0a",
+          "#212723",
+          "#3d443f",
+          "#5c635e",
+          "#7c857f",
+          "#9fa8a2",
+          "#c4cbc6",
+          "#ebf0ec"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Line",
+        "canonical": "#7a8a82",
+        "tonalRamp": [
+          "#060d09",
+          "#1c2822",
+          "#38463f",
+          "#56655e",
+          "#77877f",
+          "#99aaa1",
+          "#bfcdc6",
+          "#e7f1ec"
+        ]
+      },
+      "cloth-dark": {
+        "role": "primary",
+        "displayName": "Cloth (dark theme)",
+        "canonical": "#0f1c38",
+        "tonalRamp": [
+          "#040a1b",
+          "#18243f",
+          "#324261",
+          "#506182",
+          "#7182a5",
+          "#93a5ca",
+          "#bacae8",
+          "#e7effe"
+        ]
+      },
+      "cloth-ink-dark": {
+        "role": "primary",
+        "displayName": "Cloth Ink (dark theme)",
+        "canonical": "#f3f6fc",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#404247",
+          "#5f6166",
+          "#808288",
+          "#a2a5ab",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "cloth-muted-dark": {
+        "role": "primary",
+        "displayName": "Cloth Muted (dark theme)",
+        "canonical": "#b6c4dd",
+        "tonalRamp": [
+          "#050b17",
+          "#1b2538",
+          "#364259",
+          "#54627a",
+          "#75839c",
+          "#97a6c0",
+          "#bdcae0",
+          "#e6efff"
+        ]
+      },
+      "cloth-line-dark": {
+        "role": "primary",
+        "displayName": "Cloth Line (dark theme)",
+        "canonical": "#33466e",
+        "tonalRamp": [
+          "#03091f",
+          "#142345",
+          "#2e4168",
+          "#4c618b",
+          "#6c82ae",
+          "#8ea5d3",
+          "#b6caf0",
+          "#e7effe"
+        ]
+      },
+      "target-dark": {
+        "role": "primary",
+        "displayName": "Destination (dark theme)",
+        "canonical": "#24488a",
+        "tonalRamp": [
+          "#00062b",
+          "#022058",
+          "#1b3e7f",
+          "#3a5fa3",
+          "#5a81c9",
+          "#7ba5ef",
+          "#accaff",
+          "#e6effe"
+        ]
+      },
+      "garnet-dark": {
+        "role": "secondary",
+        "displayName": "Garnet (dark theme)",
+        "canonical": "#e88d9b",
+        "tonalRamp": [
+          "#200005",
+          "#4a0219",
+          "#702134",
+          "#954352",
+          "#ba6473",
+          "#e18795",
+          "#feb1bb",
+          "#fee8eb"
+        ]
+      },
+      "garnet-fill-dark": {
+        "role": "secondary",
+        "displayName": "Garnet Fill (dark theme)",
+        "canonical": "#a32a41",
+        "tonalRamp": [
+          "#200004",
+          "#4c0013",
+          "#7f0027",
+          "#a72e44",
+          "#ce5364",
+          "#f77786",
+          "#ffb1b6",
+          "#fee8e9"
+        ]
+      },
+      "garnet-deep-dark": {
+        "role": "secondary",
+        "displayName": "Garnet Deep (dark theme)",
+        "canonical": "#b83a53",
+        "tonalRamp": [
+          "#200004",
+          "#4c0016",
+          "#7e002a",
+          "#a92b47",
+          "#d05067",
+          "#f87588",
+          "#feb1b8",
+          "#ffe8ea"
+        ]
+      },
+      "garnet-ink-dark": {
+        "role": "secondary",
+        "displayName": "Garnet Ink (dark theme)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "garnet-tint-dark": {
+        "role": "secondary",
+        "displayName": "Garnet Tint (dark theme)",
+        "canonical": "#361c22",
+        "tonalRamp": [
+          "#150609",
+          "#351d22",
+          "#55393f",
+          "#76585e",
+          "#99787f",
+          "#bd9ba1",
+          "#dec1c6",
+          "#fde8ec"
+        ]
+      },
+      "ochre-dark": {
+        "role": "tertiary",
+        "displayName": "Ochre (dark theme)",
+        "canonical": "#e2b557",
+        "tonalRamp": [
+          "#120900",
+          "#322200",
+          "#553e01",
+          "#7c5b00",
+          "#a57a06",
+          "#ca9e3d",
+          "#e8c47b",
+          "#feecca"
+        ]
+      },
+      "ochre-tint-dark": {
+        "role": "tertiary",
+        "displayName": "Ochre Tint (dark theme)",
+        "canonical": "#2e2613",
+        "tonalRamp": [
+          "#0f0a02",
+          "#2b2413",
+          "#4a412d",
+          "#69604c",
+          "#8b816c",
+          "#aea48e",
+          "#d1c8b6",
+          "#f4eee1"
+        ]
+      },
+      "ok-dark": {
+        "role": "tertiary",
+        "displayName": "Resolved (dark theme)",
+        "canonical": "#8fbcf2",
+        "tonalRamp": [
+          "#000a21",
+          "#00254c",
+          "#1a4371",
+          "#3a6394",
+          "#5a85b8",
+          "#7ca8dd",
+          "#a8cdf9",
+          "#e4f0fe"
+        ]
+      },
+      "page-dark": {
+        "role": "neutral",
+        "displayName": "Ground (dark theme)",
+        "canonical": "#080b12",
+        "tonalRamp": [
+          "#090b10",
+          "#22252c",
+          "#3e424b",
+          "#5d616b",
+          "#7e828c",
+          "#a0a5af",
+          "#c5c9d2",
+          "#eceef5"
+        ]
+      },
+      "sheet-dark": {
+        "role": "neutral",
+        "displayName": "Sheet (dark theme)",
+        "canonical": "#10151f",
+        "tonalRamp": [
+          "#080b11",
+          "#20252f",
+          "#3c424e",
+          "#5b616e",
+          "#7c8390",
+          "#9ea5b3",
+          "#c3c9d5",
+          "#eaeff7"
+        ]
+      },
+      "tint-dark": {
+        "role": "neutral",
+        "displayName": "Tint (dark theme)",
+        "canonical": "#1c2433",
+        "tonalRamp": [
+          "#070b14",
+          "#1e2533",
+          "#394253",
+          "#586273",
+          "#798395",
+          "#9ba5b9",
+          "#c1cada",
+          "#e8effa"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark theme)",
+        "canonical": "#e9edf5",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252a",
+          "#3f4248",
+          "#5e6168",
+          "#7f828a",
+          "#a1a5ad",
+          "#c6c9cf",
+          "#eceef3"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted (dark theme)",
+        "canonical": "#a0abbd",
+        "tonalRamp": [
+          "#070b13",
+          "#1e2532",
+          "#394252",
+          "#586272",
+          "#798394",
+          "#9ba6b8",
+          "#c1cad9",
+          "#e8effa"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark theme)",
+        "canonical": "#2a3446",
+        "tonalRamp": [
+          "#060b15",
+          "#1c2535",
+          "#384255",
+          "#566276",
+          "#778398",
+          "#99a6bc",
+          "#bfcadc",
+          "#e7effc"
+        ]
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Line (dark theme)",
+        "canonical": "#67758c",
+        "tonalRamp": [
+          "#050b16",
+          "#1b2537",
+          "#364257",
+          "#546278",
+          "#75839b",
+          "#97a6be",
+          "#bdcadf",
+          "#e6effe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sections of the home screen."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "App name, panel headings, column years, dialog titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls, course names and running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, chosen options and the primary button."
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Hours, codes, explanations and notices."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "0 8px 24px rgb(10 25 20 / 0.18)",
+        "purpose": "menus and the preferences panel, with a Strong Line border."
+      },
+      {
+        "name": "drag-label",
+        "value": "0 8px 24px rgb(10 25 20 / 0.25)",
+        "purpose": "the garnet label that follows the pointer."
+      },
+      {
+        "name": "bottom-sheet",
+        "value": "0 -8px 24px rgb(10 25 20 / 0.16)",
+        "purpose": "the selection sheet on touch screens."
+      },
+      {
+        "name": "dialog",
+        "value": "0 16px 40px rgb(8 24 19 / 0.3)",
+        "purpose": "confirmations and guide steps."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Cards, sheets and the ribbon changing place."
+      },
+      {
+        "name": "duration-state",
+        "value": "150ms",
+        "purpose": "Hover and state colours; dialog fade."
+      },
+      {
+        "name": "duration-settle",
+        "value": "220ms",
+        "purpose": "A course card entering or moving; the selection sheet."
+      },
+      {
+        "name": "duration-ribbon",
+        "value": "280ms",
+        "purpose": "The ribbon drawing itself."
+      },
+      {
+        "name": "duration-fly",
+        "value": "450ms",
+        "purpose": "Cards flying from the graph into the correlatives view."
+      },
+      {
+        "name": "delay-trace",
+        "value": "90ms",
+        "purpose": "Wait before a pointed course is traced."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "board-3-columns",
+        "value": "660px (container)"
+      },
+      {
+        "name": "board-4-columns",
+        "value": "880px (container)"
+      },
+      {
+        "name": "board-5-columns",
+        "value": "1110px (container)"
+      },
+      {
+        "name": "board-6-columns",
+        "value": "1340px (container)"
+      },
+      {
+        "name": "board-7-columns",
+        "value": "1570px (container)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Commits the action at hand.",
+      "html": "<button class=\"ds-btn-primary\">Agregar materia</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 2px; font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; background: var(--garnet-fill); border-color: var(--garnet-fill); color: var(--garnet-ink); font-weight: 600; } .ds-btn-primary:hover:enabled { background: var(--garnet-deep); border-color: var(--garnet-deep); } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; } .ds-btn-primary:focus-visible { outline: 2px solid var(--garnet); outline-offset: 2px; } @media (max-width: 767px) { .ds-btn-primary { height: 44px; } }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Any other action inside the work.",
+      "html": "<button class=\"ds-btn\">Cancelar</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 2px; font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; background: var(--sheet); border-color: var(--line-strong); color: var(--ink); } .ds-btn:hover:enabled { background: var(--tint); border-color: var(--ink); } .ds-btn:active:enabled { background: var(--line); } .ds-btn:disabled { opacity: 0.45; cursor: not-allowed; } .ds-btn:focus-visible { outline: 2px solid var(--garnet); outline-offset: 2px; } @media (max-width: 767px) { .ds-btn { height: 44px; } }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Text only, for actions around the work.",
+      "html": "<button class=\"ds-btn-quiet\">Opciones del plan</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 2px; font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; background: transparent; color: var(--ink); } .ds-btn-quiet:hover:enabled { background: var(--tint); } .ds-btn-quiet:active:enabled { background: var(--line); } .ds-btn-quiet:disabled { opacity: 0.45; cursor: not-allowed; } .ds-btn-quiet:focus-visible { outline: 2px solid var(--garnet); outline-offset: 2px; } @media (max-width: 767px) { .ds-btn-quiet { height: 44px; } }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "input",
+      "refersTo": "segmented-option-selected",
+      "description": "A few exclusive options; the chosen one is filled.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Vista del plan\"><button aria-pressed=\"true\">Armar</button><button aria-pressed=\"false\">Gráfico</button></div>",
+      "css": ".ds-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--sheet); } .ds-seg button { height: 34px; padding: 0 12px; border: 0; background: none; color: var(--ink); font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-seg button:hover { background: var(--tint); } .ds-seg button[aria-pressed=\"true\"] { background: var(--target); color: var(--cloth-ink); font-weight: 600; } .ds-seg button:focus-visible { outline: 2px solid var(--garnet); outline-offset: 2px; } @media (max-width: 767px) { .ds-seg button { height: 40px; } }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Search and naming.",
+      "html": "<input class=\"ds-field\" type=\"search\" placeholder=\"Buscar por nombre o tema\" aria-label=\"Buscar materias\">",
+      "css": ".ds-field { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--sheet); color: var(--ink); caret-color: var(--garnet); font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; } .ds-field::placeholder { color: var(--muted); } .ds-field:hover { border-color: var(--ink); } .ds-field:focus-visible { outline: 2px solid var(--garnet); outline-offset: 2px; } @media (max-width: 767px) { .ds-field { height: 44px; } }"
+    },
+    {
+      "name": "App Header",
+      "kind": "nav",
+      "refersTo": "app-header",
+      "description": "The cloth band with the mark, the app name and the career.",
+      "html": "<header class=\"ds-header\"><svg aria-hidden=\"true\" width=\"28\" height=\"28\" viewBox=\"4 5 24 22\"><path d=\"M8 23H12C19 23 13 9 20 9H24\" fill=\"none\" stroke=\"#e88d9b\" stroke-width=\"4\"/><path d=\"M4 19h8v8H4zM20 5h8v8h-8z\" fill=\"currentColor\"/></svg><strong>Planificador de cursada</strong><span>Licenciatura en Sistemas</span><button>Mis planes</button></header>",
+      "css": ".ds-header { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 24px; background: var(--cloth); color: var(--cloth-ink); font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; } .ds-header strong { font-size: 1.125rem; font-weight: 600; white-space: nowrap; } .ds-header span { margin-left: 12px; color: var(--cloth-muted); } .ds-header button { height: 36px; margin-left: auto; padding: 0 12px; border: 0; border-radius: 2px; background: none; color: inherit; font: inherit; cursor: pointer; transition: background-color 150ms; } .ds-header button:hover { background: var(--cloth-line); } .ds-header button:focus-visible { outline: 2px solid var(--cloth-ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Plan Tabs",
+      "kind": "nav",
+      "description": "Plans as text tabs; a garnet line marks the current one.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Planes\"><button aria-current=\"true\">Plan 1</button><button>Trabajando</button></nav>",
+      "css": ".ds-tabs { display: flex; gap: 24px; height: 52px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--sheet); } .ds-tabs button { padding: 0; border: solid transparent; border-width: 3px 0; background: none; color: var(--muted); font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; cursor: pointer; } .ds-tabs button:hover { color: var(--ink); border-bottom-color: var(--line-strong); } .ds-tabs button[aria-current=\"true\"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--garnet); } .ds-tabs button:focus-visible { outline: 2px solid var(--garnet); outline-offset: -2px; }"
+    },
+    {
+      "name": "Course Row",
+      "kind": "custom",
+      "description": "A course of the list; the whole row adds it.",
+      "html": "<button class=\"ds-row\"><span><b>Matemática II</b><small>2.º cuatrimestre · 64 h · V1285</small></span><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg></button>",
+      "css": ".ds-row { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 24px; border: 0; border-bottom: 1px solid var(--line); background: var(--sheet); color: var(--ink); font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; text-align: left; cursor: pointer; } .ds-row span { flex: 1; } .ds-row b { display: block; font-weight: 500; } .ds-row small { display: block; font-size: 0.875rem; line-height: 1.429; color: var(--muted); } .ds-row svg { color: var(--line-strong); } .ds-row:hover { background: var(--tint); } .ds-row:hover svg, .ds-row:focus-visible svg { color: var(--garnet); } .ds-row:focus-visible { outline: 2px solid var(--garnet); outline-offset: -2px; }"
+    },
+    {
+      "name": "Destination Column",
+      "kind": "card",
+      "refersTo": "column-header-destination",
+      "description": "The cuatrimestre that receives courses, with the states of a course card: pointed, related and in conflict.",
+      "html": "<section class=\"ds-column\"><header><strong>2028</strong><span>1.er cuatrimestre · 352 h</span></header><div class=\"ds-list\"><div class=\"ds-course ds-focus\"><div class=\"ds-course-row\"><p>Orientación a Objetos I</p><button aria-label=\"Quitar Orientación a Objetos I\"><svg aria-hidden=\"true\" width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></button></div></div><div class=\"ds-course ds-related\"><div class=\"ds-course-row\"><p>Bases de Datos I</p><button aria-label=\"Quitar Bases de Datos I\"><svg aria-hidden=\"true\" width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></button></div></div><div class=\"ds-course ds-plain\"><div class=\"ds-course-row\"><p>Inglés Integral I</p><button aria-label=\"Quitar Inglés Integral I\"><svg aria-hidden=\"true\" width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></button></div></div><div class=\"ds-course ds-conflict\"><div class=\"ds-course-row\"><p>Matemática III</p><button aria-label=\"Quitar Matemática III\"><svg aria-hidden=\"true\" width=\"1.1em\" height=\"1.1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></button></div><small>Se dicta solo en el 2.º cuatrimestre.</small></div><p class=\"ds-empty\">Las materias que elijas en la lista se agregan acá.</p></div></section>",
+      "css": ".ds-column { width: 15.5rem; border: 1px solid var(--target); border-radius: 2px; background: var(--sheet); color: var(--ink); font: 400 0.9375rem/1.5 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif; } .ds-column header { padding: 10px 12px; background: var(--target); color: var(--cloth-ink); } .ds-column header strong { display: block; font-size: 1.125rem; line-height: 1.375; font-weight: 600; } .ds-column header span { font-size: 0.875rem; color: var(--cloth-muted); } .ds-list { display: flex; flex-direction: column; gap: 8px; padding: 8px; } .ds-course { border: 1px solid var(--line); border-radius: 2px; background: var(--sheet); transition: background-color 150ms, border-color 150ms, color 150ms; } .ds-course-row { display: flex; align-items: flex-start; } .ds-course p { flex: 1; margin: 0; padding: 8px 0 8px 12px; font-weight: 500; line-height: 1.375; } .ds-course button { width: 28px; height: 36px; border: 0; border-radius: 2px; background: none; color: inherit; cursor: pointer; } .ds-course button:hover { background: var(--tint); color: var(--ink); } .ds-course button:focus-visible { outline: 2px solid var(--garnet); outline-offset: 2px; } .ds-focus { border-color: var(--garnet); background: var(--garnet-fill); color: var(--garnet-ink); } .ds-related { border-color: var(--garnet); background: var(--garnet-tint); } .ds-conflict { border-color: var(--ochre); background: var(--ochre-tint); } .ds-conflict small { display: block; padding: 0 12px 8px; font-size: 0.875rem; line-height: 1.375; color: var(--ochre); } .ds-empty { margin: 0; padding: 12px; border: 1px dashed var(--line-strong); font-size: 0.875rem; line-height: 1.429; color: var(--muted); }"
+    },
+    {
+      "name": "Ribbon",
+      "kind": "custom",
+      "description": "Bands between correlatives: solid for the cursada, dashed for the final, ochre when the order is wrong.",
+      "html": "<svg class=\"ds-ribbon\" viewBox=\"0 0 240 120\" width=\"240\" height=\"120\" role=\"img\" aria-label=\"Tres bandas\"><path class=\"ds-solid\" pathLength=\"1\" d=\"M4 12C120 12 120 40 236 40\"/><path class=\"ds-final\" d=\"M4 44C120 44 120 76 236 76\"/><path class=\"ds-wrong\" d=\"M4 108C120 108 120 104 236 104\"/></svg>",
+      "css": ".ds-ribbon path { fill: none; stroke: var(--garnet); stroke-width: 5; } .ds-ribbon .ds-solid { stroke-dasharray: 1; animation: ds-draw 280ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ribbon .ds-final { stroke-dasharray: 10 5; } .ds-ribbon .ds-wrong { stroke: var(--ochre); } @keyframes ds-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } @media (prefers-reduced-motion: reduce) { .ds-ribbon .ds-solid { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Academic Cloth",
+    "overview": "The interface borrows from bound academic books: a band of dark cloth across the top, plain sheets below it, and a garnet ribbon that ties one course to the next. It is formal and quiet, and it is dense because the whole plan has to be in view. The plan is a board of columns, one per cuatrimestre, and everything else is arranged around that board.\n\nColour is a small vocabulary with fixed meanings. Cloth frames the app and marks the place that receives courses. Garnet marks what is pointed at or about to happen. Ochre asks for attention. The rest is ink, sheets and hairlines.\n\nThere are two themes of equal standing. The light one is bottle green on a pale green-grey ground. The dark one is navy on near-black, by the owner's explicit choice, and is not a dark green. A theme changes the values and keeps every role.\n\nThe system carries no crest, seal or other institutional mark: the tool is not an official UNRN product.",
+    "keyCharacteristics": [
+      "One board in view, with columns that are never cut in half",
+      "Cloth, garnet and ochre, each with a fixed meaning",
+      "One typeface, Libre Franklin, in a short range of sizes",
+      "Near-square corners (2px), hairline borders, flat at rest",
+      "The ribbon: correlatives drawn over the plan itself"
+    ],
+    "rules": [
+      {
+        "name": "The Fixed Meaning Rule",
+        "body": "Cloth frames and receives, garnet points and acts, ochre asks for attention. A new element that means none of these is ink, muted or a hairline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fill or Line Rule",
+        "body": "Garnet as text or line uses `garnet`; garnet under text uses `garnet-fill`. They match in light and differ in dark, so swapping them breaks only the dark theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Name Rule",
+        "body": "Components name a role, never a raw colour. A new colour needs a value in both themes, and in the graph palette if the drawings show it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Second Signal Rule",
+        "body": "Colour never carries a state alone. A conflict also has a sentence that names its cause, a kind of correlative also has a line pattern, a failed course is also struck through and labelled.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Libre Franklin sets everything, including key names and the drawings. The exported page embeds it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels, headings and buttons are written in sentence case with normal letter spacing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Column Rule",
+        "body": "The board never shows a column cut in half. Change the number of columns, not their visibility.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat at Rest Rule",
+        "body": "Columns, cards, bars and buttons have no shadow, on hover included. Hover changes fill and border.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do name colours by role and define every role in both themes.",
+      "Do keep the graph palette and the exported page in step with the stylesheet when a shared colour changes.",
+      "Do put the cause of a conflict in words next to the course that has it.",
+      "Do use the solid and dashed pair for cursada and final wherever correlatives appear.",
+      "Do keep corners at 2px and borders at 1px.",
+      "Do give touch controls 44px of height on a phone.",
+      "Do build new screens from full-width rows and hairlines, as the home screen does."
+    ],
+    "donts": [
+      "Don't use green as the base of the dark theme; it is black and navy.",
+      "Don't use garnet for decoration, or ochre for anything that does not need attention.",
+      "Don't add shadows to surfaces at rest.",
+      "Don't split the plan into steps or move the correlatives to a separate diagram; the board shows both.",
+      "Don't use crests, seals or wording that make the tool look like an official UNRN product."
+    ]
+  }
+}

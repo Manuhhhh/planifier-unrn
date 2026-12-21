@@ -23,6 +23,7 @@ import { ribbonPath } from "../ribbon.ts";
 import type { Box } from "../ribbon.ts";
 import type { Trace, TraceLink } from "../trace.ts";
 import { useCoarsePointer } from "../hooks/useCoarsePointer.ts";
+import { useNarrowScreen } from "../hooks/useNarrowScreen.ts";
 import { useConfirm } from "./Confirm.tsx";
 import { useDrag } from "./Drag.tsx";
 import { Menu } from "./Menu.tsx";
@@ -58,7 +59,14 @@ export function Board({ plan, onChange, onPick }: Props) {
   const { trace } = useTrace();
   const { dragging } = useDrag();
   const scroller = useRef<HTMLDivElement>(null);
-  const slots = [APPROVED_SLOT, ...plan.terms.keys()];
+  const narrow = useNarrowScreen();
+  // Once there is a plan and nothing in "Ya aprobadas", it steps aside to leave room for the rest.
+  const rail =
+    !narrow &&
+    plan.approved.length === 0 &&
+    plan.active !== APPROVED_SLOT &&
+    plan.terms.some((courses) => courses.length > 0);
+  const slots = [...(rail ? [] : [APPROVED_SLOT]), ...plan.terms.keys()];
 
   // The cuatrimestre that receives courses is always in view.
   useEffect(() => {
@@ -78,8 +86,36 @@ export function Board({ plan, onChange, onPick }: Props) {
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <Summary plan={plan} problems={problems} onChange={onChange} />
-      <div ref={scroller} data-board className="board min-h-0 flex-1 p-4 md:overflow-auto md:p-5">
-        <div className="relative flex min-h-full gap-5 max-md:flex-col md:w-max">
+      <div
+        ref={scroller}
+        data-board
+        data-rail={rail || undefined}
+        className="board min-h-0 flex-1 p-4 md:overflow-auto md:p-5"
+      >
+        <div
+          className={`relative flex min-h-full gap-5 max-md:flex-col md:w-max ${trace ? "max-md:pb-64" : ""}`}
+        >
+          {rail && (
+            <button
+              type="button"
+              data-slot={APPROVED_SLOT}
+              aria-label="Agregar materias en Ya aprobadas"
+              onClick={() => {
+                onChange(goTo(plan, APPROVED_SLOT));
+                onPick();
+              }}
+              className={`sticky left-0 z-4 flex w-(--rail) shrink-0 flex-col items-center gap-3 rounded-control border py-4 shadow-[0_0_0_1.25rem_var(--page)] ${
+                dragging?.over === APPROVED_SLOT
+                  ? "border-garnet bg-garnet-tint"
+                  : "border-line bg-sheet text-muted hover:border-line-strong hover:text-ink"
+              }`}
+            >
+              <span className="sticky top-4 flex flex-col items-center gap-3">
+                <Plus />
+                <span className="[writing-mode:vertical-rl]">Ya aprobadas</span>
+              </span>
+            </button>
+          )}
           {slots.map((slot) => (
             <Column
               key={slot}
@@ -121,20 +157,31 @@ function Beyond({
   scroller: React.RefObject<HTMLDivElement | null>;
   plan: StudyPlan;
 }) {
-  const [hidden, setHidden] = useState({ before: 0, after: 0 });
-  const slots = plan.terms.length + 1;
+  const [hidden, setHidden] = useState<{ before: number[]; after: number[] }>({
+    before: [],
+    after: [],
+  });
 
   useEffect(() => {
     const board = scroller.current;
     if (!board) return;
     const measure = () => {
       const { left, right } = board.getBoundingClientRect();
-      const boxes = [...board.querySelectorAll("section[data-slot]")].map((column) =>
-        column.getBoundingClientRect(),
+      const rail = board.querySelector("button.sticky")?.getBoundingClientRect().right ?? left;
+      const columns = [...board.querySelectorAll<HTMLElement>("section[data-slot]")].map(
+        (column) => {
+          const box = column.getBoundingClientRect();
+          return { slot: Number(column.dataset.slot), middle: (box.left + box.right) / 2 };
+        },
       );
-      const before = boxes.filter((box) => (box.left + box.right) / 2 < left).length;
-      const after = boxes.filter((box) => (box.left + box.right) / 2 > right).length;
-      setHidden((now) => (now.before === before && now.after === after ? now : { before, after }));
+      const slotsOf = (list: typeof columns) => list.map((column) => column.slot);
+      const before = slotsOf(columns.filter((column) => column.middle < rail));
+      const after = slotsOf(columns.filter((column) => column.middle > right));
+      setHidden((now) =>
+        now.before.join() === before.join() && now.after.join() === after.join()
+          ? now
+          : { before, after },
+      );
     };
     measure();
     const resize = new ResizeObserver(measure);
@@ -144,27 +191,30 @@ function Beyond({
       resize.disconnect();
       board.removeEventListener("scroll", measure);
     };
-  }, [scroller, slots]);
+  }, [scroller, plan]);
 
-  if (hidden.before === 0 && hidden.after === 0) return null;
+  if (hidden.before.length === 0 && hidden.after.length === 0) return null;
   const go = (direction: 1 | -1) => {
     const board = scroller.current!;
-    board.scrollBy({ left: direction * (board.clientWidth - 40), behavior: "smooth" });
+    board.scrollBy({
+      left: direction * (board.clientWidth - (board.dataset.rail ? 108 : 40)),
+      behavior: "smooth",
+    });
   };
   const describe = (count: number, slot: number) =>
     `${slotLabel(plan, slot)}${count > 1 ? ` y ${count - 1} más` : ""}`;
   return (
     <div className="flex h-10 shrink-0 items-center justify-between border-t border-line px-2 max-md:hidden">
-      {hidden.before > 0 ? (
+      {hidden.before.length > 0 ? (
         <Button variant="quiet" onClick={() => go(-1)}>
-          <ArrowLeft /> {describe(hidden.before, hidden.before - 1 + APPROVED_SLOT)}
+          <ArrowLeft /> {describe(hidden.before.length, hidden.before.at(-1)!)}
         </Button>
       ) : (
         <span />
       )}
-      {hidden.after > 0 && (
+      {hidden.after.length > 0 && (
         <Button variant="quiet" onClick={() => go(1)}>
-          {describe(hidden.after, slots - hidden.after + APPROVED_SLOT)} <ArrowRight />
+          {describe(hidden.after.length, hidden.after[0]!)} <ArrowRight />
         </Button>
       )}
     </div>
@@ -508,10 +558,15 @@ function PlannedCourse({
       onClick={(event) => {
         if (!touch || (event.target as Element).closest("button")) return;
         if (codes?.length === 1 && codes[0] === code) hide();
-        else show([code]);
+        else {
+          show([code]);
+          // Clear of the sheet, once it is up.
+          const card = event.currentTarget;
+          setTimeout(() => card.scrollIntoView({ block: "nearest", behavior: "smooth" }), 200);
+        }
       }}
       onClickCapture={(event) => justDragged() && event.stopPropagation()}
-      className={`relative z-2 cursor-grab rounded-control border transition-[background-color,border-color,color] duration-150 ${
+      className={`relative z-2 max-md:scroll-mb-64 cursor-grab rounded-control border transition-[background-color,border-color,color] duration-150 ${
         role
           ? ROLE_CLASS[role]
           : faded
@@ -588,6 +643,9 @@ function Ribbon({ trace, plan }: { trace: Trace; plan: StudyPlan }) {
       const column = columns.findIndex((entry) => entry.contains(card));
       return card && { box: boxOf(card), column };
     };
+    // A solid and a dashed band in the same space would read as one, so each kind keeps the other
+    // off its lanes.
+    const taken: { kind: TraceLink["kind"]; column: number; box: Box }[] = [];
     setBands(
       trace.links.flatMap((link) => {
         const from = place(link.from);
@@ -595,13 +653,25 @@ function Ribbon({ trace, plan }: { trace: Trace; plan: StudyPlan }) {
         if (!from || !to) return [];
         const conflict = to.column <= from.column;
         const [first, last] = conflict ? [to.column, from.column] : [from.column, to.column];
-        const between = columns.slice(first + 1, last).map((column) => ({
+        const between = columns.slice(first + 1, last).map((column, index) => ({
+          index: first + 1 + index,
           left: boxOf(column).left,
           right: boxOf(column).right,
-          blocks: [...column.querySelectorAll("[data-block], [data-planned]")].map(boxOf),
+          blocks: [
+            ...[...column.querySelectorAll("[data-block], [data-planned]")].map(boxOf),
+            ...taken
+              .filter((lane) => lane.column === first + 1 + index && lane.kind !== link.kind)
+              .map((lane) => lane.box),
+          ],
         }));
         if (conflict) between.reverse();
-        return [{ ...link, d: ribbonPath(from.box, to.box, between), conflict }];
+        const { d, lanes } = ribbonPath(from.box, to.box, between);
+        lanes.forEach((y, step) => {
+          const { index, left, right } = between[step]!;
+          const box = { left, right, top: y - 3, bottom: y + 3 };
+          taken.push({ kind: link.kind, column: index, box });
+        });
+        return [{ ...link, d, conflict }];
       }),
     );
   }, [trace, plan]);

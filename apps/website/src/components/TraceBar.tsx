@@ -1,41 +1,48 @@
-import { locate, relationsOf } from "planner";
-import type { Relation, StudyPlan } from "planner";
+import { locate, problemsFor, relationsOf } from "planner";
+import type { Problem, Relation, StudyPlan } from "planner";
 import { CAREER, CURRICULUM, SISTEMAS_ID } from "../career.ts";
-import { nameOf, plural } from "../courses.ts";
+import { byCode, nameOf, plural } from "../courses.ts";
 import { useCoarsePointer } from "../hooks/useCoarsePointer.ts";
-import { slotLabel } from "../labels.ts";
+import { describeProblem, slotLabel } from "../labels.ts";
 import { useTrace } from "./Trace.tsx";
+import { Close } from "./icons.tsx";
+import { IconButton } from "./ui.tsx";
 
 /** What the pointed course needs and enables, in words. Says how to use it while nothing is. */
 export function TraceBar({ plan }: { plan: StudyPlan }) {
-  const { codes } = useTrace();
+  const { codes, hide } = useTrace();
   const touch = useCoarsePointer();
+  // It grows upwards over the board when there is a lot to say, so nothing is cut or pushed.
   return (
-    <div
-      data-guide="trace-bar"
-      data-testid="relations"
-      className={`flex shrink-0 items-center gap-x-8 overflow-hidden border-t bg-sheet px-6 text-sm max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:border-t-2 max-md:border-garnet max-md:px-4 max-md:py-4 md:h-22 md:border-line ${codes === undefined ? "max-md:hidden" : ""}`}
-    >
-      {codes === undefined ? (
-        <p className="max-w-[90ch] text-muted">
-          <strong className="font-semibold text-ink">
-            {touch ? "Tocá" : "Señalá"} una materia para ver qué necesita y qué habilita.
-          </strong>{" "}
-          Se asume que aprobás los finales de cada cuatrimestre antes de empezar el siguiente.
-          {CAREER.id === SISTEMAS_ID && " Correlatividades según la Res. CSDEyVE 015/22."}
-        </p>
-      ) : codes.length > 1 ? (
-        <p className="text-muted">
-          Correlativas de las {plural(codes.length)} de{" "}
-          <strong className="font-semibold text-ink">
-            {slotLabel(plan, locate(plan, codes[0]!) ?? plan.active)}
-          </strong>
-          .
-        </p>
-      ) : (
-        <CourseRelations code={codes[0]!} plan={plan} />
-      )}
-      <Key />
+    <div data-guide="trace-bar" className="relative z-5 shrink-0 md:h-22">
+      <div
+        data-testid="relations"
+        className={`flex items-center gap-x-8 border-t bg-sheet px-6 py-3 text-sm max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:items-start max-md:border-t-2 max-md:border-garnet max-md:px-4 max-md:py-4 md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:min-h-full md:border-line ${codes === undefined ? "max-md:hidden" : ""}`}
+      >
+        {codes === undefined ? (
+          <p className="max-w-[90ch] text-muted">
+            <strong className="font-semibold text-ink">
+              {touch ? "Tocá" : "Señalá"} una materia para ver qué necesita y qué habilita.
+            </strong>{" "}
+            Se asume que aprobás los finales de cada cuatrimestre antes de empezar el siguiente.
+            {CAREER.id === SISTEMAS_ID && " Correlatividades según la Res. CSDEyVE 015/22."}
+          </p>
+        ) : codes.length > 1 ? (
+          <p className="text-muted">
+            Correlativas de las {plural(codes.length)} de{" "}
+            <strong className="font-semibold text-ink">
+              {slotLabel(plan, locate(plan, codes[0]!) ?? plan.active)}
+            </strong>
+            .
+          </p>
+        ) : (
+          <CourseRelations code={codes[0]!} plan={plan} />
+        )}
+        <Key />
+        <IconButton aria-label="Cerrar" onClick={hide} className="-mt-2 -mr-2 md:hidden">
+          <Close />
+        </IconButton>
+      </div>
     </div>
   );
 }
@@ -46,7 +53,7 @@ function Key() {
     <ul className="ml-auto shrink-0 text-muted max-lg:hidden">
       {[
         { text: "Cursada aprobada", dash: undefined },
-        { text: "Final aprobado", dash: "7 4" },
+        { text: "Final aprobado", dash: "10 5" },
       ].map(({ text, dash }) => (
         <li key={text} className="flex items-center gap-2">
           <svg aria-hidden="true" width="29" height="5" className="shrink-0">
@@ -62,10 +69,13 @@ function Key() {
 /** The relations of one course as two short lists; shared with the phone's selection sheet. */
 export function CourseRelations({ code, plan }: { code: string; plan: StudyPlan }) {
   const { requires, enables } = relationsOf(code, CURRICULUM);
-  const afterYear = CURRICULUM.find((course) => course.code === code)?.plannedAfterYear;
+  const course = byCode.get(code)!;
+  const afterYear = course.plannedAfterYear;
+  // Judged where it is planned or, from the list, where it would go.
+  const problems = problemsFor(course, plan, locate(plan, code) ?? plan.active, CURRICULUM);
   return (
-    <div className="grid w-full gap-x-8 gap-y-2 md:grid-cols-[minmax(10rem,16rem)_1fr_1fr]">
-      <p className="line-clamp-3 font-semibold text-garnet max-md:line-clamp-1">{nameOf(code)}</p>
+    <div className="grid w-full gap-x-8 gap-y-2 md:grid-cols-[minmax(8rem,12rem)_1fr_1fr]">
+      <p className="font-semibold text-garnet">{nameOf(code)}</p>
       <Relations
         title="Necesita"
         relations={requires}
@@ -75,11 +85,19 @@ export function CourseRelations({ code, plan }: { code: string; plan: StudyPlan 
             : `Las materias hasta ${afterYear}.º año, aprobadas.`
         }
         plan={plan}
-        showMissing
+        problems={problems}
       />
       <Relations title="Habilita" relations={enables} none="Ninguna materia." plan={plan} />
     </div>
   );
+}
+
+/** Why a correlative does not count yet: not planned, failed, or planned too late. */
+function whereIs(code: string, plan: StudyPlan): string {
+  const slot = locate(plan, code);
+  if (slot === undefined) return "sin planificar";
+  if (plan.failed?.includes(code)) return "desaprobada";
+  return `está en ${slotLabel(plan, slot)}`;
 }
 
 function Relations({
@@ -87,17 +105,17 @@ function Relations({
   relations,
   none,
   plan,
-  showMissing = false,
+  problems = [],
 }: {
   title: string;
   relations: Relation[];
   none: string;
   plan: StudyPlan;
-  /** Says which ones are not in the plan; only matters for what is needed. */
-  showMissing?: boolean;
+  /** What is wrong with the course, told next to the correlative it is about. */
+  problems?: readonly Problem[];
 }) {
   return (
-    <p className="line-clamp-3 min-w-0">
+    <p className="min-w-0">
       <strong className="font-semibold">{title}: </strong>
       {relations.length === 0 ? (
         <span className="text-muted">{none}</span>
@@ -109,12 +127,19 @@ function Relations({
             <span className="text-muted">
               {relation.kind === "approved" ? " (final)" : " (cursada)"}
             </span>
-            {showMissing && locate(plan, relation.code) === undefined && (
-              <span className="text-ochre"> sin planificar</span>
+            {problems.some((problem) => "code" in problem && problem.code === relation.code) && (
+              <span className="text-ochre"> {whereIs(relation.code, plan)}</span>
             )}
           </span>
         ))
       )}
+      {problems
+        .filter((problem) => problem.kind === "term")
+        .map((problem) => (
+          <span key={problem.kind} className="block text-ochre">
+            {describeProblem(problem, plan, nameOf)}
+          </span>
+        ))}
     </p>
   );
 }

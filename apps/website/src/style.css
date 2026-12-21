@@ -21,7 +21,7 @@
   --ink: #16211d;
   --muted: #52625b;
   --line: #cdd6d0;
-  --line-strong: #84948c;
+  --line-strong: #7a8a82;
   --garnet: #8c1d2f;
   --garnet-fill: #8c1d2f;
   --garnet-deep: #6f1425;
@@ -39,7 +39,7 @@
   color-scheme: dark;
   --cloth: #0f1c38;
   --cloth-ink: #f3f6fc;
-  --cloth-muted: #a9b8d3;
+  --cloth-muted: #b6c4dd;
   --cloth-line: #33466e;
   --target: #24488a;
   --page: #080b12;
@@ -148,34 +148,41 @@
   }
   .board > div {
     --columns: 2;
+    --rail: 3rem;
     --column: calc((100cqw - (var(--columns) - 1) * var(--column-gap)) / var(--columns));
   }
-  @container (min-width: 660px) {
+  .board[data-rail] {
+    scroll-padding-left: calc(3rem + 2 * var(--column-gap));
+  }
+  .board[data-rail] > div {
+    --column: calc((100cqw - var(--rail) - var(--columns) * var(--column-gap)) / var(--columns));
+  }
+  @container (min-width: 710px) {
     .board > div {
       --columns: 3;
     }
   }
-  @container (min-width: 880px) {
+  @container (min-width: 930px) {
     .board > div {
       --columns: 4;
     }
   }
-  @container (min-width: 1110px) {
+  @container (min-width: 1160px) {
     .board > div {
       --columns: 5;
     }
   }
-  @container (min-width: 1340px) {
+  @container (min-width: 1390px) {
     .board > div {
       --columns: 6;
     }
   }
-  @container (min-width: 1570px) {
+  @container (min-width: 1620px) {
     .board > div {
       --columns: 7;
     }
   }
-  .board [data-slot] {
+  .board [data-slot]:not(.sticky) {
     scroll-snap-align: start;
   }
   /* The board scrolls by itself when something is dragged to its side; stops would hold it back. */
@@ -196,4 +203,14 @@
 :root[data-animations="off"] ::after {
   animation: none !important;
   transition: none !important;
+}
+
+/* The system's own setting does the same. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -60,13 +60,15 @@ export function summarizeProblems(
 ): string {
   const missing = problems.flatMap((problem) => ("code" in problem ? [problem] : []));
   const [first] = missing;
+  const year = problems.find((problem) => problem.kind === "year");
+  const term = problems.find((problem) => problem.kind === "term");
+  const parts: string[] = [];
   if (first) {
     const what = first.kind === "regular" ? "Falta cursar" : "Falta el final de";
     const more = missing.length > 1 ? ` y\u00a0${missing.length - 1}\u00a0más` : "";
-    return `${what} ${nameOf(first.code)}${more}.`;
+    parts.push(`${what} ${nameOf(first.code)}${more}.`);
   }
-  const year = problems.find((problem) => problem.kind === "year");
-  if (year) return `Requiere las materias hasta ${ordinal(year.year)} año.`;
-  const term = problems.find((problem) => problem.kind === "term");
-  return term ? `Se dicta en el ${term.offeredIn.map(ordinal).join(" o ")} cuatrimestre.` : "";
+  if (year) parts.push(`Requiere las materias hasta ${ordinal(year.year)} año.`);
+  if (term) parts.push(`Se dicta en el ${term.offeredIn.map(ordinal).join(" o ")} cuatrimestre.`);
+  return parts.join(" ");
 }

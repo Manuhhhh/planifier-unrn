@@ -2,7 +2,7 @@ import { MotionConfig } from "motion/react";
 import { useRef, useState } from "react";
 import { emptyPlan, termOf } from "planner";
 import type { Career, Level, Sede, StudyPlan } from "planner";
-import { CATALOG, careerTitle, coursesOf, openCareer } from "./career.ts";
+import { CATALOG, SISTEMAS_ID, careerTitle, coursesOf, openCareer } from "./career.ts";
 import { LEVELS, SEDES, searchCareers } from "./careerSearch.ts";
 import { ConfirmProvider, useConfirm } from "./components/Confirm.tsx";
 import { Header } from "./components/Header.tsx";
@@ -342,7 +342,10 @@ function NewPlan({ first }: { first: boolean }) {
                         <span className="block text-sm text-muted">
                           {career.sedes.map((entry) => SEDES[entry]).join(", ")} · {career.courses}{" "}
                           materias
-                          {!career.correlatives && " · sin correlativas cargadas"}
+                          {career.id !== SISTEMAS_ID &&
+                            (career.correlatives
+                              ? " · correlativas sin revisar"
+                              : " · sin correlativas cargadas")}
                         </span>
                       </span>
                       <ArrowRight className="size-5 text-line-strong group-hover:text-garnet group-focus-visible:text-garnet" />
