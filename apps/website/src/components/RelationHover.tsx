@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { CURRICULUM, planProblems, slotCourses } from "planner";
+import { planProblems, slotCourses } from "planner";
+import { CURRICULUM } from "../career.ts";
 import type { CourseCode, StudyPlan } from "planner";
 import { LEGEND_H, NODE_H, NODE_W, edgePath, layoutDiagram } from "../diagram/layout.ts";
 import { Check, Warning } from "./icons.tsx";

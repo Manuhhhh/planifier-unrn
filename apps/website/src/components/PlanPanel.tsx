@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import {
   APPROVED_SLOT,
-  CURRICULUM,
   clearSlot,
   goTo,
   planProblems,
@@ -12,6 +11,7 @@ import {
   slotCourses,
   toggleFailed,
 } from "planner";
+import { CURRICULUM } from "../career.ts";
 import type { PlanProblem, StudyPlan } from "planner";
 import { describeProblem, slotLabel } from "../labels.ts";
 import { useConfirm } from "./Confirm.tsx";

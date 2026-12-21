@@ -1,6 +1,8 @@
 # Planificador de cursada UNRN
 
-Web app to plan the order in which to take the courses of the **Licenciatura en Sistemas (Plan 2022, UNRN Sede Atlántica)**, respecting the official correlatives. The interface is in Spanish.
+Web app to plan the order in which to take the courses of a UNRN career, respecting its correlatives. The interface is in Spanish.
+
+Careers are picked by sede and type. **Licenciatura en Sistemas (Plan 2022)** is curated by hand; the other plans in `packages/planner/data` were extracted automatically from the published resolutions, have not been reviewed, and many lack correlatives (the app says so). Careers without an extracted plan are listed but cannot be picked.
 
 - `packages/planner`: pure TypeScript domain. The 38 courses and their correlatives, the manual plan model (add, remove, step through cuatrimestres, coherence checks), the search over course contents and the relations between courses.
 - `apps/website`: React + Tailwind UI.

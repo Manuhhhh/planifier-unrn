@@ -1,4 +1,6 @@
 export { CURRICULUM } from "./curriculum.ts";
+export { toCourses } from "./careers.ts";
+export type { Career, Level, PlanRow, Sede } from "./careers.ts";
 export {
   APPROVED_SLOT,
   addCourse,

@@ -1,7 +1,10 @@
+import { CAREER, SISTEMAS_ID } from "./career.ts";
 import { emptyPlan, withFailed } from "planner";
 import type { Course, CourseCode, StudyPlan, Term } from "planner";
 
-const KEY = "planifier-unrn:plans:v1";
+const BASE_KEY = "planifier-unrn:plans:v1";
+/** Sistemas keeps the original key, so plans saved before careers existed are still there. */
+const key = () => (CAREER.id === SISTEMAS_ID ? BASE_KEY : `${BASE_KEY}:${CAREER.id}`);
 
 export interface Store {
   plans: StudyPlan[];
@@ -67,7 +70,7 @@ export function sanitizePlan(value: unknown, known: Set<CourseCode>): StudyPlan 
 
 export function load(curriculum: readonly Course[]): Store {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    const saved = JSON.parse(localStorage.getItem(key()) ?? "null");
     const known = new Set(curriculum.map((course) => course.code));
     const plans = (Array.isArray(saved?.plans) ? saved.plans : [])
       .map((plan: unknown) => sanitizePlan(plan, known))
@@ -82,7 +85,7 @@ export function load(curriculum: readonly Course[]): Store {
 
 export function save(store: Store): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(store));
+    localStorage.setItem(key(), JSON.stringify(store));
   } catch {
     // Storage can be unavailable (private mode, quota); the planner still works without it.
   }

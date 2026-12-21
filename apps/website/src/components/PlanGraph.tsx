@@ -1,6 +1,6 @@
 import { AnimatePresence } from "motion/react";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { CURRICULUM } from "planner";
+import { CURRICULUM } from "../career.ts";
 import type { CourseCode, StudyPlan } from "planner";
 import { exportInteractive } from "../graph/exportHtml.ts";
 import { exportGraph, svgDataUrl } from "../graph/exportImage.ts";

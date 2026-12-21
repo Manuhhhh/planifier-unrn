@@ -1,9 +1,11 @@
+import { hoursSuffix } from "../labels.ts";
+import { careerTitle } from "../career.ts";
 import { APPROVED_SLOT, planProblems, slotCourses } from "planner";
 import type { Course, CourseCode, StudyPlan } from "planner";
 import { slotLabel } from "../labels.ts";
 import { arrangeColumns, edgeCurve } from "./arrange.ts";
 import type { Edge } from "./arrange.ts";
-import { AREAS, areaOf } from "./areas.ts";
+import { AREAS, areaOf, hasArea } from "./areas.ts";
 import type { Area } from "./areas.ts";
 import { splitCrowded } from "./crowding.ts";
 import { arrowColours, arrowHeads } from "./colours.ts";
@@ -379,7 +381,7 @@ export function buildPlanGraph(
   ];
   // Area swatches go side by side, wrapping onto a new row when the board is too narrow.
   const areas = (Object.keys(AREAS) as Area[]).filter((area) =>
-    [...columnOf.keys()].some((code) => areaOf(code) === area),
+    [...columnOf.keys()].some((code) => hasArea(code) && areaOf(code) === area),
   );
   const areaRows: { area: Area; x: number }[][] = [];
   let cursor = Infinity;
@@ -412,13 +414,7 @@ export function buildPlanGraph(
   const heading: string[] = [
     `<rect width="${width}" height="${height}" fill="${c.page}"/>`,
     text(PAD, PAD + 24, title ?? plan.name, 24, c.ink, 'font-weight="700"'),
-    text(
-      PAD,
-      PAD + 48,
-      `Licenciatura en Sistemas · Plan 2022 · ${plural(total)} · ${totalHours} h`,
-      13,
-      c.muted,
-    ),
+    text(PAD, PAD + 48, `${careerTitle()} · ${plural(total)} · ${totalHours} h`, 13, c.muted),
   ];
   const sectionTitle = (top: number, title: string, note: string) => [
     text(PAD, top - SECTION_H + 16, title, 14, c.ink, 'font-weight="600"'),
@@ -504,7 +500,7 @@ export function buildPlanGraph(
           text(
             x + 22,
             metaY,
-            course ? `${code} · ${course.hours} h` : code,
+            `${code}${hoursSuffix(course?.hours)}`,
             10,
             warning ? c.amber : c.muted,
           ),

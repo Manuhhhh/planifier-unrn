@@ -4,7 +4,8 @@ export type CourseCode = string;
 /** Cuatrimestre: 1 = first (Mar-Jul), 2 = second (Aug-Dec). */
 export type Term = 1 | 2;
 
-export type Year = 1 | 2 | 3 | 4 | 5;
+/** Year of the plan; 0 when the source does not say. */
+export type Year = number;
 
 /**
  * Official correlatives (Res. CSDEyVE 015/22, "Mapa de correlatividades").
@@ -27,7 +28,10 @@ export interface Course {
   terms: readonly Term[];
   /** Null when the plan gives no weekly load (supervised practice). */
   weeklyHours: number | null;
-  hours: number;
+  /** Null when the source gives no total load. */
+  hours: number | null;
+  /** Set when the course is not tied to one cuatrimestre of the year. */
+  schedule?: "annual" | "unspecified";
   correlatives: Correlatives;
   /**
    * Not an official correlative: the course is only coherent once every course up to

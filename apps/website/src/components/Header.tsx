@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
-import { headerClass, mutedClass } from "./ui.tsx";
+import { CareerPicker } from "./CareerPicker.tsx";
+import { headerClass } from "./ui.tsx";
 
 /**
  * The plan as a route: two courses still to take joined by a rising curve to the goal, a starred
@@ -46,10 +47,7 @@ export function Header({ children }: { children: ReactNode }) {
           <h1 className="truncate text-base font-semibold leading-tight md:text-lg">
             Planificador de cursada
           </h1>
-          <p className={`truncate text-xs ${mutedClass}`}>
-            <span className="max-sm:hidden">UNRN · Licenciatura en Sistemas · Plan 2022</span>
-            <span className="sm:hidden">UNRN · Lic. en Sistemas · Plan 2022</span>
-          </p>
+          <CareerPicker />
         </div>
       </div>
       {children}

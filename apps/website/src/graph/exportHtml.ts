@@ -250,7 +250,7 @@ const SCRIPT = `
       var name = document.createElement("b");
       name.textContent = card.name;
       var meta = document.createElement("small");
-      meta.textContent = card.code + " \\u00b7 " + card.hours + " h";
+      meta.textContent = card.code + (card.hours ? " \\u00b7 " + card.hours + " h" : "");
       label.append(name, meta);
       inner.append(bar, label);
       node.append(inner);

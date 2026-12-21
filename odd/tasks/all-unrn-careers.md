@@ -13,12 +13,14 @@ Source material: `../planifier-unrn-scrape` (make.py builds `plans`; data.json i
 
 ## Tasks
 
-- T1 (S1,S5) inline: export extracted plans and catalog to JSON in packages/planner. pending
-- T2 (S4,S5) inline: planner model supports any career curriculum. pending
-- T3 (S2,S3,S4) inline: career picker, per-career plans, labels, warning. pending
+- T1 (S1,S5) inline: export extracted plans and catalog to JSON in packages/planner. done
+- T2 (S4,S5) inline: planner model supports any career curriculum. done
+- T3 (S2,S3,S4) inline: career picker, per-career plans, labels, warning. done
 - T4 (S1,S5) inline: extract the 48 missing careers and verify hand-fixed rows. pending
 
 ## Log
 
 - L1 (2026-12-21): "Ayudame a conseguir y adaptar al formato de este proyecto los planes de todas las carrearas de la UNRN"; "Podes categorizarlas por sede/"
 - L2 (2026-12-21): user approved ("Dale") loading every career with courses, marking unverified correlatives.
+- 2026-12-21: T1 commit 405e488; T2+T3 in the next commit (`vp run ready` passed). 48 of 96 careers loaded, 15 with correlatives. Assumptions: unspecified term is offered in both; annual starts in the first; switching career reloads the page.
+- Next (T4): extract the 48 missing; fix career 44 rows M37/M38 (name is a code); plan 112 has no hours; spot-check names and correlatives against the PDFs.

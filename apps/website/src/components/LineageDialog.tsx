@@ -1,6 +1,7 @@
+import { hoursSuffix } from "../labels.ts";
 import { motion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { CURRICULUM } from "planner";
+import { CURRICULUM } from "../career.ts";
 import type { CourseCode, StudyPlan } from "planner";
 import { AREAS, areaOf } from "../graph/areas.ts";
 import { svgDataUrl } from "../graph/exportImage.ts";
@@ -259,7 +260,7 @@ function FlyingCard({ card, root, theme, from, to, onLanded }: FlyingProps) {
         <span className="min-w-0 pt-1">
           <span className="line-clamp-2 text-xs leading-[15px] font-semibold">{card.name}</span>
           <span className="block text-[10px] text-stone-500 dark:text-stone-400">
-            {course ? `${card.code} · ${course.hours} h` : card.code}
+            {`${card.code}${hoursSuffix(course?.hours)}`}
           </span>
         </span>
       </div>

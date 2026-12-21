@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { CURRICULUM } from "planner";
+import { CURRICULUM } from "../career.ts";
 import type { CourseCode, StudyPlan } from "planner";
 import { RelationDiagram } from "./RelationHover.tsx";
 import { Button } from "./ui.tsx";

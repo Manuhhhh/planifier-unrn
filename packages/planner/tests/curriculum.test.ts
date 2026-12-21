@@ -21,12 +21,12 @@ describe("curriculum data", () => {
   test("adds up to the 3208 hours of the resolution", () => {
     const hoursOfYear = (year: number) =>
       CURRICULUM.filter((course) => course.year === year).reduce(
-        (total, course) => total + course.hours,
+        (total, course) => total + course.hours!,
         0,
       );
 
     expect([1, 2, 3, 4, 5].map(hoursOfYear)).toEqual([624, 656, 672, 560, 696]);
-    expect(CURRICULUM.reduce((total, course) => total + course.hours, 0)).toBe(3208);
+    expect(CURRICULUM.reduce((total, course) => total + course.hours!, 0)).toBe(3208);
   });
 
   test("only references courses that exist", () => {

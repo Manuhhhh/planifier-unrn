@@ -1,17 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  APPROVED_SLOT,
-  CURRICULUM,
-  addCourse,
-  canRetake,
-  locate,
-  problemsFor,
-  searchCourses,
-} from "planner";
+import { APPROVED_SLOT, addCourse, canRetake, locate, problemsFor, searchCourses } from "planner";
+import { CAREER, CURRICULUM, SISTEMAS_ID } from "../career.ts";
 import type { Course, StudyPlan, Year } from "planner";
 import { rangeBetween } from "../dragRange.ts";
-import { courseMeta, describeProblem, ordinal, slotLabel } from "../labels.ts";
+import { courseMeta, describeProblem, slotLabel, yearLabel } from "../labels.ts";
 import { useCoarsePointer } from "../hooks/useCoarsePointer.ts";
 import { useCourseHover } from "./RelationHover.tsx";
 import { SELECTION_SHEET_ROOM, SelectionSheet } from "./SelectionSheet.tsx";
@@ -33,6 +26,9 @@ interface Props {
 }
 
 const spring = { type: "spring", stiffness: 420, damping: 34 } as const;
+
+const warningClass =
+  "mb-3 rounded-md border border-amber-600 px-3 py-2 text-xs dark:border-amber-400";
 
 export function CourseList({
   plan,
@@ -142,6 +138,18 @@ export function CourseList({
         </div>
       </div>
 
+      {!CAREER.correlatives && (
+        <p role="note" className={warningClass}>
+          Correlativas no verificadas: este plan no las tiene cargadas, así que todas las materias
+          aparecen habilitadas. Consultá el plan oficial.
+        </p>
+      )}
+      {CAREER.id !== SISTEMAS_ID && CAREER.correlatives && (
+        <p role="note" className={warningClass}>
+          Plan extraído automáticamente y sin revisar. Confirmá las correlativas en el plan oficial.
+        </p>
+      )}
+
       <h2 className="mb-3 text-lg font-semibold">
         Materias para{" "}
         <AnimatePresence mode="wait" initial={false}>
@@ -178,7 +186,7 @@ export function CourseList({
                 // would give it a margin until it is gone, growing the list for a moment.
                 className={`text-xs font-semibold uppercase tracking-wide ${index === 0 ? "" : "mt-3"} ${mutedClass}`}
               >
-                {ordinal(row.year)} año
+                {yearLabel(row.year)}
               </motion.h3>
             ) : (
               <CourseCard

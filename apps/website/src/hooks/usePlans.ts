@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CURRICULUM } from "planner";
+import { CURRICULUM } from "../career.ts";
 import type { StudyPlan } from "planner";
 import { load, save } from "../storage.ts";
 import type { Store } from "../storage.ts";

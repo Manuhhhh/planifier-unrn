@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { CURRICULUM, clearPlan } from "planner";
+import { clearPlan } from "planner";
+import { CURRICULUM } from "../career.ts";
 import type { StudyPlan } from "planner";
 import { downloadText } from "../download.ts";
 import { MAX_PLAN_FILE_BYTES, parsePlanFile, planFileName, serializePlan } from "../planFile.ts";

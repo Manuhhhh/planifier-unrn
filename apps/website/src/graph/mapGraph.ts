@@ -1,3 +1,4 @@
+import { careerTitle } from "../career.ts";
 import { APPROVED_SLOT, planProblems, termOf } from "planner";
 import type { Course, CourseCode, StudyPlan } from "planner";
 import { ordinal } from "../labels.ts";
@@ -230,7 +231,7 @@ export function buildMapGraph(
     text(
       g.pad,
       g.pad + g.titleSize + 24,
-      `Licenciatura en Sistemas · Plan 2022 · ${plural(columnOf.size)} · ${[...columnOf.keys()].reduce((sum, code) => sum + (byCode.get(code)?.hours ?? 0), 0)} h`,
+      `${careerTitle()} · ${plural(columnOf.size)} · ${[...columnOf.keys()].reduce((sum, code) => sum + (byCode.get(code)?.hours ?? 0), 0)} h`,
       g.subtitleSize,
       c.muted,
     ),

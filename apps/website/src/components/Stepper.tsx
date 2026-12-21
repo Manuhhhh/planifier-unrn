@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { APPROVED_SLOT, CURRICULUM, planProblems, stepSlot } from "planner";
+import { APPROVED_SLOT, planProblems, stepSlot } from "planner";
+import { CURRICULUM } from "../career.ts";
 import type { StudyPlan } from "planner";
 import { slotLabel } from "../labels.ts";
 import { ChevronLeft, ChevronRight, CircleCheck, Warning } from "./icons.tsx";

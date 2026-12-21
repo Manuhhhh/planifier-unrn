@@ -1,8 +1,10 @@
+import { hoursSuffix } from "../labels.ts";
+import { careerTitle } from "../career.ts";
 import { APPROVED_SLOT, planProblems } from "planner";
 import type { Course, CourseCode, StudyPlan } from "planner";
 import { slotLabel } from "../labels.ts";
 import type { Edge } from "./arrange.ts";
-import { AREAS, areaOf } from "./areas.ts";
+import { AREAS, areaOf, hasArea } from "./areas.ts";
 import type { Area } from "./areas.ts";
 import { arrowColours, arrowHeads } from "./colours.ts";
 import { impliedEdges } from "./implied.ts";
@@ -89,10 +91,7 @@ export function buildVerticalGraph(
   );
 
   const heading = wrapName(title ?? plan.name, 26);
-  const subtitle = [
-    "Licenciatura en Sistemas · Plan 2022",
-    `${plural(columnOf.size)} · ${hoursOf([...columnOf.keys()])} h`,
-  ];
+  const subtitle = [careerTitle(), `${plural(columnOf.size)} · ${hoursOf([...columnOf.keys()])} h`];
   // Baselines: the heading lines, then the subtitle lines under the last of them.
   const headingY = (line: number) => PAD + 18 + line * 22;
   const subtitleY = (line: number) => headingY(heading.length - 1) + 22 + line * 16;
@@ -260,7 +259,7 @@ export function buildVerticalGraph(
         text(
           cardX + 14,
           metaY,
-          course ? `${code} · ${course.hours} h` : code,
+          `${code}${hoursSuffix(course?.hours)}`,
           10,
           warning ? c.amber : c.muted,
         ),
@@ -330,7 +329,7 @@ export function buildVerticalGraph(
       : []),
   ];
   const areas = (Object.keys(AREAS) as Area[]).filter((area) =>
-    [...columnOf.keys()].some((code) => areaOf(code) === area),
+    [...columnOf.keys()].some((code) => hasArea(code) && areaOf(code) === area),
   );
   const areaRows: { area: Area; x: number }[][] = [];
   let at = Infinity;

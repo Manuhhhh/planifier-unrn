@@ -1,4 +1,5 @@
 import type { Course, StudyPlan } from "planner";
+import { CAREER, SISTEMAS_ID } from "./career.ts";
 import { newId, sanitizePlan } from "./storage.ts";
 
 const APP = "planifier-unrn";
@@ -17,6 +18,8 @@ export function serializePlan(plan: StudyPlan): string {
   const document = {
     app: APP,
     version: VERSION,
+    // Left out for Sistemas, so its files stay the same as before careers existed.
+    ...(CAREER.id !== SISTEMAS_ID && { career: CAREER.id }),
     // Left out when nothing failed, so the file is the same as before failed courses existed.
     plan: { name, startYear, startTerm, approved, terms, ...(failed && { failed }), active },
   };
@@ -53,10 +56,14 @@ export function parsePlanFile(text: string, curriculum: readonly Course[]): Impo
     return invalid;
   }
   if (document === null || typeof document !== "object") return invalid;
-  const { app, version, plan: raw } = document as Record<string, unknown>;
+  const { app, version, career = SISTEMAS_ID, plan: raw } = document as Record<string, unknown>;
   if (app !== APP || raw === null || typeof raw !== "object") return invalid;
   if (version !== VERSION) {
     return { ok: false, error: "El archivo viene de una versión que esta app no entiende." };
+  }
+
+  if (career !== CAREER.id) {
+    return { ok: false, error: "El archivo es de otra carrera: elegila antes de importarlo." };
   }
 
   const known = new Set(curriculum.map((course) => course.code));
