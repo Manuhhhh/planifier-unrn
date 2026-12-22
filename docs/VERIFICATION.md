@@ -4,12 +4,12 @@ Everything in the project that still needs a check, as of 2026-12-21. Start with
 
 ## Start here
 
-| Priority | Check                                                                            | Why it matters                                         |
-| -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| 1        | Merge and push `feat/atlantic-careers`, then confirm the Cloudflare Pages deploy | The 17 Atlantic plans are not on `main` yet            |
-| 2        | Compare plans against newer UNRN resolutions                                     | A student could plan with an outdated plan             |
-| 3        | Review correlatives of the 15 automatically extracted plans                      | A wrong correlative enables or blocks the wrong course |
-| 4        | Report the suspicious files on unrn.edu.ar to the university                     | Possible compromise of their site                      |
+| Priority | Check                                                        | Why it matters                                         |
+| -------- | ------------------------------------------------------------ | ------------------------------------------------------ |
+| 1        | Confirm the Cloudflare Pages deploy of `main`                | The 17 Atlantic plans are only useful once published   |
+| 2        | Compare plans against newer UNRN resolutions                 | A student could plan with an outdated plan             |
+| 3        | Review correlatives of the 15 automatically extracted plans  | A wrong correlative enables or blocks the wrong course |
+| 4        | Report the suspicious files on unrn.edu.ar to the university | Possible compromise of their site                      |
 
 ## Published site
 
