@@ -5,8 +5,8 @@
     "sedes": ["atlantica"],
     "level": "grado",
     "url": "https://www.unrn.edu.ar/carreras/Abogacia-11",
-    "courses": 0,
-    "correlatives": false
+    "courses": 42,
+    "correlatives": true
   },
   {
     "id": 41,
@@ -32,8 +32,8 @@
     "sedes": ["atlantica"],
     "level": "ciclo",
     "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Educacion-73",
-    "courses": 0,
-    "correlatives": false
+    "courses": 14,
+    "correlatives": true
   },
   {
     "id": 50,
@@ -41,8 +41,8 @@
     "sedes": ["atlantica"],
     "level": "ciclo",
     "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Educacion-Inicial-50",
-    "courses": 0,
-    "correlatives": false
+    "courses": 12,
+    "correlatives": true
   },
   {
     "id": 49,
@@ -50,8 +50,8 @@
     "sedes": ["atlantica"],
     "level": "ciclo",
     "url": "https://www.unrn.edu.ar/carreras/Ciclo-de-Licenciatura-en-Educacion-Primaria-49",
-    "courses": 0,
-    "correlatives": false
+    "courses": 12,
+    "correlatives": true
   },
   {
     "id": 103,
@@ -95,8 +95,8 @@
     "sedes": ["atlantica"],
     "level": "grado",
     "url": "https://www.unrn.edu.ar/carreras/Contador-Publico-32",
-    "courses": 0,
-    "correlatives": false
+    "courses": 38,
+    "correlatives": true
   },
   {
     "id": 116,
@@ -185,7 +185,7 @@
     "sedes": ["atlantica"],
     "level": "posgrado",
     "url": "https://www.unrn.edu.ar/carreras/Doctorado-en-Ciencias-Naturales-y-Exactas-96",
-    "courses": 0,
+    "courses": 25,
     "correlatives": false
   },
   {
@@ -212,7 +212,7 @@
     "sedes": ["atlantica"],
     "level": "posgrado",
     "url": "https://www.unrn.edu.ar/carreras/Doctorado-en-Politicas-Publicas-Gobierno-e-Innovacion-97",
-    "courses": 0,
+    "courses": 15,
     "correlatives": false
   },
   {
@@ -248,7 +248,7 @@
     "sedes": ["atlantica"],
     "level": "posgrado",
     "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Contabilidad-y-Auditoria-91",
-    "courses": 0,
+    "courses": 13,
     "correlatives": false
   },
   {
@@ -275,7 +275,7 @@
     "sedes": ["andina", "atlantica"],
     "level": "posgrado",
     "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Docencia-Universitaria-74",
-    "courses": 0,
+    "courses": 10,
     "correlatives": false
   },
   {
@@ -320,7 +320,7 @@
     "sedes": ["atlantica"],
     "level": "posgrado",
     "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Generos-y-Teorias-Juridicas-Feministas-86",
-    "courses": 0,
+    "courses": 10,
     "correlatives": false
   },
   {
@@ -356,7 +356,7 @@
     "sedes": ["atlantica"],
     "level": "posgrado",
     "url": "https://www.unrn.edu.ar/carreras/Especializacion-en-Produccion-Animal-80",
-    "courses": 0,
+    "courses": 11,
     "correlatives": false
   },
   {
@@ -383,8 +383,8 @@
     "sedes": ["atlantica"],
     "level": "grado",
     "url": "https://www.unrn.edu.ar/carreras/Ingenieria-Agronomica-1",
-    "courses": 0,
-    "correlatives": false
+    "courses": 54,
+    "correlatives": true
   },
   {
     "id": 4,
@@ -500,8 +500,8 @@
     "sedes": ["atlantica"],
     "level": "grado",
     "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Ciencias-del-Ambiente-15",
-    "courses": 0,
-    "correlatives": false
+    "courses": 38,
+    "correlatives": true
   },
   {
     "id": 34,
@@ -599,8 +599,8 @@
     "sedes": ["atlantica"],
     "level": "grado",
     "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Kinesiologia-y-Fisiatria-10",
-    "courses": 0,
-    "correlatives": false
+    "courses": 34,
+    "correlatives": true
   },
   {
     "id": 42,
@@ -617,8 +617,8 @@
     "sedes": ["atlantica"],
     "level": "grado",
     "url": "https://www.unrn.edu.ar/carreras/Licenciatura-en-Nutricion-65",
-    "courses": 0,
-    "correlatives": false
+    "courses": 39,
+    "correlatives": true
   },
   {
     "id": 20,
@@ -671,7 +671,7 @@
     "sedes": ["atlantica"],
     "level": "posgrado",
     "url": "https://www.unrn.edu.ar/carreras/Maestria-en-Politicas-Publicas-y-Gobierno-69",
-    "courses": 0,
+    "courses": 21,
     "correlatives": false
   },
   {
@@ -806,8 +806,8 @@
     "sedes": ["atlantica"],
     "level": "pregrado",
     "url": "https://www.unrn.edu.ar/carreras/Tecnicatura-Universitaria-en-Educacion-Profesional-89",
-    "courses": 0,
-    "correlatives": false
+    "courses": 20,
+    "correlatives": true
   },
   {
     "id": 25,

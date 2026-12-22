@@ -1,0 +1,115 @@
+{
+  "source": "86-2",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Teorías y análisis feministas del derecho",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Género y derecho constitucional",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Género y derechos humanos",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Género y derecho privado",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Derechos, diversidades y disidencias",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Respuestas jurídicas a las violencias por razón de género",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Herramientas para la litigación",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Argumentación jurídica feminista",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Seminarios optativos",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Elementos metodológicos para el trabajo final de especialización",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

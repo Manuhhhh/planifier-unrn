@@ -1,0 +1,280 @@
+{
+  "source": "96-3",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Metodología de la investigación",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 60.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Estadística",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 60.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Taller de redacción científica",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Diseño, elaboración y planificación de proyectos de investigación y tesis",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Alimentos y salud (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Estructura, funcionamiento y servicios ecosistémicos de sistemas áridos y semiáridos del norte de la Patagonia (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 60.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Herramientas para el estudio de la vegetación leñosa de ecosistemas áridos y semiáridos y la toma de decisiones de uso del suelo (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Dinámica de semillas y reclutamiento de plántulas con relación a disturbios antrópicos en ecosistemas leñosos áridos y semiáridos del norte de la Patagonia (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Agrobiotecnologías: impacto ambiental, económico y social (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 50.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Relación suelo-planta-atmósfera. El ambiente condicionante del crecimiento (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 50.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Introducción a la Bioeconomía (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Restauración ecológica de sistemas áridos y semiáridos (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 60.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Riego por superficie o gravitacional (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 50.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Manejo de recursos comunes, perspectivas, técnicas y paradigmas (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 45.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M15",
+      "name": "Ecología de peces y manejo pesquero (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 45.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M16",
+      "name": "Analítica de datos aplicada (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M17",
+      "name": "Introducción a la Virología: Nociones fundamentales y principios teórico-prácticos para la detección molecular y caracterización genética de patógenos virales (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M18",
+      "name": "Códigos de barras genéticos para el estudio, descubrimiento y conservación de la biodiversidad (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M19",
+      "name": "Inteligencia Artificial y Sociedad del Conocimiento (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 60.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M20",
+      "name": "Nanotecnología y sus aplicaciones: desde la producción de alimentos a la preservación del medioambiente (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 60.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M21",
+      "name": "Nuevas tecnologías enfoques para la gestión de la biodiversidad (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M22",
+      "name": "Zoonosis, salud y ambiente en el contexto “un mundo, una salud” (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 50.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M23",
+      "name": "Zoonosis y enfermedades transmitidas por alimentos (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 60.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M24",
+      "name": "Microbiología de los alimentos (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M25",
+      "name": "Modelado matemático y simulación de procesos fermentativos (optativa)",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

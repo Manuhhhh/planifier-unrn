@@ -1,0 +1,159 @@
+{
+  "source": "73-0",
+  "courses": [
+    {
+      "code": "1",
+      "name": "Problemas Filosóficos y Pedagógicos de la Educación",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "2",
+      "name": "Problemas Sociológicos de la Educación",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "3",
+      "name": "Perspectiva situacional de la Enseñanza",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "4",
+      "name": "Educación y Diferencia",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "5",
+      "name": "Historia de la Educación Argentina",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "6",
+      "name": "Educación y TIC",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "7",
+      "name": "Subjetividades e Instituciones Educativas",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "8",
+      "name": "Economía y Administración de la Educación",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "9",
+      "name": "Análisis Institucional",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["2"],
+      "enrollApproved": [],
+      "finalApproved": ["2"]
+    },
+    {
+      "code": "10",
+      "name": "Teoría y Diseño Curricular",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 5.0,
+      "hours": 80.0,
+      "enrollRegular": ["3"],
+      "enrollApproved": [],
+      "finalApproved": ["3"]
+    },
+    {
+      "code": "11",
+      "name": "Estado y Educación",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["1", "2", "5"],
+      "enrollApproved": [],
+      "finalApproved": ["1", "2", "5"]
+    },
+    {
+      "code": "12",
+      "name": "Investigación Educativa",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["1", "2", "3"],
+      "enrollApproved": [],
+      "finalApproved": ["1", "2", "3"]
+    },
+    {
+      "code": "13",
+      "name": "Sistemas Educativos Comparados",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["1", "2", "5"],
+      "enrollApproved": [],
+      "finalApproved": ["1", "2", "5"]
+    },
+    {
+      "code": "14",
+      "name": "Planeamiento y gestión de la educación",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 6.0,
+      "hours": 96.0,
+      "enrollRegular": ["9", "11"],
+      "enrollApproved": [],
+      "finalApproved": ["9", "11"]
+    }
+  ]
+}

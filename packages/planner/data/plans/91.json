@@ -1,0 +1,148 @@
+{
+  "source": "91-3",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Cuestiones especiales de medición contable",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Cuestiones especiales de exposición contable",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Análisis económico y financiero bajo Normas internacionales de Información Financiera (NIIF)",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Contabilidad de Gestión",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Seminario sobre ética y Responsabilidad profesional",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Auditoría de Estados Financieros",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Auditoría Interna",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Auditoría de Sistemas",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Taller de Trabajo Final Integrador 1",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 10.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Auditoría Gubernamental",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Información Contable socio ambiental",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Seminario sobre Compliance",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Taller de Trabajo Final Integrador 2",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

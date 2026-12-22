@@ -1,0 +1,225 @@
+{
+  "source": "89-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Actualización y Práctica en el Sector Socio Productivo I",
+      "year": 1,
+      "term": "annual",
+      "weeklyHours": 3.0,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Sociología del Trabajo",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Contexto y Tendencias de la Educación para el Trabajo",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Pedagogía de la formación de Jóvenes y Adultos/as",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Didáctica",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "La Institucionalidad de la Educación Profesional. Historia y Política",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Transformación Tecnológica para el aula/entorno Formativo de Educación Profesional I",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Actualización y Práctica en el Sector Socio Productivo II",
+      "year": 2,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": ["M01"],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M09",
+      "name": "Instituciones de Educación Profesional en Territorio",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M04"],
+      "enrollApproved": [],
+      "finalApproved": ["M04"]
+    },
+    {
+      "code": "M10",
+      "name": "Historia de las organizaciones laborales y del trabajo",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M02"],
+      "enrollApproved": [],
+      "finalApproved": ["M02"]
+    },
+    {
+      "code": "M11",
+      "name": "Diseño Curricular de la Educación Profesional",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M05"],
+      "enrollApproved": [],
+      "finalApproved": ["M05"]
+    },
+    {
+      "code": "M12",
+      "name": "Evaluación y Reconocimiento de Saberes",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M05"],
+      "enrollApproved": [],
+      "finalApproved": ["M05"]
+    },
+    {
+      "code": "M13",
+      "name": "Transformación Tecnológica para el aula/entorno Formativo de Educación Profesional II",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M07"],
+      "enrollApproved": [],
+      "finalApproved": ["M07"]
+    },
+    {
+      "code": "M14",
+      "name": "Planeamiento de la Educación Profesional",
+      "year": 2,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M06"],
+      "enrollApproved": [],
+      "finalApproved": ["M06"]
+    },
+    {
+      "code": "M15",
+      "name": "Gestión de Instituciones de la Educación Profesional",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M06"],
+      "enrollApproved": [],
+      "finalApproved": ["M06"]
+    },
+    {
+      "code": "M16",
+      "name": "Economía y Financiamiento de la Educación Profesional",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": ["M03"],
+      "enrollApproved": [],
+      "finalApproved": ["M03"]
+    },
+    {
+      "code": "M17",
+      "name": "Emprendedorismo",
+      "year": 3,
+      "term": 1,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M18",
+      "name": "Gestión de Programas y Proyectos",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M19",
+      "name": "Comercialización de Productos y Servicios",
+      "year": 3,
+      "term": 2,
+      "weeklyHours": 4.0,
+      "hours": 64.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M20",
+      "name": "Actualización y Práctica en el Sector Socio Productivo III",
+      "year": 3,
+      "term": "annual",
+      "weeklyHours": 4.0,
+      "hours": 128.0,
+      "enrollRegular": ["M08", "M09", "M10", "M11", "M12", "M13", "M14"],
+      "enrollApproved": [],
+      "finalApproved": ["M08"]
+    }
+  ]
+}

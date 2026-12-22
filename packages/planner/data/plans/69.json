@@ -1,0 +1,236 @@
+{
+  "source": "69-6",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Estado, Políticas Públicas y Gobierno",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Análisis de Políticas Públicas",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Herramientas de Gestión de Políticas Públicas",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Nuevos Paradigmas de Gestión de las Políticas Públicas",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Economía Política de las Políticas Públicas",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Teorías de la Democracia",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Globalización y Desigualdad",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Taller de Tesis I",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Economía de las Políticas Públicas Provinciales y Municipales",
+      "year": 1,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Política Social Comparada",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Taller de Tesis 2",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M12",
+      "name": "Gobierno, Capacidades Estatales y Modelos de Gestión",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M13",
+      "name": "Políticas Públicas con Perspectiva de Género (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M14",
+      "name": "Fundamentos Críticos del Derecho Administrativo (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M15",
+      "name": "Participación Ciudadana en las Decisiones Públicas (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M16",
+      "name": "Estado, Sociedad y Ciudadanía en la Patagonia (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M17",
+      "name": "Escritura y Redacción de Tesis (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M18",
+      "name": "Gestión Organizacional, Procesos y Estructuras (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M19",
+      "name": "Evaluación de las Políticas Públicas (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M20",
+      "name": "Gestión de Proyectos Sociales (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M21",
+      "name": "Política y Gestión Territorial (optativa)",
+      "year": 2,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

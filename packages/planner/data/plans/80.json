@@ -1,0 +1,126 @@
+{
+  "source": "80-2",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Enfoque sistémico de la producción animal",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Buenas prácticas de manejo de recursos forrajeros",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Nutrición animal y calidad de carnes",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Dinámica y utilización de Pastizales semiáridos",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Mejoramiento genético animal",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 30.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M06",
+      "name": "Tecnologías de Producción bovina",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M07",
+      "name": "Tecnologías de Producción ovina",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M08",
+      "name": "Buenas prácticas en la gestión de sistemas de producción porcina",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M09",
+      "name": "Taller de escritura de trabajo final integrador",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 20.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M10",
+      "name": "Gestión de empresas ganaderas",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M11",
+      "name": "Taller de Ganadería de precisión",
+      "year": null,
+      "term": null,
+      "weeklyHours": null,
+      "hours": 40.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    }
+  ]
+}

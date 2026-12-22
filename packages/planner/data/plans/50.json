@@ -1,0 +1,137 @@
+{
+  "source": "50-0",
+  "courses": [
+    {
+      "code": "M01",
+      "name": "Problemas Filosóficos y Pedagógicos Contemporáneos",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M02",
+      "name": "Perspectiva Situacional de la Enseñanza",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M03",
+      "name": "Educación y Diferencia",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 80.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M04",
+      "name": "Problemáticas Contemporáneas de y en la Educación Inicial",
+      "year": 1,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": []
+    },
+    {
+      "code": "M05",
+      "name": "Historia de la Educación Argentina",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M06",
+      "name": "Educación y TIC",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": ["M02"]
+    },
+    {
+      "code": "M07",
+      "name": "Subjetividades e Instituciones Educativas",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M08",
+      "name": "Estado y Educación",
+      "year": 1,
+      "term": 2,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": [],
+      "enrollApproved": [],
+      "finalApproved": ["M01"]
+    },
+    {
+      "code": "M09",
+      "name": "Gestión Educativa y Análisis Institucional",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": ["M01", "M02"],
+      "enrollApproved": [],
+      "finalApproved": ["M08"]
+    },
+    {
+      "code": "M10",
+      "name": "Juego y Arte: Reflexiones Epistemológicas y Didácticas",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": ["M04"],
+      "enrollApproved": [],
+      "finalApproved": ["M04"]
+    },
+    {
+      "code": "M11",
+      "name": "Discusiones Didácticas Actuales en Educación Inicial",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": ["M01", "M02"],
+      "enrollApproved": [],
+      "finalApproved": ["M06"]
+    },
+    {
+      "code": "M12",
+      "name": "Investigación Educativa",
+      "year": 2,
+      "term": 1,
+      "weeklyHours": null,
+      "hours": 96.0,
+      "enrollRegular": ["M04"],
+      "enrollApproved": [],
+      "finalApproved": ["M04"]
+    }
+  ]
+}
